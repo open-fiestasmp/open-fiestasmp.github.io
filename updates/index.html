@@ -212,7 +212,7 @@
   </section>
 
   <main class="container">
-    <p class="updated">Timestamped status checks: <time datetime="2026-12-01T23:37:27+05:30">1 December 2026, 23:37 IST</time> · Report compiled: <time datetime="2026-12-01T23:48:16+05:30">1 December 2026, 23:48 IST</time></p>
+    <p class="updated">Checks through: <time datetime="2026-12-02T03:52:26+05:30">2 December 2026, 03:52 IST</time> · Report updated: <time datetime="2026-12-02T03:52:26+05:30">2 December 2026, 03:52 IST</time></p>
 
     <section class="summary" aria-labelledby="overall-title">
       <h2 id="overall-title">Overall progress</h2>
@@ -245,21 +245,18 @@
             <th scope="row">Archive verification<br><span class="status-label progressing">In progress</span></th>
             <td class="score" data-label="Estimated completion">37.5%</td>
             <td>
-              <p>Three of eight full archive CRC checks are supported by retained results: snapshot-4 End and maintenance, plus snapshot-5 maintenance. Five combinations remain unverified; the snapshot-4 Nether attempt stopped early and does not count. Two additional passes claimed in an earlier 5/8 report still lack retained per-archive evidence. HTTP 200 confirms release availability, not ZIP integrity.</p>
-              <ul>
-                <li>No CRC checks were run for this report.</li>
-              </ul>
+              <p>Three of eight full archive CRC checks are supported by retained results: snapshot-4 End and maintenance, plus snapshot-5 maintenance (recorded 29 November at 23:06 IST). The exact run times for the snapshot-4 passes are not retained. Five combinations remain unverified; the snapshot-4 Nether attempt stopped early and does not count. Two additional passes claimed in an earlier 5/8 report still lack retained per-archive evidence. No CRC checks were run for this refresh.</p>
             </td>
           </tr>
           <tr>
             <th scope="row">WorldTier Paper safety<br><span class="status-label progressing">In progress</span></th>
             <td class="score" data-label="Estimated completion">50.0%</td>
-            <td>The marker fixture is recorded as passed. PR #1 remains open and draft, with no reviews and five CI jobs passing. No production WorldTier service or matching plugin JAR was found in the checked Oracle locations at 23:32 IST; production eviction remains disabled. Review, merge, deployment, and post-deployment verification remain.</td>
+            <td>The marker fixture is recorded as passed. PR #1 remains open and draft, with no reviews; both current CI checks passed at 03:44 IST. No matching WorldTier JAR was found in the production plugin directory at 03:50 IST, so production eviction is not active. Reconcile the separate working-tree and PR changes, then review, merge, deploy, and verify post-deployment behavior.</td>
           </tr>
           <tr>
             <th scope="row">Oracle Main Server India / Contabo USA Server by Luna<br><span class="status-label progressing">In progress</span></th>
             <td class="score" data-label="Estimated completion">50.0%</td>
-            <td>The public status service reported 4/20 at 23:34:58 IST; a direct Java status probe returned 3/20 at 23:37:27 IST. The public hostname resolves to Oracle Main Server India. A later main-chat follow-up recorded 3/3 successful Oracle-to-Contabo status probes at 482–527 ms; it did not give the exact probe time. These are status probes between hosts, not real-client gameplay or player latency tests; real-client checks remain.</td>
+            <td>At 03:48 IST, Java status probes succeeded 3/3 to Oracle’s local proxy, the public hostname, and Luna’s public proxy; all reported 0/20 at that time. The public hostname matched Oracle Main Server India’s public egress at 03:49 IST. Oracle-to-Luna status round trips had a 733.5 ms median. These are host-to-host probes, not real-client gameplay or player latency tests; real-client checks remain.</td>
           </tr>
         </tbody>
       </table>
@@ -270,21 +267,21 @@
         <h2>Rough ETA</h2>
         <p class="eta">Weeks to a few months</p>
         <p class="confidence">Low confidence</p>
-        <p>Depends on running archive checks when storage headroom is safe, PR review and deployment checks, and arranging real-client testing across both locations. No completion date is promised.</p>
+        <p>Depends on running archive checks when storage headroom is safe, reconciling and reviewing the WorldTier changes before deployment, and arranging real-client routing and latency tests. No completion date is promised.</p>
       </div>
       <div>
         <h2>What remains</h2>
         <ul>
           <li>Complete full CRC checks for snapshot-4 Overworld and Nether, and snapshot-5 Overworld, Nether, and End, when safe.</li>
-          <li>Review and merge the WorldTier fix, then deploy and verify it. Production world eviction remains disabled.</li>
-          <li>Test real Java and Bedrock clients, queue admission, reconnects, and player-perceived latency across routes.</li>
+          <li>Reconcile the WorldTier working-tree and PR changes, then review and merge, deploy, and verify behavior. Production eviction remains disabled.</li>
+          <li>Test Java and Bedrock connections with real clients and measure player-visible latency on both routes.</li>
         </ul>
       </div>
     </section>
 
     <aside class="notice">
-      <strong>Runtime check.</strong> The public status service reported 4/20 at 23:34:58 IST; the direct Java probe returned 3/20 at 23:37:27 IST. These are samples at their check times, not live counts. At 23:34 IST, Paper had been running about 7h37m, Velocity 4h32m, the queue 5 days 4h29m, and the global queue 5 days 13h18m. Host uptime was about 31 days 12h57m. Systemd restart counters were zero; deliberate stop/start operations are not counted.<br><br>
-      <strong>Archive note.</strong> Snapshot-5 reflects saved files on disk from 27 November. Autosave was enabled, but no forced flush was performed, so unsaved in-memory changes may be missing. No CRC checks or archive downloads were run for this refresh. Further CRC scans remain deferred until storage headroom is safe; HTTP 200 does not establish ZIP integrity.
+      <strong>Runtime check.</strong> Three Java endpoints reported 0/20 at 03:48 IST; these are timestamped samples, not live counts. At 03:52 IST, the game service had been active about 24 minutes and systemd recorded one restart; its cause is unconfirmed. The proxy had been active 8h50m, the queue 5d9h, and the global queue 5d18h, each with zero recorded restarts. Host uptime was about 4 weeks, 3 days, 17 hours.<br><br>
+      <strong>Archive note.</strong> Snapshot-5 reflects files saved on disk from 27 November; changes still only in memory may be missing. Autosave was last recorded enabled on 1 December at 03:56 IST, but was not rechecked for this report. Of the snapshot-5 ZIPs, only maintenance has retained full CRC-pass evidence. No CRC checks or archive downloads were run for this refresh; further checks remain deferred until storage headroom is safe.
     </aside>
 
     <footer class="footer">FiestaSMP · Status snapshot · All estimates are approximate</footer>
