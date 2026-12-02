@@ -9,12 +9,12 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <link rel="icon" href="server-icon.webp" type="image/webp">
   <title>FiestaSMP</title>
-  <meta name="description" content="FiestaSMP is a small, player-run survival Minecraft server with Java and Bedrock crossplay, diamond trading, and no pay-to-win.">
+  <meta name="description" content="FiestaSMP is a small, player-run survival Minecraft server with Java and Bedrock crossplay and player trading.">
   <meta property="og:title" content="FiestaSMP">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://fiestamc.neocities.org/">
   <meta property="og:image" content="assets/img/server_image.png">
-  <meta property="og:description" content="A small, player-run survival Minecraft server. Java &amp; Bedrock crossplay, real diamond bartering, and no pay-to-win.">
+  <meta property="og:description" content="A small, player-run survival Minecraft server. Java &amp; Bedrock crossplay, survival, and player trading.">
   <link rel="preconnect" href="https://api.mcstatus.io" crossorigin>
   <link rel="dns-prefetch" href="//api.mcstatus.io">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,7 +68,7 @@
         <span class="ms-hero-tagline">Community Survival Server</span>
         <h1 class="ms-hero-title">FiestaSMP</h1>
         <p class="ms-hero-desc">
-          Fiesta is a small survival server run by actual players, not a corporate esports team. No bought ranks, no pay-to-win crates, and no virtual money tokens: everything in the world is traded with real diamonds and barter. Anyone can join on either Java or Bedrock; both premium and offline accounts are supported.
+          Fiesta is a small survival server run by actual players, not a corporate esports team. Explore, build, and trade with other players in the world. Anyone can join on either Java or Bedrock; both premium and offline accounts are supported.
         </p>
 
         <!-- Dedicated Connection Module -->
@@ -116,17 +116,17 @@
         <div class="ms-live-monitor" id="live-server-monitor">
           <div class="ms-monitor-row-top">
             <div class="ms-monitor-status">
-              <span class="ms-status-indicator online" id="status-dot"></span>
-              <span class="ms-status-label" id="status-state">Server Online</span>
+              <span class="ms-status-indicator" id="status-dot"></span>
+              <span class="ms-status-label" id="status-state">Checking status…</span>
             </div>
             <div class="ms-monitor-metrics">
               <span class="ms-metric-badge" id="player-count-badge">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
-                <strong id="live-players">1 / 69</strong> Players
+                <strong id="live-players">-- / --</strong> Players
               </span>
               <span class="ms-metric-badge ms-ping-badge" id="ping-badge">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2v-5h2v5z"/></svg>
-                <span id="live-ping">... ms</span>
+                <span id="live-ping">Status check: --</span>
               </span>
             </div>
           </div>
@@ -177,7 +177,7 @@
           <li><strong>Griefing &amp; Base Raiding:</strong> Raiding rival bases, blowing through walls with TNT, and taking loot.</li>
           <li><strong>Stealing &amp; Looting:</strong> Finding hidden chests, farms, and taking anything you find in the wild.</li>
           <li><strong>Open-World PvP:</strong> Wilderness battles, ambushes, and team skirmishes outside spawn docks.</li>
-          <li><strong>Free Barter &amp; Diamond Economy:</strong> Unrestricted player-to-player trade with physical diamonds and barter.</li>
+          <li><strong>Player Trading:</strong> Trade items with other players in game.</li>
           <li><strong>Alliances &amp; Clan Rivalries:</strong> Teaming up with friends, creating clans, and building secret shared bases.</li>
           <li><strong>Performance &amp; Visual Mods:</strong> Client optimization mods (Sodium, Iris shaders, Lithium, OptiFine) and clean HUDs.</li>
         </ul>
@@ -212,13 +212,13 @@
           Trading &amp; Economy
         </div>
         <div class="ms-portal-card-body">
-          <h2 class="ms-portal-card-title">Real Diamonds &amp; Barter</h2>
+          <h2 class="ms-portal-card-title">Player Trading</h2>
           <p class="ms-portal-card-desc">
-            No virtual server money, no bought coins, and no pay-to-win kits. Players trade directly with physical diamonds, gold, and barter items using <code>/trade &lt;player&gt;</code> or chest shops.
+            Trade items with other players and explore the shops available in game.
           </p>
           <ul class="ms-chevron-list">
-            <li><a href="terms.html#economy"><span class="ms-chevron-arrow">&rsaquo;</span> How diamond bartering works</a></li>
-            <li><a href="terms.html#economy"><span class="ms-chevron-arrow">&rsaquo;</span> Safe trading with /trade</a></li>
+            <li><a href="terms.html#economy"><span class="ms-chevron-arrow">&rsaquo;</span> Server rules and economy</a></li>
+            <li><a href="terms.html#economy"><span class="ms-chevron-arrow">&rsaquo;</span> Trading guidelines</a></li>
           </ul>
         </div>
       </article>
@@ -432,6 +432,6 @@
 
 </div>
 
-<script src="assets/js/mobile-nav.min.js?v=20261109" defer></script>
+<script src="assets/js/mobile-nav.min.js?v=20261202" defer></script>
 </body>
 </html>
