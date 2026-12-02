@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>FiestaSMP Project Status</title>
-  <meta name="description" content="Current progress across four FiestaSMP workstreams.">
+  <title>FiestaSMP Server Incident Status</title>
+  <meta name="description" content="FiestaSMP's reported security incident and recovery update, with the earlier project progress snapshot clearly labeled.">
   <style>
     * { box-sizing: border-box; }
     html { min-width: 320px; background: #fff; }
@@ -61,6 +61,33 @@
     main { padding-bottom: 26px; }
     .updated { margin: 13px 0 22px; color: #888; font-size: 12px; text-align: right; }
     .updated time { color: #555; }
+
+    .incident {
+      margin: 0 0 18px;
+      padding: 15px 17px;
+      border: 1px solid #c66;
+      border-left: 6px solid #b52b27;
+      border-radius: 3px;
+      background: linear-gradient(to bottom, #f7e5e5 0%, #efd4d4 100%);
+      color: #742a29;
+      box-shadow: inset 0 1px rgba(255,255,255,.85), 0 2px 4px rgba(0,0,0,.14);
+    }
+    .incident-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+    .incident-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border: 1px solid #8f211e;
+      border-radius: 3px;
+      background: linear-gradient(to bottom, #d9534f 0%, #b52b27 100%);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-shadow: 0 1px rgba(0,0,0,.35);
+    }
+    .incident time { color: #8a4b49; font-size: 12px; }
+    .incident h2 { margin: 0 0 6px; color: #8a1f1d; font-size: 20px; line-height: 1.3; }
+    .incident p { margin: 0; font-size: 14px; line-height: 1.55; }
 
     .summary {
       display: grid;
@@ -200,36 +227,45 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">Fiesta<span>SMP</span></div>
-      <div class="topbar-note">Project status · Season 2</div>
+      <div class="topbar-note">RED STATUS · Recovery in progress</div>
     </div>
   </header>
 
   <section class="hero" aria-labelledby="page-title">
     <div class="container">
-      <h1 id="page-title">Project Status</h1>
-      <p>Progress across the current world archive, safety, and network workstreams.</p>
+      <h1 id="page-title">Server Incident Status</h1>
+      <p>Recovery is underway after a reported security breach and extensive griefing. The project report below is a pre-incident snapshot.</p>
     </div>
   </section>
 
   <main class="container">
-    <p class="updated">Checks through: <time datetime="2026-12-02T22:36:20+05:30">2 December 2026, 22:36 IST</time> · Report updated: <time datetime="2026-12-02T22:36:20+05:30">2 December 2026, 22:36 IST</time></p>
+    <aside class="incident" role="alert" aria-labelledby="incident-title">
+      <div class="incident-head">
+        <strong class="incident-badge">RED · RECOVERY IN PROGRESS</strong>
+        <time datetime="2026-12-03">3 December 2026</time>
+      </div>
+      <h2 id="incident-title">FiestaSMP has been hacked and heavily griefed</h2>
+      <p>The server team reports grief damage affecting more than 300 million blocks. Many server system files were also deleted. Work to restore the server and its files is underway. This update does not include a recovery completion time. A responding status endpoint would not confirm that the world or system files are fully restored.</p>
+    </aside>
+
+    <p class="updated">Incident update: <time datetime="2026-12-03">3 December 2026</time> · Project workstream checks below are a pre-incident snapshot from <time datetime="2026-12-02T22:36:20+05:30">2 December 2026, 22:36 IST</time>.</p>
 
     <section class="summary" aria-labelledby="overall-title">
-      <h2 id="overall-title">Overall progress</h2>
+      <h2 id="overall-title">Pre-incident project progress</h2>
       <strong class="percent">59.4%</strong>
       <div class="summary-copy">
-        <strong>Rough average of four equal workstream estimates</strong>
+        <strong>Rough average of four equal pre-incident workstream estimates</strong>
         (100.0 + 37.5 + 50.0 + 50.0) / 4 = 59.4%.
       </div>
-      <div class="progress" role="progressbar" aria-label="Rough progress across four current workstreams" aria-valuemin="0" aria-valuemax="100" aria-valuenow="59.4">
+      <div class="progress" role="progressbar" aria-label="Pre-incident rough progress across four workstreams" aria-valuemin="0" aria-valuemax="100" aria-valuenow="59.4">
         <span></span>
       </div>
-      <p class="scope">Rounded to one decimal. This is a rough estimate for these four current workstreams only, not a measure of all past FiestaSMP work.</p>
+      <p class="scope">Rounded to one decimal. This estimate covers only the four tracked workstreams before the reported incident. It does not include recovery work or measure all past FiestaSMP work.</p>
     </section>
 
     <section aria-labelledby="workstreams-title">
       <div class="section-title">
-        <h2 id="workstreams-title">Workstream status</h2>
+        <h2 id="workstreams-title">Pre-incident workstream status</h2>
         <span>1 complete · 3 in progress</span>
       </div>
 
@@ -267,7 +303,7 @@
         <h2>Rough ETA</h2>
         <p class="eta">Weeks to a few months</p>
         <p class="confidence">Low confidence</p>
-        <p>Depends on running archive checks when storage headroom is safe, completing WorldTier recovery and Paper lifecycle checks before deployment, and arranging real-client routing and latency tests. No completion date is promised.</p>
+        <p>This estimate predates the reported incident and does not include server recovery. It depended on running archive checks when storage headroom was safe, completing WorldTier recovery and Paper lifecycle checks before deployment, and arranging real-client routing and latency tests. No completion date was promised.</p>
       </div>
       <div>
         <h2>What remains</h2>
@@ -280,11 +316,11 @@
     </section>
 
     <aside class="notice">
-      <strong>Runtime check.</strong> The public Java status response showed 1/20 at 22:36:20 IST; this is a point-in-time count. At 22:36 IST, the game service had been active about 19h08m with one systemd-recorded restart; its cause is unconfirmed. The proxy had been active 1d3h34m, the queue 6d3h32m, and the global queue 16h28m, each with zero recorded restarts. Host uptime was about 4 weeks, 4 days, 11h59m.<br><br>
+      <strong>Pre-incident runtime check.</strong> The public Java status response showed 1/20 at 22:36:20 IST; this was a point-in-time count before the incident and is not current status. At 22:36 IST, the game service had been active about 19h08m with one systemd-recorded restart; its cause was unconfirmed. The proxy had been active 1d3h34m, the queue 6d3h32m, and the global queue 16h28m, each with zero recorded restarts. Host uptime was about 4 weeks, 4 days, 11h59m.<br><br>
       <strong>Archive note.</strong> Snapshot-5 reflects files saved on disk from 27 November; changes still only in memory may be missing. Capture records say autosave remained enabled. Of the snapshot-5 ZIPs, only maintenance has retained full CRC-pass evidence. No CRC checks were run for this refresh; further checks remain deferred until storage headroom is safe.
     </aside>
 
-    <footer class="footer">FiestaSMP · Status snapshot · All estimates are approximate</footer>
+    <footer class="footer">FiestaSMP · Incident update: 3 December 2026 · Prior project estimates are approximate</footer>
   </main>
 </body>
 </html>
