@@ -212,7 +212,7 @@
   </section>
 
   <main class="container">
-    <p class="updated">Checks through: <time datetime="2026-12-02T16:28:06+05:30">2 December 2026, 16:28 IST</time> · Report updated: <time datetime="2026-12-02T16:28:06+05:30">2 December 2026, 16:28 IST</time></p>
+    <p class="updated">Checks through: <time datetime="2026-12-02T22:36:20+05:30">2 December 2026, 22:36 IST</time> · Report updated: <time datetime="2026-12-02T22:36:20+05:30">2 December 2026, 22:36 IST</time></p>
 
     <section class="summary" aria-labelledby="overall-title">
       <h2 id="overall-title">Overall progress</h2>
@@ -251,12 +251,12 @@
           <tr>
             <th scope="row">WorldTier Paper safety<br><span class="status-label progressing">In progress</span></th>
             <td class="score" data-label="Estimated completion">50.0%</td>
-            <td>The marker fixture and integration build passed. PR #1 remains open as a draft with no reviews. Two failure-recovery safety gaps remain unresolved; experimental fixes are not deployed, and production eviction remains disabled. Reconcile the separate working-tree and PR changes, then review, merge, deploy, and verify post-deployment behavior.</td>
+            <td>The marker fixture and integration build passed. PR #1 remains open as a draft; its five CI checks passed, but they do not cover later uncommitted prototypes. Isolated pin-storage tests passed local, simulated SSH, and loopback restore checks; copied-journal identity collisions and real SSH crash recovery remain unresolved. The Chunky prototype passed controlled stop/request-race checks, but hung work, shutdown, cancellation, and real Paper behavior remain unverified. Nothing is deployed; production eviction remains disabled.</td>
           </tr>
           <tr>
             <th scope="row">Oracle Main Server India / Contabo USA Server by Luna<br><span class="status-label progressing">In progress</span></th>
             <td class="score" data-label="Estimated completion">50.0%</td>
-            <td>Three Oracle-to-Luna Java status probes succeeded at 16:28 IST. The public Java status response showed 0/20 at 16:28:06 IST, a point-in-time sample. These are host-to-host status checks, not real-client gameplay or player latency tests; real-client checks remain.</td>
+            <td>Three Oracle-to-Luna Java status probes succeeded at 22:36 IST. These are host-to-host status checks, not real-client gameplay or player latency tests; real-client checks remain.</td>
           </tr>
         </tbody>
       </table>
@@ -267,20 +267,20 @@
         <h2>Rough ETA</h2>
         <p class="eta">Weeks to a few months</p>
         <p class="confidence">Low confidence</p>
-        <p>Depends on running archive checks when storage headroom is safe, resolving and reviewing the WorldTier safety gaps before deployment, and arranging real-client routing and latency tests. No completion date is promised.</p>
+        <p>Depends on running archive checks when storage headroom is safe, completing WorldTier recovery and Paper lifecycle checks before deployment, and arranging real-client routing and latency tests. No completion date is promised.</p>
       </div>
       <div>
         <h2>What remains</h2>
         <ul>
           <li>Complete full CRC checks for snapshot-4 Overworld and Nether, and snapshot-5 Overworld, Nether, and End, when safe.</li>
-          <li>Resolve and review the WorldTier safety gaps, reconcile the working-tree and PR changes, then merge, deploy, and verify behavior. Production eviction remains disabled.</li>
+          <li>Resolve the remaining WorldTier recovery and lifecycle gaps, review and reconcile the changes, then merge, deploy, and verify behavior. Production eviction remains disabled.</li>
           <li>Test Java and Bedrock connections with real clients and measure player-visible latency on both routes.</li>
         </ul>
       </div>
     </section>
 
     <aside class="notice">
-      <strong>Runtime check.</strong> The public Java status response showed 0/20 at 16:28:06 IST; this is not a live count. At 16:28 IST, the game service had been active about 13 hours with one systemd-recorded restart; its cause is unconfirmed. The proxy had been active 21h26m, the queue 5d21h24m, and the global queue 10h20m, each with zero recorded restarts. Host uptime was about 4 weeks, 4 days, 5h51m.<br><br>
+      <strong>Runtime check.</strong> The public Java status response showed 1/20 at 22:36:20 IST; this is a point-in-time count. At 22:36 IST, the game service had been active about 19h08m with one systemd-recorded restart; its cause is unconfirmed. The proxy had been active 1d3h34m, the queue 6d3h32m, and the global queue 16h28m, each with zero recorded restarts. Host uptime was about 4 weeks, 4 days, 11h59m.<br><br>
       <strong>Archive note.</strong> Snapshot-5 reflects files saved on disk from 27 November; changes still only in memory may be missing. Capture records say autosave remained enabled. Of the snapshot-5 ZIPs, only maintenance has retained full CRC-pass evidence. No CRC checks were run for this refresh; further checks remain deferred until storage headroom is safe.
     </aside>
 
