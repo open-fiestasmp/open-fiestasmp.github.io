@@ -9,11 +9,25 @@
     <managingEditor>debarkak@fiestasmp (FiestaSMP Newsroom)</managingEditor>
     <webMaster>fiestamg@murena.io (FiestaSMP Webmaster)</webMaster>
     <copyright>&#169; 2019 - 2026 debarkak &#8226; 2026+ FiestaSMP Team</copyright>
-    <lastBuildDate>Fri, 13 Nov 2026 20:51:23 +0530</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0000</lastBuildDate>
     
     <atom:link href="https://fiestamc.neocities.org/news/posts/index.xml" rel="self" type="application/rss+xml" />
     
     
+    <item>
+      <title>FiestaSMP Incident and World Restore Update</title>
+      <link>https://fiestamc.neocities.org/news/fiestasmp-incident-world-restore/</link>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>FiestaSMP Team</dc:creator>
+      <guid isPermaLink="true">https://fiestamc.neocities.org/news/fiestasmp-incident-world-restore/</guid>
+      <description>FiestaSMP suffered severe griefing involving hacked clients and misuse of OP access. The map restore is being prepared from snapshot-2026-11-27-5; snapshot restore transfer has not started, and no reopening time is confirmed.</description>
+      <content:encoded><![CDATA[<p>FiestaSMP suffered severe griefing involving hacked clients and misuse of OP access.</p>
+<p>The team is preparing to restore the map from the latest available snapshot, <strong><code>snapshot-2026-11-27-5</code></strong>, captured on <strong>27 November 2026</strong>. Transfer of the restore snapshot has not started as of this update.</p>
+<p>Once snapshot restore transfer begins, the server will remain offline during transfer and verification. There is no confirmed reopening time. World or player data saved after the snapshot may be lost.</p>
+<p>The restore is not complete. We’ll update this post when snapshot restore transfer begins and again after verification.</p>
+]]></content:encoded>
+    </item>
+
     <item>
       <title>FiestaSMP × Celunah Partnership</title>
       <link>https://fiestamc.neocities.org/news/fiestasmp-celunah-partnership/</link>
