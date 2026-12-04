@@ -9,7 +9,7 @@
     <managingEditor>debarkak@fiestasmp (FiestaSMP Newsroom)</managingEditor>
     <webMaster>fiestamg@murena.io (FiestaSMP Webmaster)</webMaster>
     <copyright>&#169; 2019 - 2026 debarkak &#8226; 2026+ FiestaSMP Team</copyright>
-    <lastBuildDate>Thu, 03 Dec 2026 17:49:46 +0530</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 12:46:57 +0530</lastBuildDate>
     
     <atom:link href="https://fiestamc.neocities.org/news/index.xml" rel="self" type="application/rss+xml" />
     
@@ -17,14 +17,14 @@
     <item>
       <title>FiestaSMP Incident and World Restore Update</title>
       <link>https://fiestamc.neocities.org/news/fiestasmp-incident-world-restore/</link>
-      <pubDate>Thu, 03 Dec 2026 17:49:46 +0530</pubDate>
+      <pubDate>Fri, 04 Dec 2026 12:46:57 +0530</pubDate>
       <dc:creator>FiestaSMP Team</dc:creator>
       <guid isPermaLink="true">https://fiestamc.neocities.org/news/fiestasmp-incident-world-restore/</guid>
-      <description>FiestaSMP&#39;s map has been restored from the 27 November snapshot after severe griefing. The main game server is offline while final checks continue.</description>
-      <content:encoded><![CDATA[<p>FiestaSMP was hit by severe griefing involving hacked-client activity. Server records show destructive commands were run with OP access. We have not found evidence of a console breach.</p>
-<p>The map has been restored from <strong><code>snapshot-2026-11-27-5</code></strong>, captured on <strong>27 November 2026</strong>. All 37,571 restored files were checked against the published snapshot and matched. The damaged pre-restore world is preserved in <a href="https://github.com/open-fiestasmp/world-b4-2026-12-03">a separate public archive</a>.</p>
-<p>The main game server is offline while final checks continue. The proxy and queue services were active at the latest host check, but a real-client login has not been verified. There is no confirmed reopening time.</p>
-<p>World or player data saved after 27 November may be missing from the restored map. We’ll update this post when the server status changes.</p>
+      <description>FiestaSMP&#39;s map has been restored from the 27 November snapshot after severe griefing. The main game server is back online.</description>
+      <content:encoded><![CDATA[<p>FiestaSMP suffered severe griefing involving hacked clients and misuse of OP access.</p>
+<p>The map has been restored from <strong><code>snapshot-2026-11-27-5</code></strong>, captured on <strong>27 November 2026</strong>. The restored files matched the published snapshot during verification.</p>
+<p>The main game server is back online. The latest server-side check found a player connected.</p>
+<p>World or player data saved after 27 November may be missing from the restored map. We’ll update this post if the recovery status changes.</p>
 ]]></content:encoded>
     </item>
     

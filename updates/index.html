@@ -65,28 +65,28 @@
     .incident {
       margin: 0 0 18px;
       padding: 15px 17px;
-      border: 1px solid #c66;
-      border-left: 6px solid #b52b27;
+      border: 1px solid #8fbc8f;
+      border-left: 6px solid #398439;
       border-radius: 3px;
-      background: linear-gradient(to bottom, #f7e5e5 0%, #efd4d4 100%);
-      color: #742a29;
+      background: linear-gradient(to bottom, #e8f4e8 0%, #d9ebd9 100%);
+      color: #345b34;
       box-shadow: inset 0 1px rgba(255,255,255,.85), 0 2px 4px rgba(0,0,0,.14);
     }
     .incident-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
     .incident-badge {
       display: inline-block;
       padding: 3px 8px;
-      border: 1px solid #8f211e;
+      border: 1px solid #2d672d;
       border-radius: 3px;
-      background: linear-gradient(to bottom, #d9534f 0%, #b52b27 100%);
+      background: linear-gradient(to bottom, #5cb85c 0%, #398439 100%);
       color: #fff;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: .04em;
       text-shadow: 0 1px rgba(0,0,0,.35);
     }
-    .incident time { color: #8a4b49; font-size: 12px; }
-    .incident h2 { margin: 0 0 6px; color: #8a1f1d; font-size: 20px; line-height: 1.3; }
+    .incident time { color: #4c744c; font-size: 12px; }
+    .incident h2 { margin: 0 0 6px; color: #2d672d; font-size: 20px; line-height: 1.3; }
     .incident p { margin: 0; font-size: 14px; line-height: 1.55; }
 
     .summary {
@@ -227,30 +227,29 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">Fiesta<span>SMP</span></div>
-      <div class="topbar-note">INCIDENT STATUS · Restore complete</div>
+      <div class="topbar-note">INCIDENT STATUS · World restored, server online</div>
     </div>
   </header>
 
   <section class="hero" aria-labelledby="page-title">
     <div class="container">
       <h1 id="page-title">FiestaSMP Recovery Status</h1>
-      <p>The Nov 27 map restore is complete. The main game server is offline while final checks continue. The project report below is a pre-incident snapshot.</p>
+      <p>The Nov 27 map restore is complete and verified. The main game server is back online. The project report below is a pre-incident snapshot.</p>
     </div>
   </section>
 
   <main class="container">
-    <aside class="incident" role="alert" aria-labelledby="incident-title">
+    <aside class="incident" role="status" aria-labelledby="incident-title">
       <div class="incident-head">
-        <strong class="incident-badge">MAIN SERVER OFFLINE · FINAL CHECKS</strong>
-        <time datetime="2026-12-03T17:49:46+05:30">3 December 2026, 17:49:46 IST</time>
+        <strong class="incident-badge">WORLD RESTORED · SERVER ONLINE</strong>
+        <time datetime="2026-12-04T12:46:57+05:30">4 December 2026, 12:46:57 IST</time>
       </div>
-      <h2 id="incident-title">Nov 27 map restore complete; main server offline</h2>
-      <p>FiestaSMP was hit by severe griefing involving hacked-client activity. Server records show destructive commands were run with OP access; we have not found evidence of a console breach. The map has been restored from <code>snapshot-2026-11-27-5</code>, captured on 27 November 2026. All 37,571 restored files matched the published snapshot during verification. The main game server is offline while final checks continue. The proxy and queue services were active at the latest host check, but a real-client login has not been verified. There is no confirmed reopening time. World or player data saved after the snapshot may be missing.</p>
+      <h2 id="incident-title">Nov 27 map restore verified; main server online</h2>
+      <p>FiestaSMP suffered severe griefing involving hacked clients and misuse of OP access. The map has been restored from <code>snapshot-2026-11-27-5</code>, captured on 27 November 2026, and the restored files matched the published snapshot during verification. The main game server is back online; a recent server-side check found a player connected. World or player data saved after the snapshot may be missing.</p>
       <p style="margin-top: 9px;"><a href="2026-12-03-world-restore/">Read the dated incident and restore update &rsaquo;</a></p>
-      <p style="margin-top: 9px;"><a href="https://github.com/open-fiestasmp/world-b4-2026-12-03">View the preserved pre-restore world archive &rsaquo;</a></p>
     </aside>
 
-    <p class="updated">Recovery status checked: <time datetime="2026-12-03T17:49:46+05:30">3 December 2026, 17:49:46 IST</time> · Project workstream checks below are a pre-incident snapshot from <time datetime="2026-12-02T22:36:20+05:30">2 December 2026, 22:36 IST</time>.</p>
+    <p class="updated">Recovery status updated: <time datetime="2026-12-04T12:46:57+05:30">4 December 2026, 12:46:57 IST</time> · Project workstream checks below are a pre-incident snapshot from <time datetime="2026-12-02T22:36:20+05:30">2 December 2026, 22:36 IST</time>.</p>
 
     <section class="summary" aria-labelledby="overall-title">
       <h2 id="overall-title">Pre-incident project progress</h2>
