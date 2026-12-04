@@ -9,11 +9,33 @@
     <managingEditor>debarkak@fiestasmp (FiestaSMP Newsroom)</managingEditor>
     <webMaster>fiestamg@murena.io (FiestaSMP Webmaster)</webMaster>
     <copyright>&#169; 2019 - 2026 debarkak &#8226; 2026+ FiestaSMP Team</copyright>
-    <lastBuildDate>Fri, 04 Dec 2026 13:07:40 +0530</lastBuildDate>
-    
+    <lastBuildDate>Fri, 04 Dec 2026 21:32:28 +0530</lastBuildDate>
+
     <atom:link href="https://fiestamc.neocities.org/news/index.xml" rel="self" type="application/rss+xml" />
-    
-    
+
+
+    <item>
+      <title>FiestaSMP Plans a Return to a Regular, Regulated SMP</title>
+      <link>https://fiestamc.neocities.org/news/regulated-smp-transition/</link>
+      <pubDate>Fri, 04 Dec 2026 21:32:28 +0530</pubDate>
+      <dc:creator>FiestaSMP Team</dc:creator>
+      <guid isPermaLink="true">https://fiestamc.neocities.org/news/regulated-smp-transition/</guid>
+      <description>FiestaSMP plans to move from temporary semi-anarchy toward a regular, regulated SMP. The transition rules take effect only after a separate go-live announcement.</description>
+      <content:encoded><![CDATA[<p>FiestaSMP plans to move from the temporary semi-anarchy phase toward a regular, regulated survival server. This post explains the direction; it is <strong>not</strong> the go-live announcement.</p>
+<p>Until a separate go-live announcement is published, <strong>current server settings and temporary rules remain unchanged</strong>. Nothing in this post changes how the server works today.</p>
+<p>When the transition goes live, the rules will state plainly:</p>
+<ul>
+<li>No griefing, raiding, or stealing.</li>
+<li>PvP only by consent.</li>
+<li>Respect claims and trust lists.</li>
+<li>Fair-play and community rules apply to everyone, including staff.</li>
+</ul>
+<p>The plan includes respecting claims and trust lists, but this post does not announce claim commands or promise that new protection behavior is active. We will publish the verified commands and protection details before they take effect.</p>
+<p>A physical-diamond and barter economy is planned for a later change. The current shop and bank remain unchanged until a separate economy notice.</p>
+<p>Keep following the current rules until the separate go-live announcement.</p>
+]]></content:encoded>
+    </item>
+
     <item>
       <title>FiestaSMP World Restore Complete</title>
       <link>https://fiestamc.neocities.org/news/fiestasmp-world-restore-complete/</link>
@@ -43,7 +65,7 @@
 <p>For the restore scope and verification details, read the <a href="/news/fiestasmp-world-restore-complete/">separate restore completion report</a>.</p>
 ]]></content:encoded>
     </item>
-    
+
     <item>
       <title>FiestaSMP × Celunah Partnership</title>
       <link>https://fiestamc.neocities.org/news/fiestasmp-celunah-partnership/</link>
@@ -61,7 +83,7 @@
   <a href="/assets/img/news/fiestasmp-celunah-partnership.png" target="_blank" rel="noopener" class="ms-media-link" title="Click to view full image">
     <img src="/assets/img/news/fiestasmp-celunah-partnership.png" alt="FiestaSMP and Celunah partnership banner" class="ms-media-img" style="max-width: 100%; height: auto; display: block;" loading="lazy" decoding="async">
   </a>
-  
+
 </figure>
 
 <p>hey everyone!</p>
@@ -72,7 +94,7 @@
 <p>thanks to celunah for helping us with this, and thanks to everyone for sticking with fiesta ❤️</p>
 ]]></content:encoded>
     </item>
-    
+
     <item>
       <title>Transitioning to Semi-No-Rules Survival (Effective Nov 10)</title>
       <link>https://fiestamc.neocities.org/news/semi-no-rules-survival-update/</link>
@@ -119,6 +141,6 @@
 <p>If you have any questions or want to jump into the discussion, hop into our <a href="https://discord.gg/6wS2dpyX57">Discord</a> or read the updated <a href="/terms.html">Terms &amp; Rules</a>.</p>
 ]]></content:encoded>
     </item>
-    
+
   </channel>
 </rss>
