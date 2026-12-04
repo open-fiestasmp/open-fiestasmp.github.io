@@ -1,6 +1,6 @@
 # Fiesta SMP Official Website
 
-Official website for **Fiesta SMP**: survival Minecraft server with physical barter, raiding, clan warfare, long seasons, and crossplay on Java and Bedrock.
+Official website for **Fiesta SMP**, a regular, regulated Minecraft survival server. Griefing, raiding, and stealing are prohibited; PvP is by consent; claims and trust lists must be respected; fair-play rules apply to players and staff. The current shop and bank remain in place while a physical-diamond and barter economy is planned.
 
 Documentation and player web portal featuring 2009 Microsoft Aero styling, calendar agenda, player-attributed gallery, support ticket forms, and Hugo Markdown news system.
 
@@ -8,7 +8,7 @@ Documentation and player web portal featuring 2009 Microsoft Aero styling, calen
 
 - **[Home](https://fiestamc.neocities.org/)** (`index.html` / `home.html`): Server connection specs, live status pill, screenshot, broadcast calendar, and footer links.
 - **[News & Updates](https://fiestamc.neocities.org/news/)** (`news/index.html` / `news.html`): Hugo-powered bulletins feed with tag filters, search, and Markdown article pages.
-- **[Terms](https://fiestamc.neocities.org/terms.html)** (`terms.html`): Server rules, allowed mechanics, anti-cheat limits, barter economy charter, and community conduct.
+- **[Terms](https://fiestamc.neocities.org/terms.html)** (`terms.html`): Current server rules, fair-play requirements, claim and trust-list expectations, and economy information.
 - **[Gallery](https://fiestamc.neocities.org/gallery.html)** (`gallery.html`): In-game screenshot gallery with player skin avatar attribution.
 - **[Socials](https://fiestamc.neocities.org/socials.html)** (`socials.html`): Streaming platforms (Twitch, Kick, YouTube), communication channels (Mail, Discord, X), and GitHub repositories.
 - **[Contact / Support](https://fiestamc.neocities.org/contactsupport.html)** (`contactsupport.html` / `support.html`): Direct mail notices, forms for ban appeals, player reports, and gallery submissions.

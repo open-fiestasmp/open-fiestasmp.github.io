@@ -9,10 +9,30 @@
     <managingEditor>debarkak@fiestasmp (FiestaSMP Newsroom)</managingEditor>
     <webMaster>fiestamg@murena.io (FiestaSMP Webmaster)</webMaster>
     <copyright>&#169; 2019 - 2026 debarkak &#8226; 2026+ FiestaSMP Team</copyright>
-    <lastBuildDate>Fri, 04 Dec 2026 21:32:28 +0530</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 00:37:00 +0530</lastBuildDate>
 
     <atom:link href="https://fiestamc.neocities.org/news/posts/index.xml" rel="self" type="application/rss+xml" />
 
+
+    <item>
+      <title>FiestaSMP&#39;s Regular SMP Rules Are Now in Effect</title>
+      <link>https://fiestamc.neocities.org/news/regular-smp-rules-now-live/</link>
+      <pubDate>Sat, 05 Dec 2026 00:37:00 +0530</pubDate>
+      <dc:creator>FiestaSMP Team</dc:creator>
+      <guid isPermaLink="true">https://fiestamc.neocities.org/news/regular-smp-rules-now-live/</guid>
+      <description>The temporary semi-anarchy rules have ended. No griefing, raiding, or stealing; PvP by consent; respect claims and trust lists.</description>
+      <content:encoded><![CDATA[<p>The temporary semi-anarchy phase has ended. FiestaSMP&rsquo;s regular, regulated SMP rules are now in effect.</p>
+<ul>
+<li>No griefing, raiding, or stealing.</li>
+<li>PvP only by consent.</li>
+<li>Respect claims and trust lists.</li>
+<li>Fair-play and community rules apply to everyone, including staff.</li>
+</ul>
+<p>The complete four-page rules are available in-game with <code>/rules</code>.</p>
+<p>Respect claims and trust lists as a server rule. Claim commands and protection behavior have not been verified with a real player client, so this announcement does not promise specific technical protections.</p>
+<p>The current shop and bank remain unchanged. A physical-diamond and barter economy is planned for a later change and will be announced separately.</p>
+]]></content:encoded>
+    </item>
 
     <item>
       <title>FiestaSMP Plans a Return to a Regular, Regulated SMP</title>
@@ -20,8 +40,11 @@
       <pubDate>Fri, 04 Dec 2026 21:32:28 +0530</pubDate>
       <dc:creator>FiestaSMP Team</dc:creator>
       <guid isPermaLink="true">https://fiestamc.neocities.org/news/regulated-smp-transition/</guid>
-      <description>FiestaSMP plans to move from temporary semi-anarchy toward a regular, regulated SMP. The transition rules take effect only after a separate go-live announcement.</description>
-      <content:encoded><![CDATA[<p>FiestaSMP plans to move from the temporary semi-anarchy phase toward a regular, regulated survival server. This post explains the direction; it is <strong>not</strong> the go-live announcement.</p>
+      <description>Archived direction update from December 4. Regular SMP rules are now in effect; see the current go-live announcement.</description>
+      <content:encoded><![CDATA[<p><strong>Update — December 5, 2026:</strong> Regular SMP rules are now in effect. The temporary semi-anarchy rules have ended. <a href="/news/regular-smp-rules-now-live/">Read the current go-live announcement</a>.</p>
+<p>The text below is the original direction update from December 4, before the go-live announcement.</p>
+<hr>
+<p>FiestaSMP planned to move from the temporary semi-anarchy phase toward a regular, regulated survival server. This original post explained the direction; at the time, it was <strong>not</strong> the go-live announcement.</p>
 <p>Until a separate go-live announcement is published, <strong>current server settings and temporary rules remain unchanged</strong>. Nothing in this post changes how the server works today.</p>
 <p>When the transition goes live, the rules will state plainly:</p>
 <ul>
@@ -101,8 +124,11 @@
       <pubDate>Mon, 09 Nov 2026 00:30:00 +0530</pubDate>
       <dc:creator>cbladeOfficial</dc:creator>
       <guid isPermaLink="true">https://fiestamc.neocities.org/news/semi-no-rules-survival-update/</guid>
-      <description>Starting November 10, 2026, FiestaSMP is shifting to semi-no-rules. Griefing, stealing, raiding, and PvP are allowed. Cheating, doxxing, slurs, lag machines, and duping remain strictly banned.</description>
-      <content:encoded><![CDATA[<p>Starting tomorrow, <strong>November 10, 2026</strong>, FiestaSMP is shifting toward a <strong>semi-no-rules</strong> survival server.</p>
+      <description>Archived November 2026 update. The temporary semi-anarchy rules ended on December 5; see the current rules announcement.</description>
+      <content:encoded><![CDATA[<p><strong>Update — December 5, 2026:</strong> The temporary semi-anarchy rules described below have ended. They no longer apply. <a href="/news/regular-smp-rules-now-live/">Read the current regular SMP rules</a> and follow the rules available in-game with <code>/rules</code>.</p>
+<p>The text below is the archived November 9 announcement and describes the previous rules and economy only. The current rules and shop/bank status are on the <a href="/terms.html">Rules &amp; Terms page</a>.</p>
+<hr>
+<p>At the time of publication, FiestaSMP was preparing to shift toward a <strong>semi-no-rules</strong> survival server on November 10, 2026.</p>
 <p>We ran polls in Discord and talked through how we want survival to feel. The server has always had a candid, rough-around-the-edges community, and handling endless claim dispute tickets when people raid each other takes away from what makes vanilla survival fun. So we are opening up the wild:</p>
 <h2 id="what-is-allowed-effective-nov-10">What is Allowed (Effective Nov 10)</h2>
 <ul>

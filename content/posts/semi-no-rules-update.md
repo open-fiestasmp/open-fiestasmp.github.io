@@ -4,10 +4,16 @@ date: 2026-11-09T00:30:00+05:30
 draft: false
 slug: "semi-no-rules-survival-update"
 author: "cbladeOfficial"
-summary: "Starting November 10, 2026, FiestaSMP is shifting to semi-no-rules. Griefing, stealing, raiding, and PvP are allowed. Cheating, doxxing, slurs, lag machines, and duping remain strictly banned."
+summary: "Archived November 2026 update. The temporary semi-anarchy rules ended on December 5; see the current rules announcement."
 ---
 
-Starting tomorrow, **November 10, 2026**, FiestaSMP is shifting toward a **semi-no-rules** survival server.
+**Update — December 5, 2026:** The temporary semi-anarchy rules described below have ended. They no longer apply. [Read the current regular SMP rules](/news/regular-smp-rules-now-live/) and follow the rules available in-game with `/rules`.
+
+The text below is the archived November 9 announcement and describes the previous rules and economy only. The current rules and shop/bank status are on the [Rules &amp; Terms page](/terms.html).
+
+---
+
+At the time of publication, FiestaSMP was preparing to shift toward a **semi-no-rules** survival server on November 10, 2026.
 
 We ran polls in Discord and talked through how we want survival to feel. The server has always had a candid, rough-around-the-edges community, and handling endless claim dispute tickets when people raid each other takes away from what makes vanilla survival fun. So we are opening up the wild:
 
