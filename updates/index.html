@@ -292,36 +292,36 @@
       <p><a href="../news/regular-smp-rules-now-live/">Read the go-live announcement</a></p>
     </section>
 
-    <p class="updated">Progress sections updated: <time datetime="2026-12-08T17:03:30+05:30">8 December 2026, 17:03 IST</time>. Restore details were last checked on 4 December.</p>
+    <p class="updated">Progress page updated: <time datetime="2026-12-10T15:04:48+05:30">10 December 2026, 15:04 IST</time>. Progress figures show their last assessment dates; restore details were last checked on 4 December.</p>
 
     <section class="summary" aria-labelledby="overall-title">
       <h2 id="overall-title">Existing operation progress</h2>
       <strong class="percent">59.4%</strong>
       <div class="summary-copy">
-        <strong>Rough average of four equally weighted current workstreams</strong>
+        <strong>Last comparable estimate · 8 December 2026</strong>
         (100.0 + 37.5 + 50.0 + 50.0) / 4 = 59.4%.
       </div>
       <div class="progress" role="progressbar" aria-label="Existing rough progress across four workstreams" aria-valuemin="0" aria-valuemax="100" aria-valuenow="59.4">
         <span></span>
       </div>
-      <p class="scope">Rounded to one decimal. This estimate covers only the four workstreams below; it does not measure all FiestaSMP work, the completed map recovery, or the separate regular SMP migration.</p>
+      <p class="scope">Rounded to one decimal. This estimate covers only the four workstreams below; it does not measure all FiestaSMP work, the completed map recovery, or the separate regular SMP migration. It has not been re-scored after the newer WorldTier and Chunky updates listed below.</p>
     </section>
 
     <section class="summary migration-summary" aria-labelledby="migration-title">
       <h2 id="migration-title">Regular SMP migration progress</h2>
       <strong class="percent">75%</strong>
       <div class="summary-copy">
-        <strong>Rough estimate from two equally weighted stages, checked 8 December 2026</strong>
+        <strong>Last assessed 8 December 2026 · rough estimate from two equally weighted stages</strong>
         (Regular rules announced: 100% + server alignment and player verification: 50%) / 2 = 75%. This is an estimate, not an official server metric.
       </div>
       <div class="progress migration-progress" role="progressbar" aria-label="Rough regular SMP migration progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75">
         <span></span>
       </div>
-      <p class="scope">The website announcement states that the regular rules are in effect. However, the live in-game <code>/rules</code> file still describes a pending transition, so that mismatch remains to be resolved. LandClaim configuration has been reviewed, but claim/trust flows and protection behavior still need real-client verification; the 50% stage estimate gives credit for configuration review while that testing remains. The physical-diamond/barter economy is a separate future change and is excluded; the current shop and bank remain unchanged.</p>
+      <p class="scope">The website announcement states that the regular rules are in effect. The last retained read of the in-game <code>/rules</code> file, from 8 December, still described a pending transition; no newer rules-file check was available for this update. LandClaim configuration has been reviewed, but claim/trust flows and protection behavior still need real-client verification; the 50% stage estimate gives credit for configuration review while that testing remains. The physical-diamond/barter economy is a separate future change and is excluded; the current shop and bank remain unchanged.</p>
     </section>
 
     <aside class="notice">
-      <strong>Current server check · 8 December.</strong> The game, proxy, and both queues were active on the latest check. The scheduled backup is still blocked by its safe free-space preflight; production world eviction/offload and Chunky generation remain disabled.
+      <strong>Latest retained server check · 8 December.</strong> The game, proxy, and both queues were active. The scheduled backup was blocked by its safe free-space preflight; production world eviction/offload remained disabled. No newer server-state result was available for this page update.
     </aside>
 
     <section aria-labelledby="workstreams-title">
@@ -342,18 +342,18 @@
             <th scope="row">Archive verification<br><span class="status-label progressing">In progress</span></th>
             <td class="score" data-label="Estimated completion">37.5%</td>
             <td>
-              <p>Three of eight full archive CRC checks are supported by retained results: snapshot-4 End and maintenance, plus snapshot-5 maintenance (recorded 29 November at 23:06 IST). The exact run times for the snapshot-4 passes are not retained. Five combinations remain unverified; the snapshot-4 Nether attempt stopped early and does not count. Two additional passes claimed in an earlier 5/8 report still lack retained per-archive evidence. No CRC checks were run for this refresh; further checks await safe storage headroom.</p>
+              <p>Three of eight full archive CRC checks are supported by retained results: snapshot-4 End and maintenance, plus snapshot-5 maintenance (recorded 29 November at 23:06 IST). The exact run times for the snapshot-4 passes are not retained. Five combinations remain unverified; the snapshot-4 Nether attempt stopped early and does not count. Two additional passes claimed in an earlier 5/8 report still lack retained per-archive evidence. No newer CRC check was available for this update; further checks await safe storage headroom.</p>
             </td>
           </tr>
           <tr>
             <th scope="row">WorldTier Paper safety<br><span class="status-label progressing">In progress</span></th>
             <td class="score" data-label="Estimated completion">50.0%</td>
-            <td>At the 8 December check, the clean WorldTier PR branch passed 175 unit tests (one opt-in skip) and four isolated localhost SSH recovery/race tests. The Chunky lifecycle suite passed 37 tests. This rough 50% estimate credits those checks; the PRs remain open, and review, merge, deployment, and post-deployment verification remain. Production world eviction and Chunky generation remain off.</td>
+            <td>Updated 10 December: the WorldTier remote-only deletion fix has merged and passed its tests. Chunky PR #6 remains open; CI and the shared-lock interop check passed. Full Paper/Chunky eviction testing remains outstanding, the live guard is not yet wired to the admission hold, and production eviction remains disabled. The 50% score is the 8 December estimate and has not been recalculated after the merge.</td>
           </tr>
           <tr>
             <th scope="row">Oracle Main Server India / Contabo USA Server by Luna<br><span class="status-label progressing">In progress</span></th>
             <td class="score" data-label="Estimated completion">50.0%</td>
-            <td>The public hostname still points to Oracle Main Server India; Contabo USA Server by Luna answered a server-status probe, but that does not establish a public US gameplay route. This rough 50% estimate credits successful host-to-host checks; real-client gameplay, Java/Bedrock route checks, and player-visible latency measurements remain.</td>
+            <td>The last retained route check, on 8 December, showed the public hostname pointing to Oracle Main Server India; Contabo USA Server by Luna answered a server-status probe, but that does not establish a public US gameplay route. The 50% estimate is from that check. Real-client gameplay, Java/Bedrock route checks, and player-visible latency measurements remain unverified.</td>
           </tr>
         </tbody>
       </table>
