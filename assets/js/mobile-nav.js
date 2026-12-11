@@ -141,14 +141,13 @@
           if (statusState) statusState.textContent = "Server Online";
 
           var on = (data.players && typeof data.players.online === "number") ? data.players.online : "--";
-          var mx = (data.players && typeof data.players.max === "number") ? data.players.max : "--";
 
           if (livePlayers) {
-            livePlayers.textContent = on + " / " + mx;
+            livePlayers.textContent = on;
           }
 
           if (wireStatus) {
-            wireStatus.innerHTML = "Server is online (" + on + "/" + mx + " players, " + ms + "ms status check) &bull; Java &amp; Bedrock: fiesta.debarkak.xyz &bull; Any type of accounts are welcome";
+            wireStatus.innerHTML = "Server is online (" + on + " active players, " + ms + "ms status check) &bull; Java &amp; Bedrock: fiesta.debarkak.xyz &bull; Any type of accounts are welcome";
           }
 
           if (liveMotd) {
@@ -162,7 +161,7 @@
         } else {
           if (statusDot) statusDot.className = "ms-status-indicator offline";
           if (statusState) statusState.textContent = "Offline";
-          if (livePlayers) livePlayers.textContent = "-- / --";
+          if (livePlayers) livePlayers.textContent = "--";
           if (liveMotd) liveMotd.textContent = "Server is currently offline or unreachable.";
         }
       }
@@ -193,7 +192,7 @@
             if (livePing) livePing.textContent = "Status check: --";
             if (statusDot) statusDot.className = "ms-status-indicator";
             if (statusState) statusState.textContent = "Status unavailable";
-            if (livePlayers) livePlayers.textContent = "-- / --";
+            if (livePlayers) livePlayers.textContent = "--";
             if (liveMotd) liveMotd.textContent = "Could not check server status.";
             return;
           }
@@ -220,7 +219,7 @@
               if (livePing) livePing.textContent = "Status check: --";
               if (statusDot) statusDot.className = "ms-status-indicator";
               if (statusState) statusState.textContent = "Status unavailable";
-              if (livePlayers) livePlayers.textContent = "-- / --";
+              if (livePlayers) livePlayers.textContent = "--";
               if (liveMotd) liveMotd.textContent = "Could not check server status.";
             });
         });

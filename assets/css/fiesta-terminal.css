@@ -128,6 +128,7 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); }
 .ms-brand-title { color: var(--text-main); font-size: 1.35rem; }
 .ms-brand-title em { color: var(--gold); }
 .ms-brand-subtitle { color: var(--text-muted); font-size: .78rem; }
+.ms-brand-version { display: block; margin-top: 2px; color: var(--green-glow); font-size: .66rem; line-height: 1.35; }
 .ms-header-badges { gap: 8px; }
 .ms-pill-badge {
   padding: 3px 8px;
