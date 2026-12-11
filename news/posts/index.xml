@@ -8,7 +8,7 @@
     <language>en-US</language>
     <managingEditor>debarkak@fiestasmp (FiestaSMP Newsroom)</managingEditor>
     <webMaster>fiestamg@murena.io (FiestaSMP Webmaster)</webMaster>
-    <copyright>&#169; 2019 - 2026 debarkak &#8226; 2026+ FiestaSMP Team</copyright>
+    <copyright>&#169; 2019 - 2026 debarkak &#8226; 2026 - 2027 FiestaSMP Team</copyright>
     <lastBuildDate>Sat, 12 Dec 2026 03:30:00 +0530</lastBuildDate>
 
     <atom:link href="https://fiestamc.neocities.org/news/posts/index.xml" rel="self" type="application/rss+xml" />
@@ -23,7 +23,108 @@
       <description>FiestaSMP’s Overworld spawn is now at X -59162, Y 64, Z -9627, near a village. Gate signs, pre-placed boats, and southbound sea lanterns guide players to the former spawn.</description>
       <content:encoded><![CDATA[<p>FiestaSMP has moved its Overworld spawn to <strong>X -59162, Y 64, Z -9627</strong>.</p>
 <p>The new area gives players a fresh place to arrive, with no player builds and a village nearby for first-time visitors to explore.</p>
-<p>The new spawn gate has signs explaining how to reach the former spawn. Pre-placed boats make the ocean trip possible, and sea lanterns mark the southbound direction for players to follow.</p>
+<p>The gate at the new spawn has signs explaining that the former spawn is to the south and pointing players to the pre-placed boats. Sea lanterns mark the southbound way across the water, so players can follow the route after dark too.</p>
+<div class="spawn-photo-grid">
+
+
+
+
+
+
+
+<figure class="ms-media-figure ms-align-center">
+  <a href="/assets/img/news/spawn-route/new-spawn-gate-signs.webp" target="_blank" rel="noopener" class="ms-media-link" title="Click to view full image">
+    <img src="/assets/img/news/spawn-route/new-spawn-gate-signs.webp" alt="Signs on the new spawn gate direct players south toward the old spawn and recommend using the pre-placed boats." class="ms-media-img" style="max-width: 100%; height: auto; display: block;" loading="lazy" decoding="async">
+  </a>
+  <figcaption class="ms-embed-caption">The gate signs point players south and mention the boats waiting at the shore.</figcaption>
+</figure>
+
+
+
+
+
+
+
+<figure class="ms-media-figure ms-align-center">
+  <a href="/assets/img/news/spawn-route/new-spawn-gate-aerial.webp" target="_blank" rel="noopener" class="ms-media-link" title="Click to view full image">
+    <img src="/assets/img/news/spawn-route/new-spawn-gate-aerial.webp" alt="A high view of the wooden gate at the new spawn, with a cluster of boats in the water beside it." class="ms-media-img" style="max-width: 100%; height: auto; display: block;" loading="lazy" decoding="async">
+  </a>
+  <figcaption class="ms-embed-caption">The new gate and the bay where players can take a boat south.</figcaption>
+</figure>
+
+
+
+
+
+
+
+<figure class="ms-media-figure ms-align-center">
+  <a href="/assets/img/news/spawn-route/new-spawn-gate-shore.webp" target="_blank" rel="noopener" class="ms-media-link" title="Click to view full image">
+    <img src="/assets/img/news/spawn-route/new-spawn-gate-shore.webp" alt="Wide view of the new spawn shoreline, wooden gate, and pre-placed boats." class="ms-media-img" style="max-width: 100%; height: auto; display: block;" loading="lazy" decoding="async">
+  </a>
+  <figcaption class="ms-embed-caption">The gate and boats seen from across the water.</figcaption>
+</figure>
+
+
+
+
+
+
+
+<figure class="ms-media-figure ms-align-center">
+  <a href="/assets/img/news/spawn-route/old-spawn-boats-from-water.webp" target="_blank" rel="noopener" class="ms-media-link" title="Click to view full image">
+    <img src="/assets/img/news/spawn-route/old-spawn-boats-from-water.webp" alt="View from a boat among the pre-placed boats floating off the spawn shore." class="ms-media-img" style="max-width: 100%; height: auto; display: block;" loading="lazy" decoding="async">
+  </a>
+  <figcaption class="ms-embed-caption">Pre-placed boats are ready for the trip across the water.</figcaption>
+</figure>
+
+
+</div>
+
+<div class="spawn-photo-grid">
+
+
+
+
+
+
+
+<figure class="ms-media-figure ms-align-center">
+  <a href="/assets/img/news/spawn-route/south-route-sea-lanterns-night.webp" target="_blank" rel="noopener" class="ms-media-link" title="Click to view full image">
+    <img src="/assets/img/news/spawn-route/south-route-sea-lanterns-night.webp" alt="Sea lanterns glowing in a line across the water toward a distant shore at night." class="ms-media-img" style="max-width: 100%; height: auto; display: block;" loading="lazy" decoding="async">
+  </a>
+  <figcaption class="ms-embed-caption">The lantern line marks the water route after dark.</figcaption>
+</figure>
+
+
+
+
+
+
+
+<figure class="ms-media-figure ms-align-center">
+  <a href="/assets/img/news/spawn-route/sea-lantern-markers-night.webp" target="_blank" rel="noopener" class="ms-media-link" title="Click to view full image">
+    <img src="/assets/img/news/spawn-route/sea-lantern-markers-night.webp" alt="Night view across dark water with sea lanterns marking the route from the shore." class="ms-media-img" style="max-width: 100%; height: auto; display: block;" loading="lazy" decoding="async">
+  </a>
+  <figcaption class="ms-embed-caption">Sea lantern markers continue south across the bay.</figcaption>
+</figure>
+
+
+
+
+
+
+
+<figure class="ms-media-figure ms-align-center">
+  <a href="/assets/img/news/spawn-route/sea-lantern-trail-shore-night.webp" target="_blank" rel="noopener" class="ms-media-link" title="Click to view full image">
+    <img src="/assets/img/news/spawn-route/sea-lantern-trail-shore-night.webp" alt="A boat near the beach and sea lanterns guiding players along the shoreline at night." class="ms-media-img" style="max-width: 100%; height: auto; display: block;" loading="lazy" decoding="async">
+  </a>
+  <figcaption class="ms-embed-caption">The sea lanterns guide players from the beach toward the former spawn.</figcaption>
+</figure>
+
+
+</div>
+
 ]]></content:encoded>
     </item>
 

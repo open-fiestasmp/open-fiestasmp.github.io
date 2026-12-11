@@ -1,12 +1,14 @@
 // FiestaSMP Service Worker - Ultra-lightweight Offline & Low-Bandwidth Acceleration
-const CACHE_NAME = 'fiestasmp-v20261202';
+const CACHE_NAME = 'fiestasmp-v20261212';
 const CORE_PRECACHE = [
   '/',
   '/index.html',
   '/server-icon.webp',
   '/assets/css/fiesta.min.css?v=20261109',
-  '/assets/js/mobile-nav.min.js?v=20261202',
-  '/assets/img/server_image_540.webp'
+  '/assets/js/mobile-nav.min.js?v=20261212-3',
+  '/assets/js/home-gallery-random.js?v=20261212-1',
+  '/assets/img/news/spawn-route/new-spawn-gate-shore-540.webp',
+  '/assets/img/news/spawn-route/new-spawn-gate-shore-960.webp'
 ];
 
 self.addEventListener('install', (event) => {
