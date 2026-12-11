@@ -9,10 +9,24 @@
     <managingEditor>debarkak@fiestasmp (FiestaSMP Newsroom)</managingEditor>
     <webMaster>fiestamg@murena.io (FiestaSMP Webmaster)</webMaster>
     <copyright>&#169; 2019 - 2026 debarkak &#8226; 2026+ FiestaSMP Team</copyright>
-    <lastBuildDate>Sat, 05 Dec 2026 00:37:00 +0530</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 03:30:00 +0530</lastBuildDate>
 
     <atom:link href="https://fiestamc.neocities.org/news/index.xml" rel="self" type="application/rss+xml" />
 
+
+    <item>
+      <title>FiestaSMP Is Moving to a Fresh Spawn</title>
+      <link>https://fiestamc.neocities.org/news/new-spawn-location/</link>
+      <pubDate>Sat, 12 Dec 2026 03:30:00 +0530</pubDate>
+      <dc:creator>gautam652</dc:creator>
+      <guid isPermaLink="true">https://fiestamc.neocities.org/news/new-spawn-location/</guid>
+      <description>The new Overworld spawn is planned near X -59162, Y 64, Z -9627, with a nearby village. A marked gate and boats will keep the old spawn easy to visit.</description>
+      <content:encoded><![CDATA[<p>FiestaSMP&rsquo;s spawn is moving to a new point in the Overworld: <strong>X -59162, Y 64, Z -9627</strong>.</p>
+<p>The move is meant to give new players a fresh first impression. The planned area has no player builds yet, and a village is nearby for first-time visitors to explore.</p>
+<p>The old spawn will stay easy to revisit. A new gate building will mark the former spawn territory, and boats will be placed along the ocean so players can make the trip back without a long detour.</p>
+<p>The spawn move is being prepared; no go-live time has been announced.</p>
+]]></content:encoded>
+    </item>
 
     <item>
       <title>FiestaSMP&#39;s Regular SMP Rules Are Now in Effect</title>
