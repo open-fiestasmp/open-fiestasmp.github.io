@@ -92,15 +92,15 @@
   </section>
 
   <main class="container">
-    <p class="last-checked"><strong>Page update:</strong> <time datetime="2026-12-13">13 December 2026</time>. The local log review included messages through about <time datetime="2026-12-13T00:35:00+05:30">00:35 IST</time>.</p>
-    <p class="evidence-scope">Community evidence is from local Minecraft and queue logs; Discord and DMs were not reviewed. The Keep Inventory item also reflects a direct project update received on 13 Dec. These sources are not fresh checks of live settings or behavior. Each item below shows its latest evidence date and remaining check.</p>
+    <p class="last-checked"><strong>Page update:</strong> <time datetime="2026-12-13T02:53:00+05:30">13 December 2026, 02:53 IST</time>. Server services were checked at <time datetime="2026-12-13T02:52:51+05:30">02:52 IST</time>; the log was read through about 02:52 IST. The latest TPS sample is from 02:52:11 IST. The verified-copy result and recovery-output preparation were reported in the main chat at about 02:50 IST. Older project and community evidence remains dated on each item.</p>
+    <p class="evidence-scope">Server recovery details combine read-only service/log checks with the ongoing main Codex chat; they are point-in-time observations, not a guarantee of current availability. Community evidence is from local Minecraft and queue logs; Discord and DMs were not reviewed. The Keep Inventory item also reflects a direct project update received on 13 Dec. Each item shows its latest evidence and remaining check.</p>
 
-    <aside class="production-note"><strong>Production safety:</strong> At the last retained project check on 12 December, world eviction and remote offload were disabled. WorldTier and Chunky results below refer to candidate code in open PRs, not deployed changes. No server settings were changed for this update.</aside>
+    <aside class="production-note"><strong>Server recovery · in progress:</strong> Repeated corruption errors in the CoreProtect history database led the main chat to temporarily disable the plugin and restart Paper. At 02:52:51 IST, the game, proxy, queue, and global-queue services were active with zero systemd-recorded restarts. No corruption markers appeared in the log since the restart. A compressed copy of the closed database passed archive and checksum verification against the source, which remains untouched. No pre-existing local backup was found. A separate recovery output is being prepared; recovery is not complete. The latest TPS sample was 19.9 / 16.5 / 18.0 at 02:52:11 IST (1 / 5 / 15 minutes). Continue monitoring; this is not a Nether-specific or real-client latency test. Production world eviction and remote offload were disabled at their last retained check on 12 December and were not rechecked during this incident check. WorldTier and Chunky results below refer to candidate code in open PRs, not deployed changes.</aside>
 
     <div class="todo-board" aria-label="Verified and existing project work">
       <section class="todo-group todo-group--verified" aria-labelledby="verified-title">
         <h2 id="verified-title">Verified / live</h2>
-        <span class="todo-group-count">Carried forward from dated checks; not reverified by the log review</span>
+        <span class="todo-group-count">Verified at the times shown; candidate PR results are not deployments</span>
         <ul class="todo-list">
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">WorldTier deletion-race coverage</span><span class="todo-status todo-status--done">Candidate tests passed</span></div>
@@ -138,6 +138,11 @@
             <p class="todo-description">Folia is a Paper fork, not a plugin; plugins need real Folia support. Adoption was deferred.</p>
             <span class="todo-time">Review retained 12 Dec 2026, 05:35 IST; compatibility audit remains not started below.</span>
           </li>
+          <li class="todo-item">
+            <div class="todo-title-row"><span class="todo-title">CoreProtect database preservation copy</span><span class="todo-status todo-status--done">Copy verified</span></div>
+            <p class="todo-description">A compressed copy of the closed database passed archive-frame and checksum verification against the source. The original remains untouched. This confirms a preservation copy only; database recovery is not complete.</p>
+            <span class="todo-time">Verified in the main chat at about 02:50 IST, 13 Dec 2026.</span>
+          </li>
         </ul>
       </section>
 
@@ -145,6 +150,16 @@
         <h2 id="progress-title">In progress</h2>
         <span class="todo-group-count">Statuses and measurements are dated</span>
         <ul class="todo-list">
+          <li class="todo-item">
+            <div class="todo-title-row"><span class="todo-title">Separate CoreProtect recovery output</span><span class="todo-status todo-status--progress">Preparing</span></div>
+            <p class="todo-description">The verified preservation copy is being used to prepare a separate recovery output. Keep the damaged original untouched and CoreProtect disabled. The output still needs validation before any recovery or plugin re-enable decision.</p>
+            <span class="todo-time">Preparation reported in the main chat at about 02:50 IST, 13 Dec 2026.</span>
+          </li>
+          <li class="todo-item">
+            <div class="todo-title-row"><span class="todo-title">Post-restart server stability</span><span class="todo-status todo-status--progress">Monitoring</span></div>
+            <p class="todo-description">The game, proxy, queue, and global-queue services were active with zero systemd-recorded restarts. No corruption markers appeared after CoreProtect was disabled. The latest TPS sample was 19.9 / 16.5 / 18.0 over 1 / 5 / 15 minutes; keep checking for renewed errors and monitor performance. This does not verify client routing or Nether-specific TPS.</p>
+            <span class="todo-time">Services checked: 13 Dec 2026, 02:52:51 IST. Log through about 02:52 IST. TPS sample: 02:52:11 IST.</span>
+          </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Independent review of three PRs</span><span class="todo-status todo-status--progress">In progress</span></div>
             <p class="todo-description">Review WorldTier PR #4, Chunky PR #9, and Paper integration PR #1 before making merge decisions. The test results do not show deployment.</p>
@@ -177,6 +192,11 @@
         <h2 id="not-started-title">Not started / not verified</h2>
         <span class="todo-group-count">No completion date or percentage assigned</span>
         <ul class="todo-list">
+          <li class="todo-item">
+            <div class="todo-title-row"><span class="todo-title">Validate CoreProtect recovery output</span><span class="todo-status todo-status--blocked">Not verified</span></div>
+            <p class="todo-description">The preservation copy is verified, but the separate recovery output is not. Validate its integrity and history before considering a restore or re-enabling CoreProtect. The original remains preserved; database recovery is not complete.</p>
+            <span class="todo-time">Latest main-chat update: about 02:50 IST, 13 Dec 2026.</span>
+          </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Production offload pilot</span><span class="todo-status todo-status--blocked">Not started</span></div>
             <p class="todo-description">A monitored pilot with rollback is gated on independent review and required safety tests. At the last retained check, production world eviction and remote offload were disabled. Verify again before any pilot.</p>
@@ -212,8 +232,8 @@
           <ul class="todo-list">
             <li class="feedback-item">
               <details>
-                <summary><span>Low TPS, especially entering the Nether</span><span class="todo-status todo-status--progress">Reported</span><span class="feedback-evidence">Evidence through ~00:35 IST · 13 Dec 2026</span></summary>
-                <div class="feedback-body"><p>Player reports alone do not establish a TPS problem or fix. Still needed: fresh TPS/MSPT measurements during Nether entry and a comparison period. Discord and DMs were not reviewed.</p></div>
+                <summary><span>Low TPS, especially entering the Nether</span><span class="todo-status todo-status--progress">Monitoring</span><span class="feedback-evidence">Player reports through ~00:35 IST; TPS sample 02:52:11 IST · 13 Dec</span></summary>
+                <div class="feedback-body"><p>The 02:52:11 sample showed 19.9 / 16.5 / 18.0 TPS over 1 / 5 / 15 minutes; a 02:39 startup sample was 14.7 / 14.7 / 14.7. These readings do not establish a Nether-specific fault or prove a fix. Still needed: sustained TPS/MSPT measurements during Nether entry and after the server settles. Discord and DMs were not reviewed.</p></div>
               </details>
             </li>
             <li class="feedback-item">
