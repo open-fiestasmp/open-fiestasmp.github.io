@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>FiestaSMP To-do List &amp; Status</title>
-  <meta name="description" content="A dated FiestaSMP project checklist with verified work, ongoing reviews, and remaining operational checks.">
+  <meta name="description" content="FiestaSMP status, verified work, open engineering tasks, and anonymous community reports for investigation.">
   <style>
     * { box-sizing: border-box; }
     html { min-width: 320px; }
@@ -20,14 +20,18 @@
     .hero h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.2; }
     .hero p { max-width: 76ch; margin: 0; font-size: .9rem; }
     main { padding-bottom: 22px; }
-    .last-checked { margin: 14px 0 18px; color: var(--text-faint); font-size: .78rem; }
+    .last-checked { margin: 14px 0 9px; color: var(--text-faint); font-size: .78rem; }
+    .evidence-scope { margin: 0 0 17px; color: var(--text-muted); font-size: .75rem; }
     .production-note { margin: 0 0 18px; padding: 10px 12px; border: 1px solid var(--gold-border); border-left: 3px solid var(--gold); background: var(--bg-card); color: var(--text-muted); font-size: .82rem; }
-    .todo-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 12px; }
+    .todo-board, .community-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 12px; }
     .todo-group { min-width: 0; padding: 13px; border: 1px solid var(--border-medium); background: var(--bg-card); }
     .todo-group h2 { margin: 0 0 7px; padding-bottom: 7px; border-bottom: 1px solid var(--border-subtle); font-size: 1rem; line-height: 1.35; }
-    .todo-group--done h2 { color: var(--green); }
+    .todo-group--verified h2 { color: var(--green); }
     .todo-group--progress h2 { color: var(--gold-hover); }
     .todo-group--blocked h2 { color: var(--red); }
+    .todo-group--reported h2 { color: var(--bedrock-blue); }
+    .todo-group--proposed h2 { color: var(--gold-hover); }
+    .todo-group--decision h2 { color: var(--red); }
     .todo-group-count { display: block; margin: -2px 0 8px; color: var(--text-faint); font-size: .7rem; }
     .todo-list { margin: 0; padding: 0; list-style: none; }
     .todo-item { padding: 10px 0; border-top: 1px solid var(--border-subtle); }
@@ -44,6 +48,14 @@
     .todo-links { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
     .todo-link { display: inline-block; padding: 1px 4px; border: 1px solid var(--gold); color: var(--gold); font-size: .68rem; line-height: 1.45; overflow-wrap: anywhere; }
     .todo-link:hover { background: var(--magenta); color: var(--bg-page); }
+    .community-wrap { margin-top: 22px; }
+    .community-heading { margin: 0 0 9px; padding-bottom: 6px; border-bottom: 1px solid var(--border-medium); color: var(--text-main); font-size: 1.05rem; }
+    .feedback-item { padding: 8px 0; border-top: 1px solid var(--border-subtle); }
+    .feedback-item:first-child { border-top: 0; }
+    .feedback-item summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; color: var(--text-main); cursor: pointer; font-size: .77rem; font-weight: 700; list-style-position: inside; }
+    .feedback-evidence { grid-column: 1 / -1; color: var(--text-faint); font-size: .65rem; font-weight: 400; line-height: 1.4; }
+    .feedback-body { padding: 4px 0 0 15px; }
+    .feedback-body p { margin: 5px 0 0; color: var(--text-muted); font-size: .73rem; line-height: 1.5; overflow-wrap: anywhere; }
     .history { margin-top: 18px; border: 1px solid var(--border-subtle); background: var(--bg-card); }
     .history summary { padding: 10px 12px; color: var(--text-main); cursor: pointer; font-size: .8rem; font-weight: 700; }
     .history-content { display: grid; gap: 10px; padding: 0 12px 12px; }
@@ -51,14 +63,14 @@
     .history-content h2 { margin: 0 0 5px; font-size: .88rem; }
     .history-content p { margin: 5px 0 0; font-size: .75rem; }
     .footer { margin-top: 20px; padding: 11px 0 15px; border-top: 1px solid var(--border-subtle); color: var(--text-faint); font-size: .68rem; }
-    @media (max-width: 820px) { .todo-board { grid-template-columns: repeat(2, minmax(0, 1fr)); } .todo-group--blocked { grid-column: 1 / -1; } }
+    @media (max-width: 820px) { .todo-board, .community-board { grid-template-columns: repeat(2, minmax(0, 1fr)); } .todo-group--blocked, .todo-group--reported { grid-column: 1 / -1; } }
     @media (max-width: 560px) {
       .container { width: calc(100% - 22px); }
       .topbar-inner { align-items: flex-start; padding: 8px 0; }
       .topbar-note { max-width: 48%; }
       .hero { padding: 22px 0 18px; }
-      .todo-board { grid-template-columns: 1fr; }
-      .todo-group--blocked { grid-column: auto; }
+      .todo-board, .community-board { grid-template-columns: 1fr; }
+      .todo-group--blocked, .todo-group--reported { grid-column: auto; }
       .todo-group { padding: 12px; }
     }
   </style>
@@ -68,36 +80,37 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">Fiesta<span>SMP</span></div>
-      <div class="topbar-note">PROJECT TO-DO · UPDATED 12 DEC 2026</div>
+      <div class="topbar-note">PROJECT STATUS · 13 DEC 2026</div>
     </div>
   </header>
 
   <section class="hero" aria-labelledby="page-title">
     <div class="container">
       <h1 id="page-title">FiestaSMP To-do List</h1>
-      <p>Verified work, active reviews, and remaining operational checks. Candidate-code test results are separate from production status.</p>
+      <p>Verified work, open tasks, and anonymous community reports. Reports and requests are not proof that a feature is broken, approved, or live.</p>
     </div>
   </section>
 
   <main class="container">
-    <p class="last-checked"><strong>Status prepared:</strong> <time datetime="2026-12-12T05:41:00+05:30">12 December 2026, 05:41 IST</time>. <strong>Latest retained project checks:</strong> 05:35 IST. This is not a fresh live-server check.</p>
+    <p class="last-checked"><strong>Page update:</strong> <time datetime="2026-12-13">13 December 2026</time>. The local log review included messages through about <time datetime="2026-12-13T00:35:00+05:30">00:35 IST</time>.</p>
+    <p class="evidence-scope">Evidence is from local Minecraft and queue logs only; Discord and DMs were not reviewed. The log review is not a fresh check of live settings or behavior. Each item below shows its own latest evidence date and remaining check.</p>
 
-    <aside class="production-note"><strong>Production safety:</strong> WorldTier and Chunky changes remain in open PRs; they have not been merged or deployed. Production world eviction and remote offload remain disabled.</aside>
+    <aside class="production-note"><strong>Production safety:</strong> At the last retained project check on 12 December, world eviction and remote offload were disabled. WorldTier and Chunky results below refer to candidate code in open PRs, not deployed changes. No server settings were changed for this update.</aside>
 
-    <div class="todo-board" aria-label="FiestaSMP project checklist">
-      <section class="todo-group todo-group--done" aria-labelledby="done-title">
-        <h2 id="done-title">Done</h2>
-        <span class="todo-group-count">Completed checks and shipped display work</span>
+    <div class="todo-board" aria-label="Verified and existing project work">
+      <section class="todo-group todo-group--verified" aria-labelledby="verified-title">
+        <h2 id="verified-title">Verified / live</h2>
+        <span class="todo-group-count">Carried forward from dated checks; not reverified by the log review</span>
         <ul class="todo-list">
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">WorldTier deletion-race tests</span><span class="todo-status todo-status--done">Tests passed</span></div>
-            <p class="todo-description">Remote-delete race coverage passed retained checks. PR #4 is still an open draft. Local tests: 178 passed, 1 optional test skipped; Python and OpenSSH CI checks passed. Candidate code only.</p>
-            <span class="todo-time">Status retained by 12 Dec 2026, 05:35 IST; underlying test-run time was not recorded.</span>
+            <div class="todo-title-row"><span class="todo-title">WorldTier deletion-race coverage</span><span class="todo-status todo-status--done">Candidate tests passed</span></div>
+            <p class="todo-description">Remote-delete race coverage passed retained checks. PR #4 is an open draft, not merged. Local tests: 178 passed, 1 optional test skipped; Python and OpenSSH CI checks passed. This is candidate code only.</p>
+            <span class="todo-time">Evidence retained 12 Dec 2026, 05:35 IST; individual test-run time not retained.</span>
             <div class="todo-links"><a class="todo-link" href="https://github.com/open-fiestasmp/FiestaWorldTier/pull/4" target="_blank" rel="noopener noreferrer">WorldTier PR #4</a></div>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Paper / Chunky integration checks</span><span class="todo-status todo-status--done">Checks passed</span></div>
-            <p class="todo-description">Paper integration PR #1 passed its exact-head Actions run. Coverage included restore failure and timeout handling, full region bundles, disk-full recovery, loopback client chunk delivery, and Paper/Chunky task coordination. The first run hit Maven Central HTTP 429; the rerun passed. This is candidate code, not a deployment.</p>
+            <div class="todo-title-row"><span class="todo-title">Paper integration checks</span><span class="todo-status todo-status--done">Checks passed</span></div>
+            <p class="todo-description">Paper integration PR #1 passed its exact-head Actions run. Checks covered restore failures/timeouts, full region bundles, disk-full recovery, loopback client chunk delivery, and Paper/Chunky task coordination. The first run hit Maven Central HTTP 429; the rerun passed. No deployment is implied.</p>
             <span class="todo-time">Verified 12 Dec 2026, 05:33 IST.</span>
             <div class="todo-links">
               <a class="todo-link" href="https://github.com/open-fiestasmp/FiestaWorldTierPaper/pull/1" target="_blank" rel="noopener noreferrer">Paper PR #1</a>
@@ -105,98 +118,176 @@
             </div>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Chunky progress bookkeeping</span><span class="todo-status todo-status--done">Tests passed</span></div>
-            <p class="todo-description">Out-of-order asynchronous completions are bounded. The 56 common tests and Bukkit build passed. PR #9 remains open; its candidate is not installed.</p>
-            <span class="todo-time">Status retained by 12 Dec 2026, 05:35 IST; test-run time was not provided.</span>
+            <div class="todo-title-row"><span class="todo-title">Chunky progress bookkeeping</span><span class="todo-status todo-status--done">Candidate tests passed</span></div>
+            <p class="todo-description">Out-of-order asynchronous completions are bounded. The 56 common tests and Bukkit build passed. PR #9 is open and unmerged; its candidate is not installed.</p>
+            <span class="todo-time">Evidence retained 12 Dec 2026, 05:35 IST; test-run time not supplied.</span>
             <div class="todo-links"><a class="todo-link" href="https://github.com/open-fiestasmp/FiestaChunky/pull/9" target="_blank" rel="noopener noreferrer">FiestaChunky PR #9</a></div>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Queue status hover</span><span class="todo-status todo-status--done">Live display</span></div>
-            <p class="todo-description">The server-list hover shows Ingame, Queue, and Priority queue. Latest recorded sample: <strong>1 / 0 / 0</strong>; this is a historical count, not current player status.</p>
+            <div class="todo-title-row"><span class="todo-title">Queue status hover</span><span class="todo-status todo-status--done">Display verified</span></div>
+            <p class="todo-description">The server-list hover shows Ingame, Queue, and Priority queue. The last recorded sample was 1 / 0 / 0; it is historical, not a current player count. Take a fresh sample before presenting counts as current.</p>
             <span class="todo-time">Sampled 12 Dec 2026, 04:35 IST.</span>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Public world archives</span><span class="todo-status todo-status--done">Public</span></div>
-            <p class="todo-description">All four world repositories and the pre-restore archive were public at the last metadata check. The latest recorded release is <code>snapshot-2026-12-04-11</code>. Public release metadata does not establish ZIP integrity.</p>
-            <span class="todo-time">Included in the retained project check by 12 Dec 2026, 05:35 IST; exact metadata-query time was not recorded.</span>
+            <div class="todo-title-row"><span class="todo-title">Public world archives</span><span class="todo-status todo-status--done">Metadata public</span></div>
+            <p class="todo-description">All four world repositories and the pre-restore archive were public at the last metadata check. Latest recorded release: <code>snapshot-2026-12-04-11</code>. Recheck the metadata; it is not a ZIP integrity result.</p>
+            <span class="todo-time">Evidence retained by 12 Dec 2026, 05:35 IST; exact metadata-query time not recorded. No newer metadata check is included here.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Folia review</span><span class="todo-status todo-status--done">Reviewed</span></div>
             <p class="todo-description">Folia is a Paper fork, not a plugin; plugins need real Folia support. Adoption was deferred.</p>
-            <span class="todo-time">Retained in the 12 Dec 2026, 05:35 IST project check.</span>
+            <span class="todo-time">Review retained 12 Dec 2026, 05:35 IST; compatibility audit remains not started below.</span>
           </li>
         </ul>
       </section>
 
       <section class="todo-group todo-group--progress" aria-labelledby="progress-title">
         <h2 id="progress-title">In progress</h2>
-        <span class="todo-group-count">No completion estimate assigned</span>
+        <span class="todo-group-count">Statuses and measurements are dated</span>
         <ul class="todo-list">
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Independent review of three PRs</span><span class="todo-status todo-status--progress">In progress</span></div>
-            <p class="todo-description">Review WorldTier PR #4, Chunky PR #9, and Paper integration PR #1 before deciding whether any candidate is ready to merge.</p>
-            <span class="todo-time">Open-review status retained by 12 Dec 2026, 05:35 IST.</span>
+            <p class="todo-description">Review WorldTier PR #4, Chunky PR #9, and Paper integration PR #1 before making merge decisions. The test results do not show deployment.</p>
+            <span class="todo-time">Open-review status last retained 12 Dec 2026, 05:35 IST; not refreshed in the 13 Dec log review.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Safe staging checks</span><span class="todo-status todo-status--progress">Preparing</span></div>
-            <p class="todo-description">Prepare disposable checks for outage recovery, corruption, interrupted transfers, crashes, full disks, oversized chunks, and concurrent access before any deployment. Candidate tests do not enable production eviction or remote offload.</p>
-            <span class="todo-time">Status retained by 12 Dec 2026, 05:35 IST.</span>
+            <p class="todo-description">Prepare disposable checks for outage recovery, corruption, interrupted transfers, crashes, full disks, oversized chunks, and concurrent access before any deployment.</p>
+            <span class="todo-time">Status last retained 12 Dec 2026, 05:35 IST; no staging result was added by the log review.</span>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Storage and backups</span><span class="todo-status todo-status--progress">Blocked on space</span></div>
-            <p class="todo-description">Oracle had about 0.8 GiB free, below its backup reserve. Luna had about 23.3 GiB free; an enforceable Fiesta-specific quota was not verified. The backup timer is scheduled, but its last run stopped safely because free space was below the required reserve. Restore safe disk headroom, then make and verify a fresh snapshot.</p>
-            <span class="todo-time">Oracle free-space check: 12 Dec 2026, 04:41 IST. Luna free-space check: 12 Dec 2026, 04:39 IST. Backup last-run time not supplied.</span>
+            <div class="todo-title-row"><span class="todo-title">Storage and backups</span><span class="todo-status todo-status--progress">Space blocked</span></div>
+            <p class="todo-description">Oracle free space was critically low at its last check. The backup stopped safely at its reserve check. Luna space was checked, but an enforceable Fiesta-specific quota was not verified. Restore safe headroom, then make and verify a fresh snapshot.</p>
+            <span class="todo-time">Oracle check: 12 Dec 2026, 04:41 IST. Luna check: 12 Dec 2026, 04:39 IST. Backup run time not supplied.</span>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Routing, queue, and real-client latency</span><span class="todo-status todo-status--progress">Not verified</span></div>
-            <p class="todo-description">Host-to-host probes are not real-player latency tests. The public hostname was not routing players through Luna at the last route check. Real Java and supported Bedrock checks are still needed for connection, queue admission, reconnect, and latency.</p>
-            <span class="todo-time">Last route-check time was not present in the retained 12 Dec status notes; latest project checkpoint: 05:35 IST.</span>
+            <div class="todo-title-row"><span class="todo-title">Routing and real-client tests</span><span class="todo-status todo-status--progress">Not verified</span></div>
+            <p class="todo-description">Host-to-host probes are not real-player latency tests. The public hostname was not routing players through Luna at the last route check. Real Java and supported Bedrock checks remain open for connection, queue admission, reconnect, cold-load, and latency.</p>
+            <span class="todo-time">Last route-check time was not retained; the 13 Dec log review did not include a route test.</span>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Regular SMP feature verification</span><span class="todo-status todo-status--progress">Not verified</span></div>
-            <p class="todo-description">Recheck live rules, claims and trust, economy and shop, <code>/planttop</code>, and requested plugin updates with player-facing commands. Repository presence alone does not show a feature is live or ready.</p>
-            <span class="todo-time">These features were not freshly verified at the 12 Dec 2026, 05:35 IST project checkpoint.</span>
+            <div class="todo-title-row"><span class="todo-title">Economy and shop verification</span><span class="todo-status todo-status--progress">Existing task retained</span></div>
+            <p class="todo-description">This keeps the prior economy/shop task without creating a duplicate. Older logs include requests about <code>/shop</code>, physical player shops, prices, and fees. Check current rules and whether those requests remain relevant; do not treat them as approved changes.</p>
+            <span class="todo-time">Log evidence reviewed through about 13 Dec 2026, 00:35 IST; live economy/shop behavior was not checked.</span>
           </li>
         </ul>
       </section>
 
-      <section class="todo-group todo-group--blocked" aria-labelledby="blocked-title">
-        <h2 id="blocked-title">Not started or not verified</h2>
-        <span class="todo-group-count">No completion date or percentage is published</span>
+      <section class="todo-group todo-group--blocked" aria-labelledby="not-started-title">
+        <h2 id="not-started-title">Not started / not verified</h2>
+        <span class="todo-group-count">No completion date or percentage assigned</span>
         <ul class="todo-list">
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Production offload pilot</span><span class="todo-status todo-status--blocked">Not started</span></div>
-            <p class="todo-description">A small monitored pilot with rollback is gated on independent review and all required safety tests. Production world eviction and remote offload remain disabled.</p>
-            <span class="todo-time">Production state retained by 12 Dec 2026, 05:35 IST.</span>
+            <p class="todo-description">A monitored pilot with rollback is gated on independent review and required safety tests. At the last retained check, production world eviction and remote offload were disabled. Verify again before any pilot.</p>
+            <span class="todo-time">Production status last checked 12 Dec 2026, 05:35 IST; no 13 Dec configuration check was part of this update.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Archive ZIP integrity and newer snapshot</span><span class="todo-status todo-status--blocked">Not verified</span></div>
             <p class="todo-description">Full integrity checks on current ZIPs remain open. Snapshot-5 has no retained CRC results; only two snapshot-4 archives have retained passing CRC results. A newer snapshot depends on safe storage headroom.</p>
-            <span class="todo-time">Status checked by 12 Dec 2026, 05:35 IST; exact CRC-run times were not retained.</span>
-          </li>
-          <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Luna quota and transfer limit</span><span class="todo-status todo-status--blocked">Not verified</span></div>
-            <p class="todo-description">Verify the Fiesta-specific Luna storage quota and confirm available space meets the agreed safety limit before transferring world data.</p>
-            <span class="todo-time">Quota verification was still outstanding at the 12 Dec 2026, 05:35 IST checkpoint.</span>
-          </li>
-          <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Spear Swapper Helper compatibility</span><span class="todo-status todo-status--blocked">Not started</span></div>
-            <p class="todo-description">Assess the requested plugin and confirm compatibility before installing or updating it.</p>
-            <span class="todo-time">Not verified at the 12 Dec 2026, 05:35 IST checkpoint.</span>
+            <span class="todo-time">Status retained by 12 Dec 2026, 05:35 IST; exact CRC-run times were not retained.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Folia compatibility audit and prototype</span><span class="todo-status todo-status--blocked">Deferred</span></div>
-            <p class="todo-description">No compatibility audit or implementation prototype has started. Plugins need genuine Folia support.</p>
-            <span class="todo-time">Deferred at the 12 Dec 2026, 05:35 IST checkpoint.</span>
+            <p class="todo-description">No compatibility audit or implementation prototype has started. Plugin support must be verified before considering Folia adoption.</p>
+            <span class="todo-time">Deferred in the 12 Dec 2026, 05:35 IST project check; no newer result in the log review.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Configuration, plugin, and redistribution audit</span><span class="todo-status todo-status--blocked">Not rechecked</span></div>
             <p class="todo-description">The broader public/private configuration, plugin, and redistribution audit was not rechecked for this update.</p>
-            <span class="todo-time">Not rechecked as of 12 Dec 2026, 05:41 IST.</span>
+            <span class="todo-time">Not rechecked in the 13 Dec log review.</span>
           </li>
         </ul>
       </section>
     </div>
+
+    <section class="community-wrap" aria-labelledby="community-title">
+      <h2 id="community-title" class="community-heading">Community feedback and decisions</h2>
+      <p class="evidence-scope">Anonymous reports and requests from local logs through about 00:35 IST on 13 Dec 2026. They are not live tests or proof of a current fault or policy. Expand an item to see what needs checking.</p>
+
+      <div class="community-board">
+        <section class="todo-group todo-group--reported" aria-labelledby="reported-title">
+          <h2 id="reported-title">Reported for investigation</h2>
+          <span class="todo-group-count">Reproduce or verify before describing as a confirmed issue</span>
+          <ul class="todo-list">
+            <li class="feedback-item">
+              <details>
+                <summary><span>Low TPS, especially entering the Nether</span><span class="todo-status todo-status--progress">Reported</span><span class="feedback-evidence">Evidence through ~00:35 IST · 13 Dec 2026</span></summary>
+                <div class="feedback-body"><p>Player reports alone do not establish a TPS problem or fix. Still needed: fresh TPS/MSPT measurements during Nether entry and a comparison period. Discord and DMs were not reviewed.</p></div>
+              </details>
+            </li>
+            <li class="feedback-item">
+              <details>
+                <summary><span>Claim size and access interactions</span><span class="todo-status todo-status--progress">Reported</span><span class="feedback-evidence">Older reports in logs reviewed through ~00:35 IST · 13 Dec</span></summary>
+                <div class="feedback-body"><p>Reports mention larger farm claims and claim-access or interaction trouble with chests, buttons, and levers. Older reports are not proof of a current fault. Still needed: check current claim limits and permissions, then reproduce interactions with an appropriate test claim.</p></div>
+              </details>
+            </li>
+            <li class="feedback-item">
+              <details>
+                <summary><span>Gold farm and turtle eggs</span><span class="todo-status todo-status--progress">Reported</span><span class="feedback-evidence">Evidence through ~00:35 IST · 13 Dec 2026</span></summary>
+                <div class="feedback-body"><p>A report says the farm plugin does not respond to turtle eggs. It has not been reproduced. Still needed: verify the installed plugin version and test the behavior under controlled conditions.</p></div>
+              </details>
+            </li>
+            <li class="feedback-item">
+              <details>
+                <summary><span>Mined spawner drops</span><span class="todo-status todo-status--progress">Reported</span><span class="feedback-evidence">Evidence through ~00:35 IST · 13 Dec 2026</span></summary>
+                <div class="feedback-body"><p>A player asked why a mined spawner did not drop. This is not confirmed as a bug. Still needed: verify intended mechanics and the current relevant configuration before promising any change.</p></div>
+              </details>
+            </li>
+            <li class="feedback-item">
+              <details>
+                <summary><span>Crop leaderboard commands</span><span class="todo-status todo-status--progress">Needs verification</span><span class="feedback-evidence">Commands discussed in logs through ~00:35 IST · 13 Dec</span></summary>
+                <div class="feedback-body"><p><code>/planttop</code> and <code>/plantowners &lt;plant name&gt;</code> were announced and invoked, but that does not confirm correct output. Still needed: verify output, permissions, claimed-land counting, and invalid-argument behavior.</p></div>
+              </details>
+            </li>
+            <li class="feedback-item">
+              <details>
+                <summary><span>Litematica policy</span><span class="todo-status todo-status--progress">Not verified</span><span class="feedback-evidence">Policy discussion in logs through ~00:35 IST · 13 Dec</span></summary>
+                <div class="feedback-body"><p>A chat response said use was allowed, but that does not verify current live policy or settings. Still needed: confirm the current rule before describing Litematica as allowed.</p></div>
+              </details>
+            </li>
+            <li class="feedback-item">
+              <details>
+                <summary><span>Spawn and spear swapper helpers</span><span class="todo-status todo-status--progress">Not verified</span><span class="feedback-evidence">Reports span logs reviewed through ~00:35 IST · 13 Dec</span></summary>
+                <div class="feedback-body"><p>A report says the spawn swapper worked; an earlier chat said a spear helper had been added. This updates the existing helper-compatibility task rather than adding a duplicate. Still needed: verify installed versions and test current behavior for both.</p></div>
+              </details>
+            </li>
+          </ul>
+        </section>
+
+        <section class="todo-group todo-group--proposed" aria-labelledby="proposed-title">
+          <h2 id="proposed-title">Proposed</h2>
+          <span class="todo-group-count">Not confirmed as implemented or approved</span>
+          <ul class="todo-list">
+            <li class="feedback-item">
+              <details>
+                <summary><span>Explosion block protection</span><span class="todo-status todo-status--progress">Proposed</span><span class="feedback-evidence">Request in logs through ~00:35 IST · 13 Dec</span></summary>
+                <div class="feedback-body"><p>The requested behavior is to prevent block damage from TNT, TNT minecarts, and creepers while still allowing player damage. A chat description is not implementation evidence. Still needed: check current behavior, define scope, and test block and player damage separately before calling it live.</p></div>
+              </details>
+            </li>
+          </ul>
+        </section>
+
+        <section class="todo-group todo-group--decision" aria-labelledby="decision-title">
+          <h2 id="decision-title">Awaiting a decision</h2>
+          <span class="todo-group-count">No policy choice or change is assumed</span>
+          <ul class="todo-list">
+            <li class="feedback-item">
+              <details>
+                <summary><span>TNT-dependent cobblestone farm</span><span class="todo-status todo-status--blocked">Awaiting clarification</span><span class="feedback-evidence">Report in logs through ~00:35 IST · 13 Dec</span></summary>
+                <div class="feedback-body"><p>A report says the farm does not work when TNT duplication is unavailable. The logs do not establish whether the request is to allow duplication or find a compatible farm design. Still needed: check current rules and get clarification before proposing any server change. No change is proposed here.</p></div>
+              </details>
+            </li>
+            <li class="feedback-item">
+              <details>
+                <summary><span>Keep Inventory</span><span class="todo-status todo-status--blocked">No decision recorded</span><span class="feedback-evidence">Discussion in logs through ~00:35 IST · 13 Dec</span></summary>
+                <div class="feedback-body"><p>The discussion recorded no decision. Still needed: an explicit decision before this can be treated as policy or implementation work.</p></div>
+              </details>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </section>
 
     <details class="history">
       <summary>Previous recovery and regular-SMP notices</summary>
@@ -215,7 +306,7 @@
       </div>
     </details>
 
-    <footer class="footer">FiestaSMP · Status prepared 12 December 2026, 05:41 IST · No completion date or overall percentage assigned</footer>
+    <footer class="footer">FiestaSMP · Status update: 13 December 2026 · No completion date or percentage assigned</footer>
   </main>
 </body>
 </html>
