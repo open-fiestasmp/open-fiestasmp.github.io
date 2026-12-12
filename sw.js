@@ -1,11 +1,12 @@
-// FiestaSMP Service Worker - Ultra-lightweight Offline & Low-Bandwidth Acceleration
-const CACHE_NAME = 'fiestasmp-v20261212';
+// Revalidate site files on normal visits; use the cache only when offline.
+const CACHE_NAME = 'fiestasmp-v20261213-2';
 const CORE_PRECACHE = [
   '/',
   '/index.html',
   '/server-icon.webp',
   '/assets/css/fiesta.min.css?v=20261109',
-  '/assets/js/mobile-nav.min.js?v=20261212-4',
+  '/assets/css/fiesta-terminal.css?v=20261213-1',
+  '/assets/js/mobile-nav.min.js?v=20261213-2',
   '/assets/js/home-gallery-random.js?v=20261212-1',
   '/assets/img/news/spawn-route/new-spawn-gate-shore-540.webp',
   '/assets/img/news/spawn-route/new-spawn-gate-shore-960.webp'
@@ -39,35 +40,38 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // HTML Navigation: Network-First with Cache fallback
-  if (req.mode === 'navigate' || req.headers.get('accept')?.includes('text/html')) {
-    event.respondWith(
-      fetch(req).then((res) => {
-        if (res.ok) {
-          const resClone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, resClone));
-        }
-        return res;
-      }).catch(() => {
-        return caches.match(req).then((cached) => cached || caches.match('/index.html'));
-      })
-    );
-    return;
-  }
+  const isDocument = req.mode === 'navigate' || req.headers.get('accept')?.includes('text/html');
+  const isStaticAsset = url.pathname.startsWith('/assets/') ||
+    /\.(?:webp|jpe?g|png|gif|svg|ico|css|js|xml|json|txt|webmanifest)$/i.test(url.pathname);
 
-  // Static Assets (CSS, JS, WebP, JPG, PNG, SVG): Cache-First
-  if (url.pathname.startsWith('/assets/') || url.pathname.endsWith('.webp') || url.pathname.endsWith('.css') || url.pathname.endsWith('.js')) {
-    event.respondWith(
-      caches.match(req).then((cached) => {
-        if (cached) return cached;
-        return fetch(req).then((res) => {
-          if (res.ok) {
-            const resClone = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, resClone));
-          }
-          return res;
-        });
-      })
-    );
+  if (isDocument || isStaticAsset) {
+    event.respondWith(fetchFreshOrCached(req, isDocument));
   }
 });
+
+async function fetchFreshOrCached(request, isDocument) {
+  const cache = await caches.open(CACHE_NAME);
+
+  try {
+    // Bypass both the service-worker cache and fresh browser HTTP cache entries.
+    const response = await fetch(request.url, {
+      cache: 'no-cache',
+      credentials: request.credentials,
+      headers: request.headers,
+      redirect: 'follow'
+    });
+    if (response.ok) {
+      try {
+        await cache.put(request, response.clone());
+      } catch (_) {
+        // A successful network response should still be returned if caching fails.
+      }
+    }
+    return response;
+  } catch (_) {
+    const cached = await cache.match(request, { ignoreSearch: true });
+    if (cached) return cached;
+    if (isDocument) return (await cache.match('/index.html')) || Response.error();
+    return Response.error();
+  }
+}

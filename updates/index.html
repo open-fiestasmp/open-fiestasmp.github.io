@@ -74,7 +74,7 @@
       .todo-group { padding: 12px; }
     }
   </style>
-  <link rel="stylesheet" href="/assets/css/fiesta-terminal.css?v=20261212-4">
+  <link rel="stylesheet" href="/assets/css/fiesta-terminal.css?v=20261213-1">
 </head>
 <body>
   <header class="topbar">
@@ -308,5 +308,14 @@
 
     <footer class="footer">FiestaSMP · Status update: 13 December 2026 · No completion date or percentage assigned</footer>
   </main>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function() {
+        navigator.serviceWorker.register("/sw.js?v=20261213-2", { updateViaCache: "none" })
+          .then(function(registration) { return registration.update(); })
+          .catch(function() {});
+      });
+    }
+  </script>
 </body>
 </html>

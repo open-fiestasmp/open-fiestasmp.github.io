@@ -225,10 +225,12 @@
         });
     }
 
-    // 5. Register Service Worker for instant offline/2G cache acceleration
+    // 5. Register the freshness-checking service worker and check for updates.
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function() {
-        navigator.serviceWorker.register("/sw.js").catch(function() {});
+        navigator.serviceWorker.register("/sw.js?v=20261213-2", { updateViaCache: "none" })
+          .then(function(registration) { return registration.update(); })
+          .catch(function() {});
       });
     }
   }
