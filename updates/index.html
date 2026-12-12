@@ -93,7 +93,7 @@
 
   <main class="container">
     <p class="last-checked"><strong>Page update:</strong> <time datetime="2026-12-13">13 December 2026</time>. The local log review included messages through about <time datetime="2026-12-13T00:35:00+05:30">00:35 IST</time>.</p>
-    <p class="evidence-scope">Evidence is from local Minecraft and queue logs only; Discord and DMs were not reviewed. The log review is not a fresh check of live settings or behavior. Each item below shows its own latest evidence date and remaining check.</p>
+    <p class="evidence-scope">Community evidence is from local Minecraft and queue logs; Discord and DMs were not reviewed. The Keep Inventory item also reflects a direct project update received on 13 Dec. These sources are not fresh checks of live settings or behavior. Each item below shows its latest evidence date and remaining check.</p>
 
     <aside class="production-note"><strong>Production safety:</strong> At the last retained project check on 12 December, world eviction and remote offload were disabled. WorldTier and Chunky results below refer to candidate code in open PRs, not deployed changes. No server settings were changed for this update.</aside>
 
@@ -208,7 +208,7 @@
       <div class="community-board">
         <section class="todo-group todo-group--reported" aria-labelledby="reported-title">
           <h2 id="reported-title">Reported for investigation</h2>
-          <span class="todo-group-count">Reproduce or verify before describing as a confirmed issue</span>
+          <span class="todo-group-count">Verify before describing an issue or feature as confirmed</span>
           <ul class="todo-list">
             <li class="feedback-item">
               <details>
@@ -252,6 +252,12 @@
                 <div class="feedback-body"><p>A report says the spawn swapper worked; an earlier chat said a spear helper had been added. This updates the existing helper-compatibility task rather than adding a duplicate. Still needed: verify installed versions and test current behavior for both.</p></div>
               </details>
             </li>
+            <li class="feedback-item">
+              <details>
+                <summary><span>Keep Inventory</span><span class="todo-status todo-status--progress">Implemented (reported)</span><span class="feedback-evidence">Project update · 13 Dec 2026</span></summary>
+                <div class="feedback-body"><p>A project update reports that Keep Inventory has been implemented. The live setting and player behavior were not independently checked for this page; verify both before describing it as confirmed active.</p></div>
+              </details>
+            </li>
           </ul>
         </section>
 
@@ -276,12 +282,6 @@
               <details>
                 <summary><span>TNT-dependent cobblestone farm</span><span class="todo-status todo-status--blocked">Awaiting clarification</span><span class="feedback-evidence">Report in logs through ~00:35 IST · 13 Dec</span></summary>
                 <div class="feedback-body"><p>A report says the farm does not work when TNT duplication is unavailable. The logs do not establish whether the request is to allow duplication or find a compatible farm design. Still needed: check current rules and get clarification before proposing any server change. No change is proposed here.</p></div>
-              </details>
-            </li>
-            <li class="feedback-item">
-              <details>
-                <summary><span>Keep Inventory</span><span class="todo-status todo-status--blocked">No decision recorded</span><span class="feedback-evidence">Discussion in logs through ~00:35 IST · 13 Dec</span></summary>
-                <div class="feedback-body"><p>The discussion recorded no decision. Still needed: an explicit decision before this can be treated as policy or implementation work.</p></div>
               </details>
             </li>
           </ul>
