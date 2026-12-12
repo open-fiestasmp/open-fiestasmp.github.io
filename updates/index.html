@@ -92,10 +92,10 @@
   </section>
 
   <main class="container">
-    <p class="last-checked"><strong>Page update:</strong> <time datetime="2026-12-13T02:53:00+05:30">13 December 2026, 02:53 IST</time>. Server services were checked at <time datetime="2026-12-13T02:52:51+05:30">02:52 IST</time>; the log was read through about 02:52 IST. The latest TPS sample is from 02:52:11 IST. The verified-copy result and recovery-output preparation were reported in the main chat at about 02:50 IST. Older project and community evidence remains dated on each item.</p>
-    <p class="evidence-scope">Server recovery details combine read-only service/log checks with the ongoing main Codex chat; they are point-in-time observations, not a guarantee of current availability. Community evidence is from local Minecraft and queue logs; Discord and DMs were not reviewed. The Keep Inventory item also reflects a direct project update received on 13 Dec. Each item shows its latest evidence and remaining check.</p>
+    <p class="last-checked"><strong>Page update:</strong> <time datetime="2026-12-13T03:15:00+05:30">13 December 2026, 03:15 IST</time>. The game service was confirmed active after restart at <time datetime="2026-12-13T03:07:38+05:30">03:07:38 IST</time>. The latest retained server and archive checks were reported through about 03:12; the time of the later health sample was not retained. A saved-data load error was logged at 02:59. Older project and community evidence remains dated on each item.</p>
+    <p class="evidence-scope">Server recovery details combine timestamped service and log checks with operations updates; they are point-in-time observations, not a guarantee of current availability. Community evidence is from local Minecraft and queue logs; Discord and DMs were not reviewed. Keep Inventory implementation is reflected from a direct project update; its live setting and player behavior were not checked in this refresh. Each item shows its latest evidence and remaining check.</p>
 
-    <aside class="production-note"><strong>Server recovery · in progress:</strong> Repeated corruption errors in the CoreProtect history database led the main chat to temporarily disable the plugin and restart Paper. At 02:52:51 IST, the game, proxy, queue, and global-queue services were active with zero systemd-recorded restarts. No corruption markers appeared in the log since the restart. A compressed copy of the closed database passed archive and checksum verification against the source, which remains untouched. No pre-existing local backup was found. A separate recovery output is being prepared; recovery is not complete. The latest TPS sample was 19.9 / 16.5 / 18.0 at 02:52:11 IST (1 / 5 / 15 minutes). Continue monitoring; this is not a Nether-specific or real-client latency test. Production world eviction and remote offload were disabled at their last retained check on 12 December and were not rechecked during this incident check. WorldTier and Chunky results below refer to candidate code in open PRs, not deployed changes.</aside>
+    <aside class="production-note"><strong>Server recovery and performance · in progress:</strong> Server operators report that repeated CoreProtect history-database errors led to the plugin being disabled and Paper restarted. A compressed preservation copy passed archive and checksum checks; the original was left untouched. Recovery work is paused while performance is investigated; no database recovery or plugin re-enable is complete. A separate saved-data load error appeared at 02:59. A current saved-world data file later failed an integrity check, while its matching copy from <code>snapshot-2026-11-27-5</code> passed; a safe repair has not been verified. The latest post-restart log sample showed no repeat database or saved-data load errors. A server-side performance adjustment was applied during the restart. A later health sample reported 20 TPS over 5 seconds and 19.22 / 19.73 over 5 / 15 minutes; its exact time was not retained, and the longer windows may include pre-restart time. This is not enough to establish a lasting improvement or identify the cause. The game service was active at 03:07:38. No current player count is shown. Production world eviction and remote offload were disabled at their last retained check on 12 December and were not rechecked during this update. WorldTier and Chunky results below refer to candidate code in open PRs, not deployed changes.</aside>
 
     <div class="todo-board" aria-label="Verified and existing project work">
       <section class="todo-group todo-group--verified" aria-labelledby="verified-title">
@@ -141,7 +141,7 @@
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">CoreProtect database preservation copy</span><span class="todo-status todo-status--done">Copy verified</span></div>
             <p class="todo-description">A compressed copy of the closed database passed archive-frame and checksum verification against the source. The original remains untouched. This confirms a preservation copy only; database recovery is not complete.</p>
-            <span class="todo-time">Verified in the main chat at about 02:50 IST, 13 Dec 2026.</span>
+            <span class="todo-time">Verified in an operations update at about 02:50 IST, 13 Dec 2026.</span>
           </li>
         </ul>
       </section>
@@ -151,14 +151,19 @@
         <span class="todo-group-count">Statuses and measurements are dated</span>
         <ul class="todo-list">
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Separate CoreProtect recovery output</span><span class="todo-status todo-status--progress">Preparing</span></div>
-            <p class="todo-description">The verified preservation copy is being used to prepare a separate recovery output. Keep the damaged original untouched and CoreProtect disabled. The output still needs validation before any recovery or plugin re-enable decision.</p>
-            <span class="todo-time">Preparation reported in the main chat at about 02:50 IST, 13 Dec 2026.</span>
+            <div class="todo-title-row"><span class="todo-title">CoreProtect recovery work</span><span class="todo-status todo-status--progress">Paused</span></div>
+            <p class="todo-description">The preservation copy is verified, but recovery work is paused while server performance is investigated. The original remains untouched, CoreProtect remains disabled, and no database recovery or plugin re-enable is complete.</p>
+            <span class="todo-time">Latest retained operations update: about 03:07 IST, 13 Dec 2026.</span>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Post-restart server stability</span><span class="todo-status todo-status--progress">Monitoring</span></div>
-            <p class="todo-description">The game, proxy, queue, and global-queue services were active with zero systemd-recorded restarts. No corruption markers appeared after CoreProtect was disabled. The latest TPS sample was 19.9 / 16.5 / 18.0 over 1 / 5 / 15 minutes; keep checking for renewed errors and monitor performance. This does not verify client routing or Nether-specific TPS.</p>
-            <span class="todo-time">Services checked: 13 Dec 2026, 02:52:51 IST. Log through about 02:52 IST. TPS sample: 02:52:11 IST.</span>
+            <div class="todo-title-row"><span class="todo-title">Post-restart performance check</span><span class="todo-status todo-status--progress">Monitoring</span></div>
+            <p class="todo-description">The game service was active after restart. An early sample at 03:08:32 showed 13.3 TPS over 1 / 5 / 15 minutes; a later health sample reported 20 TPS over 5 seconds and 19.22 / 19.73 over 5 / 15 minutes. The later sample time was not retained, and its longer windows may include pre-restart time. Keep monitoring; a brief sample does not confirm a lasting fix or explain the earlier low TPS. Proxy and queue status were not rechecked after restart.</p>
+            <span class="todo-time">Game service checked: 13 Dec 2026, 03:07:38 IST. Later TPS report: after restart; exact time not retained. Operations log checked through about 03:12 IST.</span>
+          </li>
+          <li class="todo-item">
+            <div class="todo-title-row"><span class="todo-title">Saved-world data repair</span><span class="todo-status todo-status--progress">Validation pending</span></div>
+            <p class="todo-description">A saved-data load error appeared at 02:59. Later checks found one current saved-world data file that failed integrity validation; its corresponding file in <code>snapshot-2026-11-27-5</code> passed. The latest post-restart log sample showed no repeat load error, but a safe replacement and full validation are not complete.</p>
+            <span class="todo-time">Load error: 13 Dec 2026, 02:59 IST. Integrity comparison: by about 03:12 IST. No repair verified.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Independent review of three PRs</span><span class="todo-status todo-status--progress">In progress</span></div>
@@ -194,8 +199,8 @@
         <ul class="todo-list">
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Validate CoreProtect recovery output</span><span class="todo-status todo-status--blocked">Not verified</span></div>
-            <p class="todo-description">The preservation copy is verified, but the separate recovery output is not. Validate its integrity and history before considering a restore or re-enabling CoreProtect. The original remains preserved; database recovery is not complete.</p>
-            <span class="todo-time">Latest main-chat update: about 02:50 IST, 13 Dec 2026.</span>
+            <p class="todo-description">The preservation copy is verified, but no separate recovery output has passed validation. Validate any new output and its history before considering a restore or re-enabling CoreProtect. The original remains preserved; database recovery is not complete.</p>
+            <span class="todo-time">Latest retained operations update: about 03:07 IST, 13 Dec 2026.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Production offload pilot</span><span class="todo-status todo-status--blocked">Not started</span></div>
@@ -232,8 +237,8 @@
           <ul class="todo-list">
             <li class="feedback-item">
               <details>
-                <summary><span>Low TPS, especially entering the Nether</span><span class="todo-status todo-status--progress">Monitoring</span><span class="feedback-evidence">Player reports through ~00:35 IST; TPS sample 02:52:11 IST · 13 Dec</span></summary>
-                <div class="feedback-body"><p>The 02:52:11 sample showed 19.9 / 16.5 / 18.0 TPS over 1 / 5 / 15 minutes; a 02:39 startup sample was 14.7 / 14.7 / 14.7. These readings do not establish a Nether-specific fault or prove a fix. Still needed: sustained TPS/MSPT measurements during Nether entry and after the server settles. Discord and DMs were not reviewed.</p></div>
+                <summary><span>Low TPS, especially entering the Nether</span><span class="todo-status todo-status--progress">Monitoring</span><span class="feedback-evidence">Player reports through ~00:35 IST; post-restart sample 03:08:32 IST · 13 Dec</span></summary>
+                <div class="feedback-body"><p>The first retained post-restart sample at 03:08:32 showed 13.3 / 13.3 / 13.3 TPS over 1 / 5 / 15 minutes. An earlier 02:52:11 sample was 19.9 / 16.5 / 18.0. These readings do not establish a Nether-specific fault or confirm an improvement. Still needed: sustained TPS/MSPT measurements during Nether entry and after the server settles. Discord and DMs were not reviewed.</p></div>
               </details>
             </li>
             <li class="feedback-item">
@@ -274,8 +279,8 @@
             </li>
             <li class="feedback-item">
               <details>
-                <summary><span>Keep Inventory</span><span class="todo-status todo-status--progress">Implemented (reported)</span><span class="feedback-evidence">Project update · 13 Dec 2026</span></summary>
-                <div class="feedback-body"><p>A project update reports that Keep Inventory has been implemented. The live setting and player behavior were not independently checked for this page; verify both before describing it as confirmed active.</p></div>
+                <summary><span>Keep Inventory</span><span class="todo-status todo-status--progress">Implemented · live check pending</span><span class="feedback-evidence">Project update · 13 Dec 2026</span></summary>
+                <div class="feedback-body"><p>Keep Inventory has been implemented. Its live setting and player behavior were not independently checked in this status refresh, so this page does not claim that it is currently active.</p></div>
               </details>
             </li>
           </ul>
