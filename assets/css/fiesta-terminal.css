@@ -200,12 +200,15 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); }
 
 .ms-hero-showcase {
   margin-bottom: 1.4rem;
-  padding: clamp(16px, 3vw, 30px);
+  padding: 0;
   border: 1px solid var(--border-medium);
   background: var(--bg-container);
   background-image: none;
 }
-.ms-hero-inner { gap: clamp(18px, 3vw, 34px); }
+.ms-hero-inner {
+  gap: clamp(18px, 3vw, 34px);
+  align-items: start;
+}
 .ms-hero-tagline {
   color: var(--gold-hover);
   font-size: .78rem;
@@ -246,6 +249,21 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); }
   border: 1px solid var(--border-medium);
   background: transparent;
   color: var(--text-muted);
+}
+@media (min-width: 901px) {
+  .conn-header { gap: 6px; }
+  .conn-title {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: .76rem;
+    letter-spacing: .02em;
+  }
+  .conn-port-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: .66rem;
+    padding-inline: 4px;
+  }
 }
 .conn-address { color: var(--text-main); font-size: 1rem; }
 .conn-hint { color: var(--text-faint); }
@@ -511,7 +529,6 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); }
   .ms-hero-inner { grid-template-columns: 1fr; }
   .ms-hero-visual { grid-row: 1; }
   .ms-hero-img { max-height: 48vh; object-fit: cover; }
-  .ms-hero-showcase { padding: 14px; }
   .connection-panel, .ms-portal-grid, .ms-home-news-grid,
   .ms-news-grid, .ms-directory-grid, .ms-support-forms-grid,
   .ms-gallery-grid { grid-template-columns: 1fr; }
