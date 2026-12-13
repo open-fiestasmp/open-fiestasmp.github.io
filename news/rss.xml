@@ -9,10 +9,23 @@
     <managingEditor>debarkak@fiestasmp (FiestaSMP Newsroom)</managingEditor>
     <webMaster>fiestamg@murena.io (FiestaSMP Webmaster)</webMaster>
     <copyright>&#169; 2019 - 2026 debarkak &#8226; 2026 - 2027 FiestaSMP Team</copyright>
-    <lastBuildDate>Sun, 13 Dec 2026 13:25:00 +0530</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 17:40:00 +0530</lastBuildDate>
 
     <atom:link href="https://fiestamc.neocities.org/news/index.xml" rel="self" type="application/rss+xml" />
 
+
+    <item>
+      <title>World Border and Chunk Trim: Planning Update</title>
+      <link>https://fiestamc.neocities.org/news/world-border-reduction-planning/</link>
+      <pubDate>Sun, 13 Dec 2026 17:40:00 +0530</pubDate>
+      <dc:creator>FiestaSMP Team</dc:creator>
+      <guid isPermaLink="true">https://fiestamc.neocities.org/news/world-border-reduction-planning/</guid>
+      <description>The planned world border reduction and chunk trim are still being scoped. Existing builds are under review; no final size or trim date is confirmed.</description>
+      <content:encoded><![CDATA[<p>FiestaSMP plans to reduce the world border and trim most generated chunks to address storage pressure. We regret the inconvenience. With current storage constraints, reducing the world is necessary.</p>
+<p>The team is still checking which existing bases and builds need to be kept before setting the new boundary. Known claim data does not account for every base, so it is not enough to choose a safe border by itself. The last reported border check, at 13:49 IST on 13 December, found it unchanged.</p>
+<p>No final border size or trim date has been confirmed, and no trim start has been reported or verified. This remains a plan, not a completed change. We will post the confirmed scope when it is settled.</p>
+]]></content:encoded>
+    </item>
 
     <item>
       <title>Important Storage Notice: World Border Reduction Planned</title>

@@ -92,10 +92,10 @@
   </section>
 
   <main class="container">
-    <p class="last-checked"><strong>Page update:</strong> <time datetime="2026-12-13T17:24:00+05:30">13 December 2026, 17:24 IST</time>. The latest operations report was received from the main chat at 17:23 IST; direct check times are listed per item, and missing times are marked as historical. GitHub PR and CI state was rechecked at 17:24 IST. The latest reliable numeric TPS report remains 04:16:41 IST; saved-world file integrity was last rechecked at 04:37:51 IST. Host probes are not real-player gameplay or latency tests. No current player count or completion date is shown.</p>
+    <p class="last-checked"><strong>Page update:</strong> <time datetime="2026-12-13T17:50:00+05:30">13 December 2026, 17:50 IST</time>. The latest operations report was received from the main chat at 17:45 IST; direct check times are listed per item, and missing times are marked as historical. GitHub PR and CI state was rechecked at 17:50 IST. The latest reliable numeric TPS report remains 04:16:41 IST; saved-world file integrity was last rechecked at 04:37:51 IST. Host probes are not real-player gameplay or latency tests. No current player count or completion date is shown.</p>
     <p class="evidence-scope">Server recovery details are point-in-time checks, not a guarantee of current availability. Community evidence is from local Minecraft and queue logs through about 00:35 IST on 13 Dec; this refresh did not produce a reliable newer anonymous feedback scan. Discord and DMs were not reviewed. Keep Inventory implementation is reflected from a direct project update; its live setting and player behavior were not checked in this refresh. Each item shows its latest evidence and remaining check.</p>
 
-    <aside class="production-note"><strong>Backup and transfer recovery · in progress:</strong> The 13 Dec backup run failed safely after the remote snapshot contained access markers missing from the local world folders; it did not publish a new snapshot. Autosave was briefly disabled during capture cleanup and later confirmed back on; the exact confirmation time was not retained. The isolated Luna SFTP test used a previously trusted host key. Its synthetic upload and remote verification passed, but the five-minute run timed out during account-usage scanning before fetch/hash verification and verified removal. It was not a full round trip. A temporary test folder was found; cleanup commands returned successfully, but a final absence check is still pending. The latest main-chat report says production WorldTier eviction/offload remains disabled and Chunky generation is idle; the direct command time was not retained. Oracle root storage was last reported at about 32 GiB free (84% used); its measurement time was not retained, so this is historical, not live. Real-player gameplay and latency checks remain separate from host-to-host probes.</aside>
+    <aside class="production-note"><strong>Backup and transfer recovery · in progress:</strong> The initial 13 Dec backup run failed its marker consistency check and did not publish a snapshot. A guarded retry started at 17:28 IST after preflight checks passed, but stopped safely when a world data file changed during copying. The temporary capture was discarded and autosave was re-enabled; no snapshot was published. The reason for the file change and a safe repeatable capture remain under investigation. The isolated Luna SFTP test used a previously trusted host key. Its synthetic upload and remote verification passed, but the five-minute run timed out during account-usage scanning before fetch/hash verification and verified removal. It was not a full round trip. Cleanup commands for the temporary test folder returned successfully; a final absence check remains pending. The latest operations report says production WorldTier eviction/offload remains disabled, Chunky had no task running at 17:28 IST, and all four public world repositories have Dec 12 releases. Storage headroom was checked again around 17:32 IST; exact host figures are omitted here. Real-player gameplay and latency checks remain separate from host-to-host probes.</aside>
 
     <div class="todo-board" aria-label="Verified and existing project work">
       <section class="todo-group todo-group--verified" aria-labelledby="verified-title">
@@ -109,12 +109,12 @@
             <div class="todo-links"><a class="todo-link" href="https://github.com/open-fiestasmp/FiestaWorldTier/pull/4" target="_blank" rel="noopener noreferrer">WorldTier PR #4</a></div>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Paper integration checks</span><span class="todo-status todo-status--done">Checks passed</span></div>
-            <p class="todo-description">Paper integration PR #1 passed its exact-head Actions run. Checks covered restore failures/timeouts, full region bundles, disk-full recovery, loopback client chunk delivery, and Paper/Chunky task coordination. The first run hit Maven Central HTTP 429; the rerun passed. No deployment is implied.</p>
-            <span class="todo-time">Verified 12 Dec 2026, 05:33 IST.</span>
+            <div class="todo-title-row"><span class="todo-title">Paper integration checks</span><span class="todo-status todo-status--done">Current-head checks passed</span></div>
+            <p class="todo-description">Paper integration PR #1 remains open and unmerged. Both CI checks on its current PR head succeeded; the latest completed 13 Dec at 08:27 IST. An earlier exact-head run covered restore failures/timeouts, full region bundles, disk-full recovery, loopback client chunk delivery, and Paper/Chunky task coordination. Its first attempt hit Maven Central HTTP 429; the rerun passed. That detailed run is for an earlier PR head, not the current one. No deployment is implied.</p>
+            <span class="todo-time">Current-head CI rechecked 13 Dec 2026, 17:50 IST; latest run completed 08:27 IST. Earlier detailed run completed 12 Dec 2026, 05:33 IST.</span>
             <div class="todo-links">
               <a class="todo-link" href="https://github.com/open-fiestasmp/FiestaWorldTierPaper/pull/1" target="_blank" rel="noopener noreferrer">Paper PR #1</a>
-              <a class="todo-link" href="https://github.com/open-fiestasmp/FiestaWorldTierPaper/actions/runs/48895172606" target="_blank" rel="noopener noreferrer">Exact-head Actions run</a>
+              <a class="todo-link" href="https://github.com/open-fiestasmp/FiestaWorldTierPaper/actions/runs/48895172606" target="_blank" rel="noopener noreferrer">Earlier-head Actions run</a>
             </div>
           </li>
           <li class="todo-item">
@@ -167,8 +167,8 @@
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Review remaining PRs and verify Chunky deployment</span><span class="todo-status todo-status--progress">In progress</span></div>
-            <p class="todo-description">GitHub state rechecked 13 Dec 2026, 17:24 IST: WorldTier PR #4 is open as a draft and all six checks succeeded; latest check completed 12 Dec at 01:54 IST. Paper integration PR #1 is open and both checks succeeded; latest check completed 13 Dec at 08:27 IST. Chunky PR #9 is merged; its latest build succeeded 12 Dec at 04:36 IST (an earlier run was skipped), but production installation is unverified. FiestaTieredDaemon PR #2 is open as a draft and both Go checks succeeded 13 Dec at 11:57 IST. No merge or deployment is inferred beyond those states.</p>
-            <span class="todo-time">PR state rechecked 13 Dec 2026, 17:24 IST. CI completion times are historical and shown above.</span>
+            <p class="todo-description">GitHub state rechecked 13 Dec 2026, 17:50 IST: WorldTier PR #4 is open as a draft and all six checks succeeded; the latest completed 12 Dec at 01:54 IST. Paper integration PR #1 is open and both current-head checks succeeded; the latest completed 13 Dec at 08:27 IST. Chunky PR #9 is merged; its latest build succeeded 12 Dec at 04:36 IST (an earlier run was skipped), but production installation is unverified. FiestaSMP Tiered Daemon PR #2 is open as a draft and both Go checks succeeded 13 Dec at 11:57 IST. No deployment is inferred beyond those states.</p>
+            <span class="todo-time">PR state rechecked 13 Dec 2026, 17:50 IST. CI completion times are historical and shown above.</span>
             <div class="todo-links">
               <a class="todo-link" href="https://github.com/open-fiestasmp/FiestaWorldTier/pull/4" target="_blank" rel="noopener noreferrer">WorldTier PR #4</a>
               <a class="todo-link" href="https://github.com/open-fiestasmp/FiestaWorldTierPaper/pull/1" target="_blank" rel="noopener noreferrer">Paper PR #1</a>
@@ -183,8 +183,8 @@
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Storage and backups</span><span class="todo-status todo-status--progress">Space constrained</span></div>
-            <p class="todo-description">The 13 Dec backup run failed safely because remote snapshot metadata contained access markers missing from the local world folders; no new snapshot was published. Autosave was briefly disabled during capture cleanup and later confirmed back on. A candidate preflight adjustment passed two local regression tests, but comparison with public snapshots is still in progress and no production fix is verified. Reconcile the mismatch and verify a new backup before treating this as resolved. Oracle root storage was last reported at about 32 GiB free (84% used); that measurement time was not retained and must be treated as historical, not current. An enforceable Fiesta-specific quota on Luna remains unverified.</p>
-            <span class="todo-time">Backup timer run: 13 Dec 2026, 04:00:55 IST; failure completion and autosave confirmation times not retained. Candidate checks reported 17:23 IST. Storage measurement time not retained.</span>
+            <p class="todo-description">The first 13 Dec backup run failed safely because the remote snapshot included access markers absent from the local copy. A guarded retry then passed its preflight checks, but the capture stopped safely when a world data file changed during copying; its temporary capture was discarded, autosave was re-enabled, and no snapshot was published. Two candidate marker-filter regression checks passed at 17:23 IST and were reported still passing at 17:45 IST. The mismatch and changing-file behavior remain under investigation; no production fix is verified. Reconcile the source data and verify a complete backup before treating this as resolved. Storage remains a constraint; exact server figures are omitted. An enforceable Fiesta-specific quota on Luna remains unverified.</p>
+            <span class="todo-time">Initial backup run: 13 Dec 2026, 04:00:55 IST. Guarded retry started 17:28 IST; safe abort and autosave recovery were confirmed by the 17:45 IST operations report, with the exact completion time not retained. Candidate checks: 17:23 IST; still passing at 17:45 IST. Storage checked around 17:32 IST.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Luna SFTP transfer test and cleanup</span><span class="todo-status todo-status--progress">Incomplete · cleanup check pending</span></div>
@@ -225,8 +225,8 @@
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">World border reduction and chunk trim</span><span class="todo-status todo-status--blocked">Planned · not started</span></div>
-            <p class="todo-description">The team announced plans to reduce the world border and trim most generated chunks because available storage is critically low. This is a plan only: the new border size and trim date have not been announced, and the current border configuration and start of trimming have not been verified.</p>
-            <span class="todo-time">Storage check: 13 Dec 2026, 13:22:59 IST. Plan announced 13 Dec 2026. <a href="/news/world-border-and-chunk-trim/">Read the storage notice</a>.</span>
+            <p class="todo-description">Reducing the border and trimming most generated chunks remains the plan. The latest retained border review found that known claims do not cover all bases, so a safe boundary has not been selected. The border was reported unchanged at the last direct check; no trim start, final size, or date is confirmed.</p>
+            <span class="todo-time">Last retained border check: 13 Dec 2026, 13:49 IST. No later border status or safe boundary was confirmed by 17:50 IST. <a href="/news/world-border-and-chunk-trim/">Original storage notice</a> · <a href="/news/world-border-reduction-planning/">Planning update</a>.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Folia compatibility audit and prototype</span><span class="todo-status todo-status--blocked">Canceled</span></div>
@@ -352,7 +352,7 @@
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function() {
-        navigator.serviceWorker.register("/sw.js?v=20261213-2", { updateViaCache: "none" })
+        navigator.serviceWorker.register("/sw.js?v=20261213-3", { updateViaCache: "none" })
           .then(function(registration) { return registration.update(); })
           .catch(function() {});
       });

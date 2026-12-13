@@ -228,7 +228,7 @@
     // 5. Register the freshness-checking service worker and check for updates.
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function() {
-        navigator.serviceWorker.register("/sw.js?v=20261213-2", { updateViaCache: "none" })
+        navigator.serviceWorker.register("/sw.js?v=20261213-3", { updateViaCache: "none" })
           .then(function(registration) { return registration.update(); })
           .catch(function() {});
       });

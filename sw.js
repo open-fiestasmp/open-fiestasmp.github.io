@@ -1,12 +1,10 @@
-// Revalidate site files on normal visits; use the cache only when offline.
-const CACHE_NAME = 'fiestasmp-v20261213-2';
+// Revalidate static assets on normal visits; page navigations stay on the browser's native network path.
+const CACHE_NAME = 'fiestasmp-v20261213-3';
 const CORE_PRECACHE = [
-  '/',
-  '/index.html',
   '/server-icon.webp',
   '/assets/css/fiesta.min.css?v=20261109',
   '/assets/css/fiesta-terminal.css?v=20261213-1',
-  '/assets/js/mobile-nav.min.js?v=20261213-2',
+  '/assets/js/mobile-nav.min.js?v=20261213-3',
   '/assets/js/home-gallery-random.js?v=20261212-1',
   '/assets/img/news/spawn-route/new-spawn-gate-shore-540.webp',
   '/assets/img/news/spawn-route/new-spawn-gate-shore-960.webp'
@@ -40,16 +38,18 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  const isDocument = req.mode === 'navigate' || req.headers.get('accept')?.includes('text/html');
   const isStaticAsset = url.pathname.startsWith('/assets/') ||
     /\.(?:webp|jpe?g|png|gif|svg|ico|css|js|xml|json|txt|webmanifest)$/i.test(url.pathname);
 
-  if (isDocument || isStaticAsset) {
-    event.respondWith(fetchFreshOrCached(req, isDocument));
+  // Do not synthesize failed responses for HTML pages. Let the browser load
+  // documents directly, so a transient worker fetch failure cannot turn a
+  // valid page into Chrome's generic ERR_FAILED screen.
+  if (isStaticAsset) {
+    event.respondWith(fetchFreshOrCached(req));
   }
 });
 
-async function fetchFreshOrCached(request, isDocument) {
+async function fetchFreshOrCached(request) {
   const cache = await caches.open(CACHE_NAME);
 
   try {
@@ -71,7 +71,10 @@ async function fetchFreshOrCached(request, isDocument) {
   } catch (_) {
     const cached = await cache.match(request, { ignoreSearch: true });
     if (cached) return cached;
-    if (isDocument) return (await cache.match('/index.html')) || Response.error();
-    return Response.error();
+    return new Response('', {
+      status: 503,
+      statusText: 'Service Unavailable',
+      headers: { 'Cache-Control': 'no-store' }
+    });
   }
 }
