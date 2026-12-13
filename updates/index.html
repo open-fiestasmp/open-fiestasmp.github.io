@@ -92,10 +92,10 @@
   </section>
 
   <main class="container">
-    <p class="last-checked"><strong>Page update:</strong> <time datetime="2026-12-13T05:57:00+05:30">13 December 2026, 05:57 IST</time>. Game, proxy, and queue services were checked at 05:48:15; the application log was current through 05:48. The latest reliable numeric TPS report remains 04:16:41. Saved-world file integrity was last rechecked at 04:37:51. Java and Bedrock monitor probes ran at about 05:52; GitHub release and PR metadata were checked at 05:56. Community evidence remains dated on each item.</p>
+    <p class="last-checked"><strong>Page update:</strong> <time datetime="2026-12-13T07:03:00+05:30">13 December 2026, 07:03 IST</time>. All four services were checked at 07:01:19; the latest application log was current through 06:47:09. The latest reliable numeric TPS report remains 04:16:41. Saved-world file integrity was last rechecked at 04:37:51. Java and Bedrock monitor probes ran at 07:02; GitHub release and PR metadata were checked at 07:02. Community evidence remains dated on each item.</p>
     <p class="evidence-scope">Server recovery details are point-in-time checks, not a guarantee of current availability. Community evidence is from local Minecraft and queue logs through about 00:35 IST on 13 Dec; this refresh did not produce a reliable newer anonymous feedback scan. Discord and DMs were not reviewed. Keep Inventory implementation is reflected from a direct project update; its live setting and player behavior were not checked in this refresh. Each item shows its latest evidence and remaining check.</p>
 
-    <aside class="production-note"><strong>Server recovery and performance · in progress:</strong> Repeated CoreProtect history-database errors led to the plugin being disabled and Paper restarted. A compressed preservation copy passed archive and checksum checks; the original was left untouched. CoreProtect remains disabled; no database recovery or re-enable is verified. One saved-data load error was recorded before the restart. A saved-world data file that previously failed integrity passed its file check at 04:37; its matching file in <code>snapshot-2026-11-27-5</code> also passed. The application log through 05:48 had no matching saved-data-load or SQLite-corruption lines, but it did contain three error-level entries around startup at 03:40; their causes are unconfirmed. This verifies one file and the current log only; full world and recovery validation remain open. All four game, proxy, and queue services were active at 05:48:15, with zero systemd-recorded restarts. The latest reliable numeric TPS report remains 04:16:41 at roughly 20 TPS; no newer reliable sample was available in this check. A public Java status probe answered from the monitoring host at about 05:52. A Bedrock UDP probe from that host timed out; neither result is a real-client connection or latency test. Storage remains below the backup reserve. No current player count is shown. Production world eviction and remote offload were disabled at their last retained check on 12 December and were not rechecked during this update. WorldTier PR #4 and Paper PR #1 remain open; Chunky PR #9 has merged, but production installation is not verified.</aside>
+    <aside class="production-note"><strong>Server recovery and performance · in progress:</strong> Repeated CoreProtect history-database errors led to the plugin being disabled and Paper restarted. A compressed preservation copy passed archive and checksum checks; the original was left untouched. CoreProtect remains disabled at 07:01; no database recovery or re-enable is verified. One saved-data load error was recorded before the restart. A saved-world data file that previously failed integrity passed its file check at 04:37; its matching file in <code>snapshot-2026-11-27-5</code> also passed. The application log through 06:47 had no matching saved-data-load or SQLite-corruption lines. It still contains three error-level entries from startup at 03:40; their causes are unconfirmed, and no later error-level entries were found in that log. This verifies one file and the current log only; full world and recovery validation remain open. All four services were active at 07:01:19, with zero systemd-recorded restarts. The proxy and queue process start times are around 06:20; the reason for those starts is not verified. The latest reliable numeric TPS report remains 04:16:41 at roughly 20 TPS; no newer reliable sample was available in this check. A public Java status probe answered from the monitoring host at 07:02. A Bedrock UDP probe from that host timed out; neither result is a real-client connection or latency test. Storage remains below the backup reserve. No current player count is shown. Production world eviction and remote offload were disabled at their last retained check on 12 December and were not rechecked during this update. WorldTier PR #4 and Paper PR #1 remain open; Chunky PR #9 has merged, but production installation is not verified.</aside>
 
     <div class="todo-board" aria-label="Verified and existing project work">
       <section class="todo-group todo-group--verified" aria-labelledby="verified-title">
@@ -120,7 +120,7 @@
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Chunky progress bookkeeping</span><span class="todo-status todo-status--done">PR #9 merged</span></div>
             <p class="todo-description">Out-of-order asynchronous completions are bounded. The 56 common tests and Bukkit build passed. PR #9 has since been merged. Whether the merged code is installed on the production server has not been confirmed.</p>
-            <span class="todo-time">PR state checked 13 Dec 2026, 05:56 IST. Test evidence retained 12 Dec 2026; exact run time not supplied.</span>
+            <span class="todo-time">PR state checked 13 Dec 2026, 07:02 IST. Test evidence retained 12 Dec 2026; exact run time not supplied.</span>
             <div class="todo-links"><a class="todo-link" href="https://github.com/open-fiestasmp/FiestaChunky/pull/9" target="_blank" rel="noopener noreferrer">FiestaChunky PR #9</a></div>
           </li>
           <li class="todo-item">
@@ -131,7 +131,7 @@
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Public world archives</span><span class="todo-status todo-status--done">Metadata public</span></div>
             <p class="todo-description">All four world repositories and the pre-restore archive repository are public. The current releases for the four world repositories are <code>snapshot-2026-12-12-1</code>. This is release metadata only; it does not verify ZIP integrity or restoreability.</p>
-            <span class="todo-time">Public visibility and release tags checked 13 Dec 2026, 05:56 IST.</span>
+            <span class="todo-time">Public visibility and release tags checked 13 Dec 2026, 07:02 IST.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Folia review</span><span class="todo-status todo-status--done">Reviewed</span></div>
@@ -153,22 +153,22 @@
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">CoreProtect recovery work</span><span class="todo-status todo-status--progress">Paused · state unconfirmed</span></div>
             <p class="todo-description">The preservation copy is verified and the original remains untouched. CoreProtect remains disabled, and no database recovery or re-enable is verified. The latest retained operations update said recovery work was paused; the current service and log checks do not establish whether recovery has resumed.</p>
-            <span class="todo-time">Recovery update last retained: about 03:07 IST. Disabled state checked 13 Dec 2026, about 05:53 IST.</span>
+            <span class="todo-time">Recovery update last retained: about 03:07 IST. Disabled state rechecked 13 Dec 2026, 07:01 IST.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Post-restart health and performance check</span><span class="todo-status todo-status--progress">Monitoring</span></div>
-            <p class="todo-description">All four services were active at the latest check. The latest reliable numeric TPS report remains 04:16:41, at roughly 20 TPS; this refresh could not obtain a newer reliable value. The application log records three error-level entries around startup at 03:40, with causes unconfirmed. Continue checking sustained performance and investigate those entries before claiming a fix.</p>
-            <span class="todo-time">Services checked: 13 Dec 2026, 05:48:15 IST. Application log current through 05:48 IST. Latest reliable TPS report: 04:16:41 IST.</span>
+            <p class="todo-description">All four services were active at the latest check. The game process has been running since 03:39; proxy and queue processes show starts around 06:20, but the reason is not verified. The latest reliable numeric TPS report remains 04:16:41, at roughly 20 TPS; this refresh could not obtain a newer reliable value. The application log records three error-level entries around startup at 03:40, with causes unconfirmed and none later in the retained log. Continue checking sustained performance and investigate those entries before claiming a fix.</p>
+            <span class="todo-time">Services checked: 13 Dec 2026, 07:01:19 IST. Application log current through 06:47:09 IST. Latest reliable TPS report: 04:16:41 IST.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Saved-world data validation</span><span class="todo-status todo-status--progress">File check passed</span></div>
-            <p class="todo-description">A saved-data load error appeared before the restart. At 04:37:51, the affected saved-world data file passed its compressed-file integrity check; the matching file in <code>snapshot-2026-11-27-5</code> also passed. The application log through 05:48 had no matching saved-data-load error, but only one file has been rechecked. This does not verify the restore source, all world data, or a complete recovery.</p>
-            <span class="todo-time">File check: 13 Dec 2026, 04:37:51 IST. Application log checked through 05:48 IST. Full recovery validation remains open.</span>
+            <p class="todo-description">A saved-data load error appeared before the restart. At 04:37:51, the affected saved-world data file passed its compressed-file integrity check; the matching file in <code>snapshot-2026-11-27-5</code> also passed. The application log through 06:47 had no matching saved-data-load error, but only one file has been rechecked. This does not verify the restore source, all world data, or a complete recovery.</p>
+            <span class="todo-time">File check: 13 Dec 2026, 04:37:51 IST. Application log checked through 06:47:09 IST. Full recovery validation remains open.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Review remaining PRs and verify Chunky deployment</span><span class="todo-status todo-status--progress">In progress</span></div>
             <p class="todo-description">WorldTier PR #4 remains open as a draft and Paper integration PR #1 remains open. Chunky PR #9 has merged; check its post-merge release and production installation separately. No deployment is inferred from a merge.</p>
-            <span class="todo-time">PR states checked 13 Dec 2026, 05:56 IST.</span>
+            <span class="todo-time">PR states checked 13 Dec 2026, 07:02 IST.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Safe staging checks</span><span class="todo-status todo-status--progress">Preparing</span></div>
@@ -178,12 +178,12 @@
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Storage and backups</span><span class="todo-status todo-status--progress">Space constrained</span></div>
             <p class="todo-description">Root storage headroom remains constrained; no exact figures are published here. No fresh backup or world snapshot was verified in this check. An enforceable Fiesta-specific quota on Luna also remains unverified. Restore safe headroom before making a new snapshot.</p>
-            <span class="todo-time">Storage checked: 13 Dec 2026, 05:48 IST. Backup and Luna quota were not rechecked.</span>
+            <span class="todo-time">Storage checked: 13 Dec 2026, 07:01 IST. Backup and Luna quota were not rechecked.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Routing and real-client tests</span><span class="todo-status todo-status--progress">Not verified</span></div>
             <p class="todo-description">The public Java status endpoint responded to a probe from this monitoring host. A Bedrock UDP probe from the same host timed out; this is not proof of a player-facing fault. Neither probe is a real-client latency test. The public hostname was not routing players through Luna at the last route check. Real Java and supported Bedrock client checks remain open for connection, queue admission, reconnect, cold-load, and latency.</p>
-            <span class="todo-time">Monitoring-host probes: 13 Dec 2026, about 05:52 IST. Last route-check time was not retained.</span>
+            <span class="todo-time">Monitoring-host probes: 13 Dec 2026, 07:02 IST. Last route-check time was not retained.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Economy and shop verification</span><span class="todo-status todo-status--progress">Existing task retained</span></div>
@@ -210,7 +210,7 @@
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Archive ZIP integrity and newer snapshot</span><span class="todo-status todo-status--blocked">Not verified</span></div>
             <p class="todo-description">Full integrity checks on current ZIPs remain open. The latest metadata release is <code>snapshot-2026-12-12-1</code>; no full CRC or restore check was run for it in this update. Earlier records show no retained CRC results for snapshot-5 and two passing snapshot-4 archives. A newer snapshot depends on safe storage headroom.</p>
-            <span class="todo-time">Release metadata checked 13 Dec 2026, 05:56 IST. CRC evidence remains dated as previously recorded.</span>
+            <span class="todo-time">Release metadata checked 13 Dec 2026, 07:02 IST. CRC evidence remains dated as previously recorded.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Folia compatibility audit and prototype</span><span class="todo-status todo-status--blocked">Deferred</span></div>
