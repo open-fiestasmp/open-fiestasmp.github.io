@@ -92,10 +92,10 @@
   </section>
 
   <main class="container">
-    <p class="last-checked"><strong>Page update:</strong> <time datetime="2026-12-13T22:11:00+05:30">13 December 2026, 22:11 IST</time>. The latest retained main-chat safety checkpoint is 21:35 IST; GitHub PR/CI state and archive release tags were rechecked at 21:59 IST. Evidence times are listed per item. Host-to-host probes and server TPS are not real-client gameplay or latency tests. Player samples are historical; no live count or completion date is shown.</p>
+    <p class="last-checked"><strong>Status checked:</strong> <time datetime="2026-12-14T00:30:00+05:30">14 December 2026, 00:30 IST</time>. Paper, player count, TPS, Chunky, and root-storage checks were recorded at 00:30; the focused Go race suite passed at 00:28. PR states and candidate-code evidence are shown at their recorded commits and times. Older checks are historical. Host-to-host probes, synthetic tests, and server TPS do not establish real-client latency or gameplay. No completion percentage or ETA is assigned.</p>
     <p class="evidence-scope">Server recovery details are point-in-time checks, not a guarantee of current availability. Community evidence is from local Minecraft and queue logs through about 00:35 IST on 13 Dec; this refresh did not produce a reliable newer anonymous feedback scan. Discord and DMs were not reviewed. Keep Inventory implementation is reflected from a direct project update; its live setting and player behavior were not checked in this refresh. Each item shows its latest evidence and remaining check.</p>
 
-    <aside class="production-note"><strong>World recovery and storage · status not fully verified:</strong> Main chat reported that the scheduled backup job completed and published <code>snapshot-2026-12-13-1</code> for the four public world repositories at 20:17 IST. Their ZIPs have not passed full CRC checks. A guarded copy had begun around 17:56 IST with autosave temporarily disabled; the latest checkpoints did not state whether autosave was restored afterward, so its current state is unverified. Production WorldTier eviction/offload remain disabled. Luna’s filesystem quota is disabled, so no verified quota enforces the storage target; a read-only live-config comparison stalled and was stopped with its result unverified. A prior Luna SFTP test was incomplete: its synthetic upload and remote verification passed, but fetch/hash verification and verified removal did not; no later cleanup check is recorded. Exact storage figures and private inventory data are omitted.</aside>
+    <aside class="production-note"><strong>World recovery and storage · status not fully verified:</strong> The latest retained public archive set is <code>snapshot-2026-12-13-1</code>, published 13 Dec at 20:17 IST; the ZIPs have not passed full CRC checks. A guarded copy began around 17:56 IST on 13 Dec with autosave temporarily disabled; its later autosave state remains unverified. At 00:30 IST on 14 Dec, the root filesystem was 85% used with about 31 GiB free. Fiesta-specific Luna quota enforcement is unverified; a prior read-only configuration comparison stalled and was stopped without a result. Production WorldTier eviction/offload remain disabled. Real-client cold-load behavior, outage recovery, and external/real-client latency acceptance are still open checks. The earlier Luna SFTP test did not complete fetch/hash verification or verified removal.</aside>
 
     <div class="todo-board" aria-label="Verified and existing project work">
       <section class="todo-group todo-group--verified" aria-labelledby="verified-title">
@@ -103,25 +103,30 @@
         <span class="todo-group-count">Verified at the times shown; candidate PR results are not deployments</span>
         <ul class="todo-list">
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">WorldTier deletion-race coverage</span><span class="todo-status todo-status--done">Candidate tests passed</span></div>
-            <p class="todo-description">Remote-delete race coverage passed. PR #4 remains open as a draft, not merged. Its six current CI checks succeeded. The isolated retest reported at 21:35 IST passed 178 WorldTier tests with 1 skipped; these are candidate-code results, not production behavior.</p>
-            <span class="todo-time">PR/CI state rechecked 13 Dec 2026, 21:59 IST; CI runs last completed 12 Dec at 01:54 IST. Isolated retest reported 13 Dec at 21:35 IST.</span>
+            <div class="todo-title-row"><span class="todo-title">WorldTier deletion-race coverage</span><span class="todo-status todo-status--done">Candidate tests passed · historical</span></div>
+            <p class="todo-description">The last retained check found PR #4 open as a draft with six successful CI checks. An isolated retest passed 178 WorldTier tests with 1 skipped at 21:35 IST on 13 Dec. These are historical candidate-code results, not production behavior; PR #4 was not rechecked in this refresh.</p>
+            <span class="todo-time">Last PR/CI check: 13 Dec 2026, 21:59 IST. Isolated tests: 13 Dec at 21:35 IST.</span>
             <div class="todo-links"><a class="todo-link" href="https://github.com/open-fiestasmp/FiestaWorldTier/pull/4" target="_blank" rel="noopener noreferrer">WorldTier PR #4</a></div>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Paper integration checks</span><span class="todo-status todo-status--done">Current-head checks passed</span></div>
-            <p class="todo-description">Paper integration PR #1 remains open and unmerged. Both CI checks on its current PR head succeeded; the latest completed 13 Dec at 08:27 IST. The 21:35 IST isolated retest also passed Paper marker, recovery, lease, and Chunky-lock fixtures. An earlier detailed Actions run covered restore failures/timeouts, full region bundles, disk-full recovery, loopback client chunk delivery, and Paper/Chunky coordination; that run was for an earlier PR head. These candidate checks do not show a deployment.</p>
-            <span class="todo-time">Current PR/CI state rechecked 13 Dec 2026, 21:59 IST; latest CI run completed 08:27 IST. Isolated fixtures reported at 21:35 IST.</span>
+            <div class="todo-title-row"><span class="todo-title">Paper integration checks</span><span class="todo-status todo-status--done">Candidate checks passed</span></div>
+            <p class="todo-description">At 00:30 IST on 14 Dec, Paper integration PR #1 was open and not a draft at commit <code>7de7a0c</code>. Marker fixtures and the Paper integration build passed. These are candidate-code checks and do not show deployment or real-player safety.</p>
+            <span class="todo-time">PR head and checks reported 14 Dec 2026, 00:30 IST. The linked Actions run is from an earlier PR head.</span>
             <div class="todo-links">
               <a class="todo-link" href="https://github.com/open-fiestasmp/FiestaWorldTierPaper/pull/1" target="_blank" rel="noopener noreferrer">Paper PR #1</a>
               <a class="todo-link" href="https://github.com/open-fiestasmp/FiestaWorldTierPaper/actions/runs/48895172606" target="_blank" rel="noopener noreferrer">Earlier-head Actions run</a>
             </div>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Chunky progress bookkeeping</span><span class="todo-status todo-status--done">PR #9 merged</span></div>
-            <p class="todo-description">Out-of-order asynchronous completions are bounded. The 56 common tests and Bukkit build passed. PR #9 has since been merged. Whether the merged code is installed on the production server has not been confirmed.</p>
-            <span class="todo-time">PR state checked 13 Dec 2026, 12:21 IST. Test evidence retained 12 Dec 2026; exact run time not supplied.</span>
+            <div class="todo-title-row"><span class="todo-title">Chunky progress bookkeeping</span><span class="todo-status todo-status--done">Merged · deployment unverified</span></div>
+            <p class="todo-description">FiestaChunky PR #9 is merged at commit <code>8fcc0d1</code>, and its build passed. An earlier run also recorded 56 common tests passing. These are code and build results only; the Chunky fix is not confirmed on the production server.</p>
+            <span class="todo-time">Merge/build status checked 14 Dec 2026, 00:30 IST; the 56 common tests are historical, with exact run time not retained.</span>
             <div class="todo-links"><a class="todo-link" href="https://github.com/open-fiestasmp/FiestaChunky/pull/9" target="_blank" rel="noopener noreferrer">FiestaChunky PR #9</a></div>
+          </li>
+          <li class="todo-item">
+            <div class="todo-title-row"><span class="todo-title">Chunky task and generation state</span><span class="todo-status todo-status--done">Idle at last check</span></div>
+            <p class="todo-description">Chunky reported “No tasks running” at 00:30 IST. The guard timer was enabled and active, and idle generation was inactive. This is a point-in-time task check, not evidence that the merged fix is deployed.</p>
+            <span class="todo-time">Checked 14 Dec 2026, 00:30 IST.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Queue status hover</span><span class="todo-status todo-status--done">Display verified</span></div>
@@ -157,8 +162,8 @@
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Post-restart health and performance check</span><span class="todo-status todo-status--progress">Monitoring</span></div>
-            <p class="todo-description">Oracle services were active with zero recorded restarts at 20:22 IST. The server reported 20 TPS at 20:28 IST. These are dated server-side checks, not real-client gameplay or latency measurements, and do not settle player reports about Nether entry. Continue monitoring before claiming a performance fix.</p>
-            <span class="todo-time">Services checked 13 Dec 2026, 20:22 IST; TPS checked 20:28 IST. The 1-player sample from 20:28 is historical and is not shown as a live count.</span>
+            <p class="todo-description">Paper was active at 00:30 IST on 14 Dec. TPS measured 20.0 over the 1, 5, and 15 minute windows. Paper had zero systemd restarts since its current process started on 13 Dec at 09:09 IST. The player sample was 0 online at 00:30; it is historical, not a live count. Server-side TPS and process health do not establish real-client gameplay or latency.</p>
+            <span class="todo-time">Health, TPS, and player sample checked 14 Dec 2026, 00:30 IST; process start 13 Dec 2026, 09:09 IST.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Saved-world data validation</span><span class="todo-status todo-status--progress">File check passed</span></div>
@@ -166,15 +171,20 @@
             <span class="todo-time">File check: 13 Dec 2026, 04:37:51 IST. Application log checked through 12:10:42 IST. Full recovery validation remains open.</span>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Review open PRs and monitor production code</span><span class="todo-status todo-status--progress">In progress</span></div>
-            <p class="todo-description">GitHub state rechecked 13 Dec 2026, 21:59 IST: WorldTier PR #4 remains open as a draft with six successful checks; Paper integration PR #1 remains open with two successful current-head checks. FiestaChunky PR #9 is merged. At 20:28 IST, the live server reported Chunky 1.5.16 and its installed JAR contained the bounded-progress class; this verifies the installed file, not behavior under a generation workload. FiestaSMP Tiered Daemon PR #2 remains open as a draft with both Go checks successful. The 21:35 IST isolated retest passed Paper marker/recovery/lease and Chunky-lock fixtures, 178 WorldTier tests (1 skipped), and all 12 daemon packages with the race detector. These are candidate-code checks, not production deployment.</p>
-            <span class="todo-time">PR state rechecked 13 Dec 2026, 21:59 IST. Latest CI completion: WorldTier 12 Dec 01:54; Paper 13 Dec 08:27; Chunky build 12 Dec 04:36; Tiered Daemon 13 Dec 18:42 IST.</span>
+            <div class="todo-title-row"><span class="todo-title">Review candidate PRs and verify production safety</span><span class="todo-status todo-status--progress">In progress</span></div>
+            <p class="todo-description">At 00:30 IST on 14 Dec, FiestaTieredDaemon PR #2 was open as a draft at <code>5d47a84</code> with both Go CI checks passed. FiestaWorldTierPaper PR #1 was open and not a draft at <code>7de7a0c</code>; its marker fixtures and Paper integration build passed. FiestaChunky PR #9 was merged at <code>8fcc0d1</code> with its build passed. At 00:28 IST, the focused Go race suite passed for <code>regionfs</code>, <code>objectstore</code>, <code>transfer</code>, and <code>chunkylock</code>; these are synthetic local tests. None of these results proves production deployment or real-player safety. The latest retained WorldTier PR #4 result is historical, from 13 Dec at 21:59 IST.</p>
+            <span class="todo-time">PR heads/builds checked 14 Dec 2026, 00:30 IST; focused Go race suite 00:28 IST. WorldTier PR #4 last checked 13 Dec at 21:59 IST.</span>
             <div class="todo-links">
               <a class="todo-link" href="https://github.com/open-fiestasmp/FiestaWorldTier/pull/4" target="_blank" rel="noopener noreferrer">WorldTier PR #4</a>
               <a class="todo-link" href="https://github.com/open-fiestasmp/FiestaWorldTierPaper/pull/1" target="_blank" rel="noopener noreferrer">Paper PR #1</a>
               <a class="todo-link" href="https://github.com/open-fiestasmp/FiestaChunky/pull/9" target="_blank" rel="noopener noreferrer">Chunky PR #9</a>
               <a class="todo-link" href="https://github.com/open-fiestasmp/fiesta-tiered-daemon/pull/2" target="_blank" rel="noopener noreferrer">Tiered Daemon PR #2</a>
             </div>
+          </li>
+          <li class="todo-item">
+            <div class="todo-title-row"><span class="todo-title">World offload safety gates</span><span class="todo-status todo-status--progress">In progress · offload disabled</span></div>
+            <p class="todo-description">Production WorldTier eviction and remote offload remain disabled. Fiesta-specific Luna quota enforcement, real-client cold-load behavior, outage recovery, and external or real-client latency acceptance are still unverified. Complete and review these safety gates before considering any production pilot.</p>
+            <span class="todo-time">Status checked 14 Dec 2026, 00:30 IST.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Safe staging checks</span><span class="todo-status todo-status--progress">Preparing</span></div>
@@ -188,8 +198,8 @@
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Storage and backups</span><span class="todo-status todo-status--progress">Space constrained</span></div>
-            <p class="todo-description">Main chat reported that the scheduled backup job completed at 20:17 IST and published <code>snapshot-2026-12-13-1</code> for all four world repositories. The ZIPs have not passed full CRC checks. A guarded copy had begun around 17:56 IST with autosave temporarily disabled; the later reports did not state whether autosave was restored, so its current state is unverified. Luna’s filesystem quota is disabled, so no verified cap enforces the storage target. A read-only live-config comparison stalled and was stopped; its result is unverified. Exact storage figures are omitted.</p>
-            <span class="todo-time">Backup publication reported in the 13 Dec 2026, 20:33 IST checkpoint; releases rechecked at 21:59 IST. Autosave state after the guarded copy remains unverified. Luna quota/config findings reported 21:27 IST.</span>
+            <p class="todo-description">The latest retained archive set is <code>snapshot-2026-12-13-1</code>; its ZIPs have not passed full CRC checks. A guarded copy began on 13 Dec around 17:56 IST with autosave temporarily disabled; its later autosave state remains unverified. Root storage was 85% used with about 31 GiB free at 00:30 IST on 14 Dec. Fiesta-specific Luna quota enforcement remains unverified, so offload stays disabled. A prior read-only configuration comparison stalled and was stopped without a result.</p>
+            <span class="todo-time">Root storage checked 14 Dec 2026, 00:30 IST. Archive metadata last rechecked 13 Dec at 21:59 IST; CRC integrity not checked. Luna configuration comparison last attempted 13 Dec.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Luna SFTP transfer test and cleanup</span><span class="todo-status todo-status--progress">Incomplete · cleanup check pending</span></div>
@@ -198,8 +208,8 @@
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Routing and real-client tests</span><span class="todo-status todo-status--progress">Not verified</span></div>
-            <p class="todo-description">The public Java status endpoint responded to a probe from this monitoring host. A Bedrock UDP probe from the same host timed out; this is not proof of a player-facing fault. Neither probe is a real-client latency test. The public hostname was not routing players through Luna at the last route check. Real Java and supported Bedrock client checks remain open for connection, queue admission, reconnect, cold-load, and latency.</p>
-            <span class="todo-time">Monitoring-host probes: 13 Dec 2026, 12:21 IST. Last route-check time was not retained.</span>
+            <p class="todo-description">External and real-client latency acceptance remains unverified. Real-client cold-load behavior, outage recovery, routing, connection, and reconnect checks are still open. Earlier monitoring-host probes are historical and do not establish player-facing latency or gameplay.</p>
+            <span class="todo-time">Status checked 14 Dec 2026, 00:30 IST; prior monitoring-host probe 13 Dec, 12:21 IST.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Economy and shop verification</span><span class="todo-status todo-status--progress">Existing task retained</span></div>
@@ -220,8 +230,8 @@
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Production offload pilot</span><span class="todo-status todo-status--blocked">Not started</span></div>
-            <p class="todo-description">Production WorldTier eviction and remote offload remain disabled. Independent review and safety checks are still required before any pilot; no production deployment or data change is reported.</p>
-            <span class="todo-time">Status confirmed in the main-chat safety checkpoint at 21:35 IST on 13 Dec 2026.</span>
+            <p class="todo-description">The pilot has not started. Production WorldTier eviction and remote offload remained disabled at the 00:30 IST check. The quota, cold-load, outage-recovery, and latency gates are still in progress.</p>
+            <span class="todo-time">Production status checked 14 Dec 2026, 00:30 IST.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Archive ZIP integrity and newer snapshot</span><span class="todo-status todo-status--blocked">Not verified</span></div>
@@ -230,8 +240,8 @@
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">World border reduction and chunk trim</span><span class="todo-status todo-status--blocked">Blocked · inventory incomplete</span></div>
-            <p class="todo-description">The border was unchanged at the 20:28 IST check and no safe reduction can be chosen because the known-build inventory is incomplete. No generation or trim task was active at 20:28; the 21:35 main-chat checkpoint reported no later trim or border change. Do not treat the planned reduction as scheduled or started.</p>
-            <span class="todo-time">Border directly checked unchanged 13 Dec 2026, 20:28 IST; no generation or trim task was active at that check. Main-chat safety checkpoint at 21:35 reported no border change or trimming. <a href="/news/world-border-and-chunk-trim/">Original storage notice</a> · <a href="/news/world-border-reduction-planning/">Planning update</a>.</span>
+            <p class="todo-description">The last direct border check found it unchanged at 20:28 IST on 13 Dec. At 00:30 IST on 14 Dec, Chunky reported no tasks and idle generation was inactive; that check did not include a new border measurement. The known-build inventory remains incomplete, so no safe boundary is established. No trim schedule or start is confirmed.</p>
+            <span class="todo-time">Border last directly checked 13 Dec 2026, 20:28 IST; Chunky and idle-generation state checked 14 Dec, 00:30 IST. <a href="/news/world-border-and-chunk-trim/">Original storage notice</a> · <a href="/news/world-border-reduction-planning/">Planning update</a>.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Folia compatibility audit and prototype</span><span class="todo-status todo-status--blocked">Canceled</span></div>
