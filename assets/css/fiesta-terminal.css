@@ -553,6 +553,19 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); }
   .status-table { display: block; overflow-x: auto; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+/* Keep every page still: no transitions, keyframe effects, or smooth scrolling. */
+*, *::before, *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* Remove hover and pressed-state movement while keeping layout transforms intact. */
+.ms-btn-aero-primary:active,
+.ms-btn-aero-secondary:active,
+.ms-photo-card:hover,
+.ms-photo-card:hover .ms-photo-img-wrap img,
+.fiesta-toast,
+.fiesta-toast.show {
+  transform: none !important;
 }
