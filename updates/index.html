@@ -26,6 +26,8 @@
     .last-checked { margin: 14px 0 9px; color: var(--text-faint); font-size: .78rem; }
     .evidence-scope { margin: 0 0 17px; color: var(--text-muted); font-size: .75rem; }
     .production-note { margin: 0 0 18px; padding: 10px 12px; border: 1px solid var(--gold-border); border-left: 3px solid var(--gold); background: var(--bg-card); color: var(--text-muted); font-size: .82rem; }
+    .team-break-banner { margin: 0 0 16px; padding: 11px 13px; border: 1px solid var(--gold-border); border-left: 3px solid var(--gold); background: var(--bg-card); color: var(--text-muted); font-size: .82rem; }
+    .team-break-banner strong { color: var(--gold-hover); }
     .todo-board, .community-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 12px; }
     .todo-group { min-width: 0; padding: 13px; border: 1px solid var(--border-medium); background: var(--bg-card); }
     .todo-group h2 { margin: 0 0 7px; padding-bottom: 7px; border-bottom: 1px solid var(--border-subtle); font-size: 1rem; line-height: 1.35; }
@@ -95,6 +97,7 @@
   </section>
 
   <main class="container">
+    <aside class="team-break-banner" aria-label="Team update pace notice"><strong>Development pace temporarily reduced:</strong> FiestaSMP developers and maintainers are taking a break. Server feature changes and progress updates will be less frequent while the focus stays on keeping the server stable. <a href="2026-12-15-team-break/">Read the team update</a>.</aside>
     <p class="last-checked"><strong>Latest checkpoint:</strong> <time datetime="2026-12-15">15 December 2026</time>; the report did not include one overall check time. The newest timed runtime samples were Chunky at 00:00 IST and Spark at 00:19 IST. The Luna/Oracle route probes, vault comparison, inventory checks, and backup-timer check were not individually timed in the supplied checkpoint. Older measurements are labeled historical. Host-origin probes and candidate-code tests are not real-client latency or gameplay checks. No current player count, overall percentage, or completion date is provided.</p>
     <p class="evidence-scope">Server and backup details are point-in-time checks, not a guarantee of current availability. Community evidence remains from local Minecraft and queue logs through about 00:35 IST on 13 Dec; the latest checkpoint did not include a new feedback scan. Discord and DMs were not reviewed. Keep Inventory implementation is reflected from a direct project update; its live setting and player behavior remain unverified. Each item shows its latest evidence and remaining check.</p>
 
