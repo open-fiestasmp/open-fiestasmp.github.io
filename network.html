@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <link rel="icon" href="server-icon.webp" type="image/webp">
+  <title>Connection Test &bull; FiestaSMP</title>
+  <meta name="description" content="Compare client-side Java connection routes to FiestaSMP and troubleshoot connection problems.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400;1,700&display=swap">
+  <link rel="preload" href="assets/css/fiesta.min.css?v=20261109" as="style">
+  <link rel="stylesheet" href="assets/css/fiesta.min.css?v=20261109">
+  <link rel="stylesheet" href="/assets/css/fiesta-terminal.css?v=20261214-1">
+  <style>
+    .network-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+    .network-route { min-width: 0; }
+    .network-route h2 { margin: 0 0 8px; font-size: 1.05rem; }
+    .network-route p { color: var(--text-muted); }
+    .network-route .conn-address { display: block; overflow-wrap: anywhere; margin: 14px 0 6px; }
+    .network-route .copyable-ip { width: 100%; margin-top: 14px; }
+    .network-section { margin: 24px 0; }
+    .network-section h2 { padding-bottom: 7px; border-bottom: 1px solid var(--border-subtle); }
+    .network-command { display: block; overflow-wrap: anywhere; margin: 8px 0; }
+    .network-note { color: var(--text-faint); font-size: .9rem; }
+    .network-callout { padding: 15px 18px; border: 1px solid var(--border-medium); background: var(--bg-card); }
+    .network-callout h2 { margin-top: 0; }
+    @media (max-width: 800px) {
+      .network-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="ms-page-container">
+  <header class="ms-header-brand">
+    <a href="index.html" class="ms-brand-link">
+      <img src="server-icon.webp" alt="FiestaSMP Logo" class="ms-logo-img" width="38" height="38" decoding="async">
+      <div>
+        <span class="ms-brand-title">Fiesta<em>SMP</em></span>
+        <span class="ms-brand-subtitle">Connection Test</span>
+        <span class="ms-brand-version">FiestaSMP Season 2 - v2.3.0 (12-12-2026)</span>
+      </div>
+    </a>
+    <div class="ms-header-badges">
+      <span class="ms-pill-badge">Network Help</span>
+      <button class="ms-mobile-toggle" aria-label="Toggle Navigation">
+        <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="ms-navbar">
+    <ul class="ms-nav-list">
+      <li class="ms-nav-item"><a href="index.html" class="ms-nav-link">Home</a></li>
+      <li class="ms-nav-item"><a href="terms.html" class="ms-nav-link">Rules &amp; Terms</a></li>
+      <li class="ms-nav-item"><a href="gallery.html" class="ms-nav-link">Gallery</a></li>
+      <li class="ms-nav-item"><a href="https://fiesta.debarkak.xyz/map/" class="ms-nav-link" target="_blank" rel="noopener noreferrer">Live Map</a></li>
+      <li class="ms-nav-item"><a href="news/" class="ms-nav-link">News &amp; Updates</a></li>
+      <li class="ms-nav-item"><a href="socials.html" class="ms-nav-link">Socials &amp; Streams</a></li>
+      <li class="ms-nav-item"><a href="contactsupport.html" class="ms-nav-link">Support &amp; Tickets</a></li>
+    </ul>
+  </nav>
+
+  <div class="ms-page-header">
+    <h1>FiestaSMP Connection Test</h1>
+    <p>Compare the Java connection routes from your own Minecraft client and check which one responds best from your network.</p>
+  </div>
+
+  <main class="ms-page-body">
+    <section class="network-callout" aria-labelledby="measure-title">
+      <h2 id="measure-title">Measure from Minecraft</h2>
+      <p>A regular web page cannot open Minecraft's raw TCP or UDP connection, so it cannot measure your game ping directly. In Java Edition, add each address below in <strong>Multiplayer</strong>, then compare the server-list latency indicator from the same client and network. Use the same test conditions for each route.</p>
+      <p class="network-note">The status-check time shown on the homepage is the time for your browser to get a reply from a status-check service. It is not your Minecraft ping.</p>
+    </section>
+
+    <div class="network-grid" aria-label="Java connection routes">
+      <article class="connection-card java-card network-route">
+        <div class="conn-header">
+          <h2>Public Fiesta address</h2>
+          <span class="conn-port-pill">Java · TCP 25565</span>
+        </div>
+        <p>The usual address. Depending on your location and route, it may reach Fiesta through Flare's proxy or connect directly to Oracle Main Server India.</p>
+        <span class="conn-address">fiesta.debarkak.xyz</span>
+        <span class="conn-hint">Best first test · normal DNS route</span>
+        <button type="button" class="ms-btn-aero-primary copyable-ip" data-ip="fiesta.debarkak.xyz" data-port="25565">Copy address</button>
+      </article>
+
+      <article class="connection-card java-card network-route">
+        <div class="conn-header">
+          <h2>Flare proxy · USA</h2>
+          <span class="conn-port-pill">Java · TCP 25565</span>
+        </div>
+        <p>Direct route test for the Contabo-hosted USA proxy.</p>
+        <span class="conn-address">157.173.204.104</span>
+        <span class="conn-hint">Direct IP · route support may vary</span>
+        <button type="button" class="ms-btn-aero-primary copyable-ip" data-ip="157.173.204.104" data-port="25565">Copy address</button>
+      </article>
+
+      <article class="connection-card java-card network-route">
+        <div class="conn-header">
+          <h2>Oracle main · India</h2>
+          <span class="conn-port-pill">Java · TCP 25565</span>
+        </div>
+        <p>Direct route test for the Oracle-hosted main server.</p>
+        <span class="conn-address">140.245.209.38</span>
+        <span class="conn-hint">Direct IP · route support may vary</span>
+        <button type="button" class="ms-btn-aero-primary copyable-ip" data-ip="140.245.209.38" data-port="25565">Copy address</button>
+      </article>
+    </div>
+
+    <section class="network-section" aria-labelledby="read-results-title">
+      <h2 id="read-results-title">How to read the result</h2>
+      <ol>
+        <li>Try the public Fiesta address first, then compare either direct route from the same network.</li>
+        <li>The Minecraft server list's latency indicator is the useful client-side comparison. Lower latency usually means a quicker response; a failed status check means that route did not answer your client at that moment.</li>
+        <li>A failed direct-IP test does not by itself mean your network is blocking Fiesta. The direct route may be unavailable or filtered, or the server may be unreachable for another reason.</li>
+      </ol>
+    </section>
+
+    <section class="network-section" aria-labelledby="tcp-title">
+      <h2 id="tcp-title">Optional Java port check</h2>
+      <p>These commands check whether a TCP connection to Java port 25565 can be opened. Replace <code>HOST</code> with one address above. They check reachability only; use Minecraft's server list to compare game latency.</p>
+      <p><strong>Windows PowerShell</strong></p>
+      <pre class="network-command"><code>Test-NetConnection -ComputerName HOST -Port 25565 -InformationLevel Detailed</code></pre>
+      <p><strong>macOS or Linux</strong></p>
+      <pre class="network-command"><code>nc -vz -w 5 HOST 25565</code></pre>
+      <p class="network-note">A successful TCP check does not guarantee that Minecraft login or gameplay will work. These commands do not test Bedrock's UDP connection.</p>
+    </section>
+
+    <section class="network-section ms-callout" aria-labelledby="blocked-title">
+      <h2 id="blocked-title">Think FiestaSMP is blocked on your network?</h2>
+      <p>Compare the result on another connection, such as mobile data. You can also try a VPN you already trust and see whether the route changes. If it works on one connection but not another, that points to a difference in the network path or filtering; it does not identify the exact cause.</p>
+      <p>We do not recommend a specific VPN. What is suitable depends on your location, privacy and security needs, and how much you trust the provider. A VPN can also add latency.</p>
+    </section>
+
+    <section class="network-section" aria-labelledby="bedrock-title">
+      <h2 id="bedrock-title">Bedrock Edition</h2>
+      <p>This page's three route checks are for Java TCP. For Bedrock, test <code>fiesta.debarkak.xyz</code> on port <code>19132</code> in your Bedrock client. Bedrock uses UDP, and these Java checks do not verify Bedrock connectivity.</p>
+    </section>
+  </main>
+
+  <footer class="ms-footer">
+    <div class="ms-footer-bottom">
+      <div class="ms-footer-brand">
+        <svg viewBox="0 0 24 24" class="ms-footer-icon" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2h1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+        <span>FiestaSMP &bull; Player-Run Minecraft Survival</span>
+      </div>
+      <div class="ms-footer-copy">
+        <span>&copy; 2019 - 2026 debarkak &bull; 2026 - 2027 FiestaSMP Team</span>
+        <span class="ms-footer-sep">&bull;</span>
+        <a href="index.html">Home</a>
+        <span class="ms-footer-sep">&bull;</span>
+        <a href="terms.html">Rules</a>
+        <span class="ms-footer-sep">&bull;</span>
+        <a href="gallery.html">Gallery</a>
+        <span class="ms-footer-sep">&bull;</span>
+        <a href="news/">News</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="assets/js/mobile-nav.min.js?v=20261213-3" defer></script>
+</body>
+</html>
