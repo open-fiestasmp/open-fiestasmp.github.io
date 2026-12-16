@@ -9,7 +9,14 @@ document.addEventListener("DOMContentLoaded", function () {
     })
     .then(function (html) {
       var page = new DOMParser().parseFromString(html, "text/html");
-      var newest = Array.from(page.querySelectorAll('.gallery-card[data-date="December 12, 2026"]'));
+      var cards = Array.from(page.querySelectorAll(".gallery-card[data-added]"));
+      var latest = cards.reduce(function (date, card) {
+        var added = card.getAttribute("data-added");
+        return added > date ? added : date;
+      }, "");
+      var newest = cards.filter(function (card) {
+        return card.getAttribute("data-added") === latest;
+      });
       if (!newest.length) return;
 
       for (var i = newest.length - 1; i > 0; i--) {

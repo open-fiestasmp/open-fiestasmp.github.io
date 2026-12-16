@@ -28,7 +28,9 @@ document.addEventListener("DOMContentLoaded", function() {
       src: card.getAttribute("data-img"),
       player: card.getAttribute("data-player") || "FiestaSMP Player",
       avatar: card.getAttribute("data-avatar") || "",
-      date: card.getAttribute("data-date") || ""
+      date: card.getAttribute("data-date") || "",
+      id: card.getAttribute("data-index"),
+      caption: (card.querySelector(".photo-card-caption") || {}).textContent || ""
     });
 
     card.addEventListener("click", function(e) {
@@ -56,7 +58,7 @@ document.addEventListener("DOMContentLoaded", function() {
     var item = items[currentIndex];
     if (lbImg) {
       lbImg.src = item.src;
-      lbImg.alt = "Screenshot by " + item.player;
+      lbImg.alt = item.caption || "Screenshot by " + item.player;
     }
     if (lbAvatar) {
       if (item.avatar) {
@@ -74,7 +76,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
     if (lbPlayer) lbPlayer.textContent = item.player;
     if (lbDate) lbDate.textContent = item.date;
-    if (lbCaption) lbCaption.textContent = "";
+    if (lbCaption) lbCaption.textContent = item.caption;
     if (lbIndex) lbIndex.textContent = currentIndex + 1;
   }
 
@@ -186,10 +188,10 @@ document.addEventListener("DOMContentLoaded", function() {
     var params = new URLSearchParams(window.location.search);
     var imgParam = params.get("img") || params.get("photo") || params.get("open");
     if (imgParam !== null) {
-      var initialIdx = parseInt(imgParam, 10);
-      if (!isNaN(initialIdx) && initialIdx >= 0 && initialIdx < items.length) {
-        openLightbox(initialIdx);
-      }
+      var initialIdx = items.findIndex(function (item) {
+        return item.id === imgParam;
+      });
+      if (initialIdx >= 0) openLightbox(initialIdx);
     }
   } catch (err) {}
 });

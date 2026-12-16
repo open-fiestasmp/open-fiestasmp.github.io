@@ -1,0 +1,20 @@
+.photo-card-caption {
+  display: block;
+  padding: 9px 10px;
+  color: var(--text-main);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.lightbox-caption {
+  margin: 0;
+  padding: 10px 14px;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.photo-card-info {
+  gap: 8px;
+  flex-wrap: wrap;
+}
