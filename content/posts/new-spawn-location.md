@@ -10,6 +10,8 @@ tags: ["Server Update", "Spawn"]
 
 FiestaSMP has moved its Overworld spawn to **X -59162, Y 64, Z -9627**.
 
+To save the spawn waypoint in your map mod, create a local waypoint named **spawn** in the **Overworld**. Enter **X -59162, Y 64, Z -9627** and leave it enabled. No yaw is needed.
+
 The new area gives players a fresh place to arrive, with no player builds and a village nearby for first-time visitors to explore.
 
 The gate at the new spawn has signs explaining that the former spawn is to the south and pointing players to the pre-placed boats. Sea lanterns mark the southbound way across the water, so players can follow the route after dark too.
