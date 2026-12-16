@@ -53,4 +53,4 @@ Nothing changes about how you connect:
 
 When you log in, follow the in-game GUI authentication prompt to secure your username against spam bots.
 
-If you have any questions or want to jump into the discussion, hop into our [Discord](https://discord.gg/6wS2dpyX57) or read the updated [Terms & Rules](/terms.html).
+If you have any questions or want to jump into the discussion, hop into our [Discord](https://discord.gg/JQNSU3UYEb) or read the updated [Terms & Rules](/terms.html).

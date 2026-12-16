@@ -14,4 +14,4 @@ FiestaSMP is not shutting down. The server will remain active, with no interrupt
 
 For now, the focus is on keeping FiestaSMP as stable as possible and avoiding major feature changes. If a critical issue arises, the developers and maintainers will step in to investigate and work on fixing it. Broader feature work can resume when the team has the energy to take it on again. There is no set date for returning to a faster development pace.
 
-If you run into an issue, feel free to [email fiestamg@murena.io](mailto:fiestamg@murena.io) or join the [FiestaSMP Discord server](https://discord.gg/6wS2dpyX57) and create a ticket.
+If you run into an issue, feel free to [email fiestamg@murena.io](mailto:fiestamg@murena.io) or join the [FiestaSMP Discord server](https://discord.gg/JQNSU3UYEb) and create a ticket.

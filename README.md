@@ -51,7 +51,7 @@ GitHub Pages serves the committed files from the root of the `main` branch. Afte
 - **Bedrock IP**: `fiesta.debarkak.xyz`
 - **Platform**: Java & Bedrock Crossplay
 - **Official Contact**: `fiestamg@murena.io`
-- **Discord**: [discord.gg/6wS2dpyX57](https://discord.gg/6wS2dpyX57)
+- **Discord**: [discord.gg/FKZpXS4QEe](https://discord.gg/FKZpXS4QEe)
 
 ## Repository Structure
 
