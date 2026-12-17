@@ -42,9 +42,9 @@
     .todo-item { padding: 10px 0; border-top: 1px solid var(--border-subtle); }
     .todo-item:first-child { padding-top: 2px; border-top: 0; }
     .todo-item:last-child { padding-bottom: 1px; }
-    .todo-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .todo-title-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 5px 8px; }
     .todo-title { color: var(--text-main); font-size: .82rem; font-weight: 700; line-height: 1.4; }
-    .todo-status { flex: 0 0 auto; padding: 1px 5px; border: 1px solid var(--border-medium); color: var(--text-muted); font-size: .61rem; line-height: 1.4; text-transform: uppercase; }
+    .todo-status { max-width: 100%; overflow-wrap: anywhere; flex: 0 0 auto; padding: 1px 5px; border: 1px solid var(--border-medium); color: var(--text-muted); font-size: .61rem; line-height: 1.4; text-transform: uppercase; }
     .todo-status--done { border-color: var(--green-border); color: var(--green); }
     .todo-status--progress { border-color: var(--gold-border); color: var(--gold-hover); }
     .todo-status--blocked { border-color: var(--red-border); color: var(--red); }
@@ -85,7 +85,7 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">Fiesta<span>SMP</span></div>
-      <div class="topbar-note">PROJECT STATUS · 15 DEC 2026</div>
+      <div class="topbar-note">PROJECT STATUS · 17 DEC 2026</div>
     </div>
   </header>
 
@@ -98,189 +98,110 @@
 
   <main class="container">
     <aside class="team-break-banner" aria-label="Team update pace notice"><strong>Development pace temporarily reduced:</strong> FiestaSMP developers and maintainers are taking a break, so feature changes and progress updates will be less frequent. This is not a shutdown: the server will remain active, and no interruption to play is planned. Critical issues will be addressed. <a href="/news/development-pace-team-break/">Read the News &amp; Updates post</a>.</aside>
-    <p class="last-checked"><strong>Latest in-progress check</strong> <time datetime="2026-12-17T02:42:00+05:30">17 December 2026, 02:42 IST</time>. Services and timers were active. A shutdown issue was reproduced in disposable Paper testing and remains under investigation. The last completed project checkpoint was 15 December, 20:06 IST. Linked PR states and checks were rechecked 17 December, 02:46 IST. No overall percentage or completion date is assigned.</p>
-    <p class="evidence-scope">Server and backup details are point-in-time checks, not a guarantee of current availability. Community evidence remains from local Minecraft and queue logs through about 00:35 IST on 13 Dec; the latest checkpoint did not include a new feedback scan. Discord and DMs were not reviewed. Keep Inventory implementation is reflected from a direct project update; its live setting and player behavior remain unverified. Each item shows its latest evidence and remaining check.</p>
+    <p class="last-checked"><strong>Latest project report</strong> <time datetime="2026-12-17T11:45:00+05:30">17 December 2026, 11:45 IST</time>. Public PRs and release metadata were rechecked around 12:00–12:01 IST.</p>
+    <p class="evidence-scope">Server and network results are point-in-time samples from 11:27–11:45 IST. Community reports below are historical local game and queue logs through about 00:35 IST on 13 December. Discord and DMs were not reviewed. No overall percentage or completion date is assigned.</p>
+    <aside class="production-note"><strong>Production safety remains in progress.</strong> WorldTier eviction and remote offload remain disabled. An enforced storage quota, recovery checks, review, deployment and real-client testing are still needed.</aside>
 
-    <aside class="production-note"><strong>Production safety · still in progress.</strong> WorldTier eviction and remote offload remain disabled. Luna has no verified, enforced Fiesta-specific 30 GB quota. Earlier isolated runtime checks passed. A shutdown issue in later disposable Paper testing is under investigation. Quota enforcement, review, safe deployment, and real-client testing remain open. The next backup is scheduled for 20 December.</aside>
-
-    <div class="todo-board" aria-label="Verified and existing project work">
+    <div class="todo-board" aria-label="Project status">
       <section class="todo-group todo-group--verified" aria-labelledby="verified-title">
-        <h2 id="verified-title">Verified / live</h2>
-        <span class="todo-group-count">Verified at the times shown; candidate PR results are not deployments</span>
+        <h2 id="verified-title">Verified at last check</h2>
+        <span class="todo-group-count">Point-in-time results and merged code</span>
         <ul class="todo-list">
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">WorldTier deletion-race coverage</span><span class="todo-status todo-status--done">Candidate CI passed</span></div>
-            <p class="todo-description">PR #4 remains open as a draft at <code>ea21aa0</code> with six passing CI checks. Its tests cover the remote owner-pin deletion race. Independent review and production deployment remain outstanding.</p>
-            <span class="todo-time">PR state and CI rechecked 17 Dec 2026, 02:46 IST.</span>
-            <div class="todo-links"><a class="todo-link" href="https://github.com/open-fiestasmp/FiestaWorldTier/pull/4" target="_blank" rel="noopener noreferrer">WorldTier PR #4</a></div>
+            <div class="todo-title-row"><span class="todo-title">Server health and performance</span><span class="todo-status todo-status--done">Sample verified</span></div>
+            <p class="todo-description">Game, proxy and both queue services were active with zero recorded restarts. At 11:29, one-minute TPS was 20.0 and p95 tick time was 28.8 ms. Average MSPT was 23.3 at 11:40. These samples do not establish performance under load.</p>
+            <span class="todo-time">17 Dec 2026 · services checked during 11:27–11:45 IST, performance at 11:29 and 11:40 IST.</span>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Paper integration checks</span><span class="todo-status todo-status--done">Merged · deployment unverified</span></div>
-            <p class="todo-description">Paper PR #1 has merged. Its marker fixtures and integration build passed. The merge does not establish production deployment or real-player safety.</p>
-            <span class="todo-time">PR state and checks rechecked 17 Dec 2026, 02:46 IST.</span>
-            <div class="todo-links">
-              <a class="todo-link" href="https://github.com/open-fiestasmp/FiestaWorldTierPaper/pull/1" target="_blank" rel="noopener noreferrer">Paper PR #1</a>
-              <a class="todo-link" href="https://github.com/open-fiestasmp/FiestaWorldTierPaper/actions/runs/48895172606" target="_blank" rel="noopener noreferrer">Earlier-head Actions run</a>
-            </div>
+            <div class="todo-title-row"><span class="todo-title">Public status and queue samples</span><span class="todo-status todo-status--done">Historical samples</span></div>
+            <p class="todo-description">Public Java status showed 1 player at 11:43. The queue showed 0 at 11:41. These are separate historical samples. The public player limit remains hidden.</p>
+            <span class="todo-time">17 Dec 2026 · 11:41 and 11:43 IST.</span>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Guarded offload runtime</span><span class="todo-status todo-status--done">Earlier checks passed</span></div>
-            <p class="todo-description">The draft runtime includes an explicit pilot limited to one 64 MiB bundle. Earlier local tests and both Go CI checks passed. A later disposable Paper test exposed a shutdown issue under investigation. The pilot is disabled by default.</p>
-            <span class="todo-time">Earlier checkpoint 15 Dec 2026, 20:06 IST. PR and CI state rechecked 17 Dec, 02:46 IST.</span>
-            <div class="todo-links"><a class="todo-link" href="https://github.com/open-fiestasmp/fiesta-tiered-daemon/pull/3" target="_blank" rel="noopener noreferrer">Tiered Daemon PR #3</a></div>
+            <div class="todo-title-row"><span class="todo-title">World backups</span><span class="todo-status todo-status--done">Release metadata verified</span></div>
+            <p class="todo-description">All four public world repositories list <code>snapshot-2026-12-13-1</code>. The backup service completed on 13 Dec at 20:17. Autosave was enabled when checked. The snapshots contain saved files and may omit unsaved changes. Release availability does not verify ZIP integrity.</p>
+            <span class="todo-time">Release metadata rechecked around 12:01 IST on 17 Dec. Autosave checked 11:34 IST.</span>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Chunky progress bookkeeping</span><span class="todo-status todo-status--done">Merged · deployment unverified</span></div>
-            <p class="todo-description">FiestaChunky PR #9 is merged at commit <code>8fcc0d1</code> with a successful build. This confirms the merged code and build only; installation of the fix on the production server is not verified.</p>
-            <span class="todo-time">Merge/build status rechecked 17 Dec 2026, 02:46 IST.</span>
-            <div class="todo-links"><a class="todo-link" href="https://github.com/open-fiestasmp/FiestaChunky/pull/9" target="_blank" rel="noopener noreferrer">FiestaChunky PR #9</a></div>
+            <div class="todo-title-row"><span class="todo-title">Keep Inventory and plugin startup</span><span class="todo-status todo-status--done">Setting verified</span></div>
+            <p class="todo-description">Keep Inventory was enabled in all three dimensions. LandClaim, the emerald market, PlantTop and spawn protection loaded at startup. Player-facing claim and economy behavior still needs testing.</p>
+            <span class="todo-time">17 Dec 2026 · Keep Inventory checked 11:41 IST. Plugin startup was recorded in the 11:45 report.</span>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Chunky task and generation state</span><span class="todo-status todo-status--done">Historical runtime check</span></div>
-            <p class="todo-description">Chunky reported no active tasks at 17:41 IST on 15 Dec. No chunks were trimmed or offloaded during the reported checks. The Chunky guard timer was active at the later service check.</p>
-            <span class="todo-time">Task sample 15 Dec 2026, 17:41 IST. Guard timer checked at 19:59 IST.</span>
-          </li>
-          <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Short performance sample</span><span class="todo-status todo-status--done">Sample recorded</span></div>
-            <p class="todo-description">Spark reported 20 TPS and a one-minute 95th-percentile tick time of 30.8 ms during low occupancy. This sample does not establish performance under player load or during Nether entry.</p>
-            <span class="todo-time">Sampled 15 Dec 2026, 17:41 IST.</span>
-          </li>
-          <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Private vault sync and hash comparison</span><span class="todo-status todo-status--done">Syncs merged · hashes matched</span></div>
-            <p class="todo-description">The latest checkpoint reports that the Oracle and Luna private-vault sync PRs are merged and the checked files match their vault copies by hash. Vault contents and configuration details remain private.</p>
-            <span class="todo-time">Latest checkpoint: 15 Dec 2026; individual check time not supplied.</span>
-          </li>
-          <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Queue status hover</span><span class="todo-status todo-status--done">Display verified</span></div>
-            <p class="todo-description">The server-list hover shows Ingame, Queue, and Priority queue. The last recorded sample was 1 / 0 / 0; it is historical, not a current player count. Take a fresh sample before presenting counts as current.</p>
-            <span class="todo-time">Sampled 12 Dec 2026, 04:35 IST.</span>
-          </li>
-          <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Public world archives</span><span class="todo-status todo-status--done">Metadata public</span></div>
-            <p class="todo-description">The Overworld, Nether, End, and maintenance repositories are public and each still lists <code>snapshot-2026-12-13-1</code>. This is release metadata only; no CRC scan or restore validation has been run.</p>
-            <span class="todo-time">Latest checkpoint: 15 Dec 2026; archive metadata check time not supplied. The 14 Dec, 22:54 IST metadata check is historical.</span>
-          </li>
-          <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Folia review</span><span class="todo-status todo-status--done">Decision recorded</span></div>
-            <p class="todo-description">Folia is a Paper fork, not a plugin; plugins need real Folia support. Folia adoption has been canceled.</p>
-            <span class="todo-time">Cancellation recorded 13 Dec 2026, 13:10 IST; technical review retained 12 Dec 2026, 05:35 IST.</span>
-          </li>
-          <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">CoreProtect database preservation copy</span><span class="todo-status todo-status--done">Copy verified</span></div>
-            <p class="todo-description">A compressed copy of the closed database passed archive-frame and checksum verification against the source. The original remains untouched. This confirms a preservation copy only; database recovery is not complete.</p>
-            <span class="todo-time">Historical copy verification: about 02:50 IST, 13 Dec 2026.</span>
+            <div class="todo-title-row"><span class="todo-title">Merged code and builds</span><span class="todo-status todo-status--done">Merged · deployment unverified</span></div>
+            <p class="todo-description">Chunky PR #9 merged with a passing build. Paper integration PR #1 also merged earlier. Merge and build results do not establish production deployment.</p>
+            <span class="todo-time">17 Dec 2026 · PR state rechecked around 12:00 IST.</span>
+            <div class="todo-links"><a class="todo-link" href="https://github.com/open-fiestasmp/FiestaChunky/pull/9" target="_blank" rel="noopener noreferrer">Chunky PR #9</a><a class="todo-link" href="https://github.com/open-fiestasmp/FiestaWorldTierPaper/pull/1" target="_blank" rel="noopener noreferrer">Paper PR #1</a></div>
           </li>
         </ul>
       </section>
-
       <section class="todo-group todo-group--progress" aria-labelledby="progress-title">
         <h2 id="progress-title">In progress</h2>
-        <span class="todo-group-count">Statuses and measurements are dated</span>
+        <span class="todo-group-count">Open work and planning</span>
         <ul class="todo-list">
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">CoreProtect recovery work</span><span class="todo-status todo-status--progress">Paused · state unconfirmed</span></div>
-            <p class="todo-description">The preservation copy is verified and the original remains untouched. CoreProtect remains disabled, and no database recovery or re-enable is verified. The latest retained operations update said recovery work was paused; the current service and log checks do not establish whether recovery has resumed.</p>
-            <span class="todo-time">Recovery update last retained: about 03:07 IST. Disabled state rechecked 13 Dec 2026, 12:20 IST.</span>
+            <div class="todo-title-row"><span class="todo-title">WorldTier safety and offload</span><span class="todo-status todo-status--progress">In progress · disabled</span></div>
+            <p class="todo-description">Guarded offload and restore candidates passed isolated tests. Production eviction and remote offload remain disabled. Establish an enforced quota, resolve outstanding safety checks, review the changes and verify recovery before any pilot. An earlier disposable Paper shutdown issue has no confirmed resolution in this report.</p>
+            <span class="todo-time">17 Dec 2026 · 11:45 IST report. Earlier shutdown finding remains historical.</span>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Oracle service and player status</span><span class="todo-status todo-status--progress">Last check active</span></div>
-            <p class="todo-description">The game, proxy, queue, and global-queue services were active at the latest check. The backup and Chunky guard timers were active. The offload service was inactive. Current player load and performance remain unverified.</p>
-            <span class="todo-time">Services and timers checked 17 Dec 2026, 02:42 IST. Earlier Java status and Spark samples are historical.</span>
+            <div class="todo-title-row"><span class="todo-title">Storage planning</span><span class="todo-status todo-status--progress">In progress</span></div>
+            <p class="todo-description">Oracle storage remains under pressure. Luna has no verified enforced Fiesta-specific quota, and filesystem quotas were disabled at the last check. Verify an enforceable limit before considering offload.</p>
+            <span class="todo-time">17 Dec 2026 · read-only quota check 11:35 IST.</span>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Saved-world data validation</span><span class="todo-status todo-status--progress">Historical file check</span></div>
-            <p class="todo-description">A saved-data load error appeared before the earlier restart. At 04:37:51, the affected saved-world data file passed its compressed-file integrity check; the matching file in <code>snapshot-2026-11-27-5</code> also passed. The current log through 10:11 had no matching saved-data-load or SQLite-corruption lines. One separate error-level entry at 09:10:43 has not been tied to saved-world data. Only one file has been rechecked; this does not verify the restore source, all world data, or a complete recovery.</p>
-            <span class="todo-time">Historical file check: 13 Dec 2026, 04:37:51 IST. Application log checked through 12:10:42 IST. Full recovery validation remains open.</span>
+            <div class="todo-title-row"><span class="todo-title">Routing and queue reliability</span><span class="todo-status todo-status--progress">In progress</span></div>
+            <p class="todo-description">External Java TCP checks passed from three locations. Both local Bedrock status endpoints answered. Three external signaling checks failed on the primary route and three passed on the secondary route. Cloud ingress is unverified. Earlier Java game-to-queue-to-game transitions passed on both routes. Full-capacity admission, authenticated Bedrock play and real-client latency still need testing.</p>
+            <span class="todo-time">17 Dec 2026 · network checks 11:32–11:37 IST. Queue transitions are historical, 07:07–07:12 IST.</span>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Candidate PR review and deployment safety</span><span class="todo-status todo-status--progress">Review and rollout gates open</span></div>
-            <p class="todo-description">Paper PR #1 and Chunky PR #9 are merged. WorldTier PR #4 remains a draft with six passing checks. Tiered Daemon PR #3 remains a draft with two passing Go checks. QueueBridge PR #2 is open with four passing checks. ServerKit PR #4 is open with no checks reported. These states do not establish production deployment or reliable player behavior.</p>
-            <span class="todo-time">PR states and checks rechecked 17 Dec 2026, 02:46 IST.</span>
-            <div class="todo-links">
-              <a class="todo-link" href="https://github.com/open-fiestasmp/FiestaWorldTier/pull/4" target="_blank" rel="noopener noreferrer">WorldTier PR #4</a>
-              <a class="todo-link" href="https://github.com/open-fiestasmp/FiestaWorldTierPaper/pull/1" target="_blank" rel="noopener noreferrer">Paper PR #1</a>
-              <a class="todo-link" href="https://github.com/open-fiestasmp/FiestaChunky/pull/9" target="_blank" rel="noopener noreferrer">Chunky PR #9</a>
-              <a class="todo-link" href="https://github.com/open-fiestasmp/fiesta-tiered-daemon/pull/3" target="_blank" rel="noopener noreferrer">Tiered Daemon PR #3</a>
-              <a class="todo-link" href="https://github.com/open-fiestasmp/FiestaQueueBridge/pull/2" target="_blank" rel="noopener noreferrer">QueueBridge PR #2</a>
-              <a class="todo-link" href="https://github.com/open-fiestasmp/FiestaServerKit/pull/4" target="_blank" rel="noopener noreferrer">ServerKit PR #4</a>
-            </div>
+            <div class="todo-title-row"><span class="todo-title">World border and chunk trimming</span><span class="todo-status todo-status--progress">Planning · blocked</span></div>
+            <p class="todo-description">Reduction and trimming remain planned. The border was unchanged and Chunky reported no running tasks. The complete inventory of claimed and unclaimed builds is unknown. Establish a safe boundary and protection margin before any reduction or trim.</p>
+            <span class="todo-time">17 Dec 2026 · border 11:29 IST, Chunky 11:44 IST.</span>
+            <div class="todo-links"><a class="todo-link" href="/news/world-border-reduction-planning/" target="_blank" rel="noopener noreferrer">Planning notice</a><a class="todo-link" href="/news/world-border-and-chunk-trim/" target="_blank" rel="noopener noreferrer">Storage notice</a></div>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">World offload safety gates</span><span class="todo-status todo-status--progress">In progress · offload disabled</span></div>
-            <p class="todo-description">Production WorldTier eviction and remote offload remain disabled. The last quota check found no verified, enforced Fiesta-specific cap. Earlier isolated recovery and failure tests passed. The newly reproduced shutdown issue, quota enforcement, independent review, safe deployment, and real-client checks remain open.</p>
-            <span class="todo-time">Shutdown issue reported during the 17 Dec investigation. Quota check 15 Dec, 19:59 IST.</span>
-          </li>
-          <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Queue admission and reconnect verification</span><span class="todo-status todo-status--progress">Not verified with players</span></div>
-            <p class="todo-description">Isolated QueueBridge checks passed. A Java queue-to-game round trip was reported earlier. Broader reconnect and latency acceptance, along with full Bedrock gameplay, remain unverified.</p>
-            <span class="todo-time">Java round trip 15 Dec 2026, 17:20 IST. QueueBridge PR checks rechecked 17 Dec at 02:46 IST.</span>
-          </li>
-          <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Safe staging checks</span><span class="todo-status todo-status--progress">Shutdown issue under review</span></div>
-            <p class="todo-description">Earlier disposable checks covered Paper, SFTP, quota enforcement, outages, and concurrent recall. A later Paper integration test reproduced a shutdown issue. Investigate it and verify the safety conditions before any live pilot.</p>
-            <span class="todo-time">Issue reported during the 17 Dec 2026 investigation. Earlier results were reported 15 Dec, 20:06 IST.</span>
-          </li>
-          <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Plugin inventory and ServerKit review</span><span class="todo-status todo-status--progress">PR open · review pending</span></div>
-            <p class="todo-description">The project report records matching inventory files for the checked game, proxy, and queue runtimes. FiestaServerKit PR #4 updates the public status and inventory notes. It remains open with no CI checks reported. Review and merge remain outstanding.</p>
-            <span class="todo-time">Inventory checked 15 Dec 2026, 17:38 IST. PR state rechecked 17 Dec at 02:46 IST.</span>
-          </li>
-          <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Storage and backups</span><span class="todo-status todo-status--progress">Space constrained</span></div>
-            <p class="todo-description">The backup and Chunky guard timers were active at the last check. The next weekly backup is scheduled for 20 December. The four world repositories list the Dec 13 snapshot as their latest release. The latest ZIPs have no full CRC or restore validation. Luna still lacks a verified enforced quota.</p>
-            <span class="todo-time">Timers checked 15 Dec 2026, 19:59 IST. Archive metadata is historical. Project checkpoint 20:06 IST.</span>
-          </li>
-          <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Luna SFTP transfer test and cleanup</span><span class="todo-status todo-status--progress">Incomplete · cleanup check pending</span></div>
-            <p class="todo-description">The trusted-host-key connection, synthetic upload, and remote verification passed. The five-minute test timed out during account-usage scanning before fetch/hash verification and verified removal, so the full round trip did not pass. Cleanup commands for the temporary fixture returned successfully; a final check that the folder is absent is still pending.</p>
-            <span class="todo-time">Historical test/cleanup report: 13 Dec 2026, 17:15 IST. No newer final-removal check was included in the 14 Dec, 22:49 report.</span>
-          </li>
-          <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Routing and real-client tests</span><span class="todo-status todo-status--progress">Not verified</span></div>
-            <p class="todo-description">Public Java status responded at 20:02 IST. Earlier host-side probes reached the Luna proxy and the configured game route. Those timings do not measure player latency or gameplay. Real-client reconnect, cold-load, and latency checks remain open.</p>
-            <span class="todo-time">Public status checked 15 Dec 2026, 20:02 IST. Earlier host probes are historical.</span>
-          </li>
-          <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Economy and shop verification</span><span class="todo-status todo-status--progress">Existing task retained</span></div>
-            <p class="todo-description">This keeps the prior economy/shop task without creating a duplicate. Older logs include requests about <code>/shop</code>, physical player shops, prices, and fees. Check current rules and whether those requests remain relevant; do not treat them as approved changes.</p>
-            <span class="todo-time">Log evidence reviewed through about 13 Dec 2026, 00:35 IST; live economy/shop behavior was not checked.</span>
+            <div class="todo-title-row"><span class="todo-title">Candidate review and deployment</span><span class="todo-status todo-status--progress">Review pending</span></div>
+            <p class="todo-description">TieredDaemon #3 and WorldTier #4 are open drafts with 2 and 6 passing checks at <code>3059405</code> and <code>ea21aa0</code>. Paper #2 is an open draft with 2 passing checks at <code>e837cc5</code>. QueueBridge #2 is open with 4 passing checks at <code>286ad7d</code>. ServerKit #4 is open with no reported checks. Review and controlled deployment remain separate from these checks.</p>
+            <span class="todo-time">17 Dec 2026 · public PR state and checks rechecked around 12:00 IST.</span>
+            <div class="todo-links"><a class="todo-link" href="https://github.com/open-fiestasmp/fiesta-tiered-daemon/pull/3" target="_blank" rel="noopener noreferrer">TieredDaemon PR #3</a><a class="todo-link" href="https://github.com/open-fiestasmp/FiestaWorldTier/pull/4" target="_blank" rel="noopener noreferrer">WorldTier PR #4</a><a class="todo-link" href="https://github.com/open-fiestasmp/FiestaWorldTierPaper/pull/2" target="_blank" rel="noopener noreferrer">Paper PR #2</a><a class="todo-link" href="https://github.com/open-fiestasmp/FiestaQueueBridge/pull/2" target="_blank" rel="noopener noreferrer">QueueBridge PR #2</a><a class="todo-link" href="https://github.com/open-fiestasmp/FiestaServerKit/pull/4" target="_blank" rel="noopener noreferrer">ServerKit PR #4</a></div>
           </li>
         </ul>
       </section>
-
-      <section class="todo-group todo-group--blocked" aria-labelledby="not-started-title">
-        <h2 id="not-started-title">Not started / not verified</h2>
-        <span class="todo-group-count">No completion date or percentage assigned</span>
+      <section class="todo-group todo-group--blocked" aria-labelledby="blocked-title">
+        <h2 id="blocked-title">Blocked / not verified</h2>
+        <span class="todo-group-count">Checks still needed</span>
         <ul class="todo-list">
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Validate CoreProtect recovery output</span><span class="todo-status todo-status--blocked">Not verified</span></div>
-            <p class="todo-description">The preservation copy is verified, but no separate recovery output has passed validation. Validate any new output and its history before considering a restore or re-enabling CoreProtect. The original remains preserved; database recovery is not complete.</p>
-            <span class="todo-time">Latest retained operations update: about 03:07 IST, 13 Dec 2026.</span>
+            <div class="todo-title-row"><span class="todo-title">Archive integrity and restore</span><span class="todo-status todo-status--blocked">Not verified</span></div>
+            <p class="todo-description">Retained evidence supports 2 of 8 full CRC passes for the older snapshot set. The December snapshot has no substantiated full CRC or complete restore validation. Earlier failed backup attempts were followed by a successful run. The next backup is scheduled for 20 Dec, subject to safety checks.</p>
+            <span class="todo-time">17 Dec 2026 · 11:45 IST report. Release metadata rechecked around 12:01 IST.</span>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Production offload pilot</span><span class="todo-status todo-status--blocked">Not started</span></div>
-            <p class="todo-description">The pilot has not started. Production WorldTier eviction and remote offload remain disabled. The 64 MiB pilot path was tested in isolation. Enforced quota verification, review, safe deployment, and real-client checks remain open.</p>
-            <span class="todo-time">Project checkpoint 15 Dec 2026, 20:06 IST.</span>
+            <div class="todo-title-row"><span class="todo-title">Rules and claims</span><span class="todo-status todo-status--blocked">Mismatch · checking</span></div>
+            <p class="todo-description">The public go-live notice says regular SMP rules are active. The in-game <code>/rules</code> text still describes a preview. Align the wording after checking the intended current rules. Claim plugins loaded, but real-player claim and trust protections remain unverified.</p>
+            <span class="todo-time">17 Dec 2026 · 11:45 IST report.</span>
+            <div class="todo-links"><a class="todo-link" href="/news/regular-smp-rules-now-live/" target="_blank" rel="noopener noreferrer">/rules announcement</a></div>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Archive ZIP integrity and newer snapshot</span><span class="todo-status todo-status--blocked">Not verified</span></div>
-            <p class="todo-description">The four world repositories still list <code>snapshot-2026-12-13-1</code> as their latest release. The ZIPs have not passed CRC integrity checks; release metadata does not prove archive integrity or restoreability.</p>
-            <span class="todo-time">Latest checkpoint: 15 Dec 2026; metadata check time not supplied. The 14 Dec checks are historical.</span>
+            <div class="todo-title-row"><span class="todo-title">Shop and economy behavior</span><span class="todo-status todo-status--blocked">Player checks needed</span></div>
+            <p class="todo-description">The emerald market loaded at startup. Check shop offers, bank behavior and permissions with a real client. Physical-diamond and barter migration remains planned.</p>
+            <span class="todo-time">17 Dec 2026 · 11:45 IST report.</span>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">World border reduction and chunk trim</span><span class="todo-status todo-status--blocked">Blocked · inventory incomplete</span></div>
-            <p class="todo-description">The border was last directly checked unchanged at 20:28 IST on 13 Dec. Chunky reported no tasks at 00:00 IST on 15 Dec, so no Chunky generation or trim task was active in that sample. The known-build inventory remains incomplete, so no safe boundary is established and no trim start is confirmed.</p>
-            <span class="todo-time">Border check: 13 Dec 2026, 20:28 IST. Chunky check: 15 Dec, 00:00 IST. <a href="/news/world-border-and-chunk-trim/">Original storage notice</a> · <a href="/news/world-border-reduction-planning/">Planning update</a>.</span>
+            <div class="todo-title-row"><span class="todo-title">CoreProtect recovery</span><span class="todo-status todo-status--blocked">Historical · unverified</span></div>
+            <p class="todo-description">The preservation copy was verified earlier. No separate recovery output or re-enable was confirmed in the latest report. Validate recovery output before considering a restore.</p>
+            <span class="todo-time">Historical operations report · 13 Dec 2026.</span>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Folia compatibility audit and prototype</span><span class="todo-status todo-status--blocked">Canceled</span></div>
-            <p class="todo-description">Folia adoption has been canceled, so the compatibility audit and prototype are not proceeding.</p>
-            <span class="todo-time">Canceled by project direction on 13 Dec 2026, 13:10 IST.</span>
+            <div class="todo-title-row"><span class="todo-title">Transfer and cleanup verification</span><span class="todo-status todo-status--blocked">Historical · incomplete</span></div>
+            <p class="todo-description">An isolated transfer test passed upload and remote verification, then timed out before fetch verification and confirmed removal. The full round trip remains unverified.</p>
+            <span class="todo-time">Historical test · 13 Dec 2026, 17:15 IST.</span>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Configuration, plugin, and redistribution audit</span><span class="todo-status todo-status--blocked">Not rechecked</span></div>
-            <p class="todo-description">The broader public/private configuration, plugin, and redistribution audit was not rechecked for this update.</p>
-            <span class="todo-time">Not rechecked in the 13 Dec log review.</span>
+            <div class="todo-title-row"><span class="todo-title">Folia and broader audit</span><span class="todo-status todo-status--blocked">Canceled / not rechecked</span></div>
+            <p class="todo-description">Folia adoption was canceled. The wider configuration, plugin and redistribution audit was not rechecked in this report.</p>
+            <span class="todo-time">Folia decision · 13 Dec 2026. Audit last reviewed in the earlier 13 Dec checkpoint.</span>
           </li>
         </ul>
       </section>
@@ -339,8 +260,8 @@
             </li>
             <li class="feedback-item">
               <details>
-                <summary><span>Keep Inventory</span><span class="todo-status todo-status--progress">Implemented · live check pending</span><span class="feedback-evidence">Project update · 13 Dec 2026</span></summary>
-                <div class="feedback-body"><p>Keep Inventory has been implemented. Its live setting and player behavior were not independently checked in this status refresh, so this page does not claim that it is currently active.</p></div>
+                <summary><span>Keep Inventory</span><span class="todo-status todo-status--done">Setting verified</span><span class="feedback-evidence">17 Dec 2026 · 11:41 IST</span></summary>
+                <div class="feedback-body"><p>Keep Inventory was enabled in all three dimensions at the latest check. This is a setting check. The earlier implementation report remains historical.</p></div>
               </details>
             </li>
           </ul>
@@ -375,6 +296,18 @@
     </section>
 
     <details class="history">
+      <summary>Earlier engineering checkpoints</summary>
+      <div class="history-content">
+        <section class="transition">
+          <h2>Historical checks</h2>
+          <p>The 15 December checkpoint recorded matching inventory and configuration-copy hashes for the files checked. Private configuration remains unpublished. A short performance sample that day reported 20 TPS and a 30.8 ms one-minute p95 tick time.</p>
+          <p>The queue-list hover displayed in-game, queue and priority-queue counts in the 12 December check. That sample is historical.</p>
+          <p>An earlier saved-world check validated the affected compressed file and its matching archived file. It did not validate a full world restore.</p>
+        </section>
+      </div>
+    </details>
+
+    <details class="history">
       <summary>Previous recovery and regular-SMP notices</summary>
       <div class="history-content">
         <aside class="incident" aria-labelledby="restore-note-title">
@@ -385,13 +318,13 @@
         <section class="transition" aria-labelledby="rules-note-title">
           <h2 id="rules-note-title">Regular SMP rules notice · 5 December 2026</h2>
           <p>The website announcement states that regular rules are in effect: no griefing, raiding, or stealing; PvP by consent; respect claims and trust lists; and fair-play rules for everyone, including staff.</p>
-          <p>The last retained read of the in-game <code>/rules</code> file, on 8 December, still described a transition preview. The live rules state and claim protections were not rechecked for this update. The shop and bank were reported unchanged; a physical-diamond/barter economy was planned separately.</p>
-          <p><a href="../news/regular-smp-rules-now-live/">Read the go-live announcement</a></p>
+          <p>The 17 December check found that the in-game <code>/rules</code> text still described a preview. Real-player claim protections remain unverified. A physical-diamond and barter economy is still planned separately.</p>
+          <p><a href="/news/regular-smp-rules-now-live/">Read the go-live announcement</a></p>
         </section>
       </div>
     </details>
 
-    <footer class="footer">FiestaSMP · Status update: 15 December 2026 · No completion date or percentage assigned</footer>
+    <footer class="footer">FiestaSMP · Status update: 17 December 2026 · No completion date or percentage assigned</footer>
   </main>
   <script>
     if ("serviceWorker" in navigator) {
