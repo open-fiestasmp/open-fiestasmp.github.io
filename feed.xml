@@ -9,10 +9,22 @@
     <managingEditor>debarkak@fiestasmp (FiestaSMP Newsroom)</managingEditor>
     <webMaster>fiestamg@murena.io (FiestaSMP Webmaster)</webMaster>
     <copyright>&#169; 2019 - 2026 debarkak &#8226; 2026 - 2027 FiestaSMP Team</copyright>
-    <lastBuildDate>Tue, 15 Dec 2026 03:02:00 +0530</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 04:29:00 +0530</lastBuildDate>
 
     <atom:link href="https://fiestamc.neocities.org/news/index.xml" rel="self" type="application/rss+xml" />
 
+
+    <item>
+      <title>A Small Christmas Teaser</title>
+      <link>https://fiestamc.neocities.org/news/fiesta-arcade-christmas-teaser/</link>
+      <pubDate>Fri, 18 Dec 2026 04:29:00 +0530</pubDate>
+      <dc:creator>FiestaSMP Team</dc:creator>
+      <guid isPermaLink="true">https://fiestamc.neocities.org/news/fiesta-arcade-christmas-teaser/</guid>
+      <description>Fiesta Arcade is coming on 25 December. We’ll share more closer to the day.</description>
+      <content:encoded><![CDATA[<p>We’ve been working on something new alongside FiestaSMP. <strong>Fiesta Arcade</strong> is coming on <strong>25 December 2026</strong>.</p>
+<p>We’ll share more about it closer to the day.</p>
+]]></content:encoded>
+    </item>
 
     <item>
       <title>A Slower Pace While the Team Takes a Break</title>
