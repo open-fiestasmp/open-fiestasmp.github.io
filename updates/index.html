@@ -98,7 +98,7 @@
 
   <main class="container">
     <aside class="team-break-banner" aria-label="Team update pace notice"><strong>The team is taking a break.</strong> Feature updates will be slower for a while as we focus on keeping FiestaSMP stable. The server is staying open, and we’ll work on critical issues as they come up. <a href="/news/development-pace-team-break/">Read the announcement</a>.</aside>
-    <p class="last-checked"><strong>Last report</strong> <time datetime="2026-12-17T19:40:00+05:30">17 December 2026, 19:40 IST</time>. Public pull requests and release listings were checked again around 19:59 IST.</p>
+    <p class="last-checked"><strong>Project report</strong> <time datetime="2026-12-17T19:40:00+05:30">17 December 2026, 19:40 IST</time>. Public pull requests and release listings were checked again around 19:59 IST. Later confirmations are dated on the relevant entries.</p>
     <p class="evidence-scope">Server and connection results reflect the times shown. The player reports come from local game and queue logs up to about 00:35 IST on 13 December. Discord and DMs weren’t reviewed. We haven’t set an overall progress estimate or completion date.</p>
     <aside class="production-note"><strong>WorldTier is still disabled in production.</strong> Eviction and remote offload stay off while the storage quota, recovery tests, review, deployment and real-client checks are outstanding. The next backup is scheduled for 20 December.</aside>
 
@@ -124,8 +124,8 @@
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Claims and economy</span><span class="todo-status todo-status--done">Loaded</span></div>
-            <p class="todo-description">LandClaim, spawn protection, the emerald market and PlantTop loaded. We still need to try claims, shops and leaderboards in game.</p>
-            <span class="todo-time">17 Dec 2026 · report 19:40 IST.</span>
+            <p class="todo-description">LandClaim, spawn protection, the emerald market and PlantTop loaded. Claim sizes, interactions and crop leaderboards were later confirmed working. Shop purchases and balances still need an in-game check.</p>
+            <span class="todo-time">17 Dec 2026 · startup report 19:40 IST, follow-ups 20:56–20:57 IST.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">World backups</span><span class="todo-status todo-status--done">Releases listed</span></div>
@@ -178,7 +178,7 @@
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Economy migration</span><span class="todo-status todo-status--progress">Planned</span></div>
-            <p class="todo-description">The emerald market and bank are configured. Purchases, balances and permissions still need an in-game check. Physical-diamond and barter trading are planned for a later update.</p>
+            <p class="todo-description">The emerald market and bank are configured. Physical-diamond and barter trading are planned for a later update.</p>
             <span class="todo-time">17 Dec 2026 · 19:40 IST report.</span>
           </li>
           <li class="todo-item">
@@ -199,14 +199,9 @@
             <span class="todo-time">17 Dec 2026 · 19:40 IST report. Release metadata rechecked around 19:59 IST.</span>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Claim and shop behavior</span><span class="todo-status todo-status--blocked">Player checks needed</span></div>
-            <p class="todo-description">Try expanding claims, changing trust permissions, viewing shop balances and making purchases with a real client. The latest report didn’t verify those interactions.</p>
+            <div class="todo-title-row"><span class="todo-title">Shop balances and purchases</span><span class="todo-status todo-status--blocked">Player checks needed</span></div>
+            <p class="todo-description">Shop balances, purchases and permissions still need an in-game check with a real client.</p>
             <span class="todo-time">17 Dec 2026 · 19:40 IST report.</span>
-          </li>
-          <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Crop leaderboard accuracy</span><span class="todo-status todo-status--blocked">Not verified in game</span></div>
-            <p class="todo-description">PlantTop loaded, and earlier isolated tests passed. The in-game output, counts on claimed land and responses to invalid arguments still need checking.</p>
-            <span class="todo-time">17 Dec 2026 · startup reported at 19:40 IST. Isolated tests are historical.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Rules and live command output</span><span class="todo-status todo-status--blocked">Live check pending</span></div>
@@ -235,12 +230,12 @@
 
     <section class="community-wrap" aria-labelledby="community-title">
       <h2 id="community-title" class="community-heading">Community feedback</h2>
-      <p class="evidence-scope">These reports came from local game and queue logs up to about 00:35 IST on 13 December. They may describe older behavior. Open an item for the details and what remains to be checked.</p>
+      <p class="evidence-scope">The original reports came from local game and queue logs up to about 00:35 IST on 13 December. Later confirmations are noted on the relevant items.</p>
 
       <div class="community-board">
         <section class="todo-group todo-group--reported" aria-labelledby="reported-title">
-          <h2 id="reported-title">Reported for investigation</h2>
-          <span class="todo-group-count">Reports that still need a closer look</span>
+          <h2 id="reported-title">Reports and follow-ups</h2>
+          <span class="todo-group-count">Updates on earlier reports</span>
           <ul class="todo-list">
             <li class="feedback-item">
               <details>
@@ -250,8 +245,8 @@
             </li>
             <li class="feedback-item">
               <details>
-                <summary><span>Claim size and access interactions</span><span class="todo-status todo-status--progress">Reported</span><span class="feedback-evidence">Older reports in logs reviewed through ~00:35 IST · 13 Dec</span></summary>
-                <div class="feedback-body"><p>Older reports ask for larger farm claims and describe trouble with chests, buttons and levers. Check the current claim limits and permissions, then try those interactions in a test claim.</p></div>
+                <summary><span>Claim size and access interactions</span><span class="todo-status todo-status--done">Fixed and verified</span><span class="feedback-evidence">Confirmed in update · 17 Dec 2026, 20:57 IST</span></summary>
+                <div class="feedback-body"><p>The claim-size and access issues were fixed and verified. Larger farm claims and interactions with chests, buttons and levers are working.</p></div>
               </details>
             </li>
             <li class="feedback-item">
@@ -268,8 +263,8 @@
             </li>
             <li class="feedback-item">
               <details>
-                <summary><span>Crop leaderboard commands</span><span class="todo-status todo-status--progress">Needs verification</span><span class="feedback-evidence">Discussed in logs through ~00:35 IST · 13 Dec</span></summary>
-                <div class="feedback-body"><p><code>/planttop</code> and <code>/plantowners &lt;plant name&gt;</code> were announced and entered in game. Check the output, permissions, counts on claimed land and responses to invalid arguments.</p></div>
+                <summary><span>Crop leaderboard commands</span><span class="todo-status todo-status--done">Added and verified</span><span class="feedback-evidence">Confirmed in update · 17 Dec 2026, 20:56 IST</span></summary>
+                <div class="feedback-body"><p>The crop leaderboards were added and verified. The commands are <code>/planttop</code> and <code>/plantowners &lt;plant name&gt;</code>.</p></div>
               </details>
             </li>
             <li class="feedback-item">
@@ -280,8 +275,8 @@
             </li>
             <li class="feedback-item">
               <details>
-                <summary><span>Spawn and spear swapper helpers</span><span class="todo-status todo-status--progress">Spawn added</span><span class="feedback-evidence">Spawn addition confirmed · 17 Dec 2026, 20:55 IST</span></summary>
-                <div class="feedback-body"><p>The latest update confirms the spawn helper was added to the game. An earlier report said the spawn swapper worked. Its behavior still needs an in-game check. The spear helper was also reported added, but its installed version and behavior remain unverified.</p></div>
+                <summary><span>Spawn and spear swapper helpers</span><span class="todo-status todo-status--done">Added and verified</span><span class="feedback-evidence">Confirmed in update · 17 Dec 2026, 20:56 IST</span></summary>
+                <div class="feedback-body"><p>Both the spawn and spear helpers were added to the game and verified.</p></div>
               </details>
             </li>
             <li class="feedback-item">
