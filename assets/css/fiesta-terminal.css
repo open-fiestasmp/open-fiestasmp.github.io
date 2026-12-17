@@ -569,3 +569,160 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); }
 .fiesta-toast.show {
   transform: none !important;
 }
+
+/* Shared controls and responsive layout */
+.ms-btn-aero-primary, .ms-btn-aero-secondary,
+.ms-btn-aero-rss, .ms-btn-aero-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  height: auto;
+  padding: 7px 12px;
+  line-height: 1.4;
+  text-align: center;
+}
+.ms-btn-aero-primary svg, .ms-btn-aero-secondary svg,
+.ms-btn-aero-rss svg, .ms-btn-aero-copy svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+}
+.connection-card .copyable-ip { width: 100%; }
+.ms-rss-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ms-rss-badge-wrap { min-width: 0; }
+.ms-support-form-actions { align-items: stretch; gap: 10px; }
+.ms-support-form-actions > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 12px;
+  line-height: 1.4;
+  text-align: center;
+}
+.ms-footer-copy a:not([class]), .post-content a:not([class]),
+.ms-kb-content a:not([class]), .ms-support-banner a:not([class]),
+.rules-alert-section a:not([class]), .ms-callout-info a:not([class]) {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  line-height: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ms-news-card-title a, .ms-home-news-card-title a {
+  display: block;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  line-height: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.post-back-link { display: inline-flex; align-items: center; gap: 6px; }
+.post-nav-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.post-nav-item { display: block; padding: 10px 12px; overflow-wrap: anywhere; }
+
+.ms-header-badges, .ms-pill-badge, .conn-port-pill { white-space: nowrap; }
+.ms-brand-link { min-width: 0; }
+.section-header-row, .section-header-title { gap: 8px; }
+.section-header-title { flex-wrap: wrap; }
+.section-header-subtitle { margin-left: 0; }
+.ms-footer-copy { row-gap: 6px; }
+.footer-back-to-top { display: none; }
+
+.bedrock-help {
+  margin: 0 0 20px;
+  padding: 16px 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  border-left: 3px solid var(--bedrock-blue);
+}
+.bedrock-help h2 { margin: 0 0 8px; font-size: 1.1rem; }
+.bedrock-help ol { margin: 8px 0 8px 22px; }
+.bedrock-help p, .bedrock-help li { color: var(--text-muted); }
+.bedrock-help a:not([class]) {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  line-height: inherit;
+  text-decoration: underline;
+}
+.gallery-season-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.gallery-season-links a {
+  border: 1px solid var(--border-medium);
+  padding: 5px 9px;
+  color: var(--gold);
+  font-size: .82rem;
+}
+.photo-card-added { color: var(--text-faint); font-size: .7rem; }
+.photo-card-info { flex-wrap: wrap; gap: 5px 8px; }
+.calendar-fallback { color: var(--text-muted); }
+.calendar-details { margin-top: 10px; }
+.calendar-details summary { cursor: pointer; color: var(--gold); }
+.calendar-details .ms-calendar-embed-wrap { margin-top: 10px; }
+
+@media (max-width: 760px) {
+  .ms-hero-visual { grid-row: auto; }
+  .ms-hero-img { max-height: 36vh; }
+  .section-header-row { flex-direction: column; align-items: flex-start; }
+  .section-header-title { align-items: flex-start; flex-direction: column; }
+  .back-to-top { display: none; }
+  .footer-back-to-top {
+    display: inline-block;
+    border: 1px solid var(--border-medium);
+    padding: 5px 9px;
+    color: var(--gold);
+  }
+  .fiesta-toast {
+    right: 12px;
+    left: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: auto;
+    max-width: none;
+    padding: 10px 12px;
+    overflow-wrap: anywhere;
+  }
+  .post-nav-links { grid-template-columns: 1fr; }
+  .post-nav-item { text-align: left !important; }
+}
+@media (max-width: 460px) {
+  .ms-header-brand { align-items: center; gap: 8px; }
+  .ms-brand-link { gap: 7px; }
+  .ms-logo-img { width: 32px; height: 32px; flex-shrink: 0; }
+  .ms-brand-subtitle { max-width: none; }
+  .ms-brand-version { font-size: .61rem; }
+  .ms-header-badges { align-items: center; }
+  .ms-pill-badge { padding: 3px 5px; }
+  .ms-rss-actions { width: 100%; }
+  .ms-rss-actions > * { flex: 1 1 auto; }
+  .ms-rss-subscribe-bar { padding: 12px; }
+}
+@media (max-width: 360px) {
+  .ms-header-badges .ms-pill-badge { display: none; }
+}
+.ms-support-form-actions {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+.ms-rss-actions > .ms-btn-aero-rss, .ms-rss-actions > .ms-btn-aero-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 460px) {
+  .ms-header-badges {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+}

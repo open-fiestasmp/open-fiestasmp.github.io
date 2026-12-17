@@ -1,11 +1,12 @@
 // Revalidate static assets on normal visits; page navigations stay on the browser's native network path.
-const CACHE_NAME = 'fiestasmp-v20261213-3';
+const CACHE_NAME = 'fiestasmp-v20261218-1';
 const CORE_PRECACHE = [
   '/server-icon.webp',
   '/assets/css/fiesta.min.css?v=20261109',
-  '/assets/css/fiesta-terminal.css?v=20261213-1',
-  '/assets/js/mobile-nav.min.js?v=20261213-3',
-  '/assets/js/home-gallery-random.js?v=20261212-1',
+  '/assets/css/fiesta-terminal.css?v=20261218-1',
+  '/assets/js/mobile-nav.min.js?v=20261218-1',
+  '/assets/js/home-gallery-random.js?v=20261217-1',
+  '/assets/js/home-news.js?v=20261218-1',
   '/assets/img/news/spawn-route/new-spawn-gate-shore-540.webp',
   '/assets/img/news/spawn-route/new-spawn-gate-shore-960.webp'
 ];
@@ -23,7 +24,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) => {
       return Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+        keys.filter((key) => key.startsWith('fiestasmp-') && key !== CACHE_NAME).map((key) => caches.delete(key))
       );
     }).then(() => self.clients.claim())
   );

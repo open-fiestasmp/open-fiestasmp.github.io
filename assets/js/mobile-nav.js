@@ -8,34 +8,44 @@
     var msToggle = document.querySelector(".ms-mobile-toggle");
     var msNavbar = document.querySelector(".ms-navbar");
     if (msToggle && msNavbar) {
+      if (!msNavbar.id) msNavbar.id = "site-navigation";
+      msToggle.setAttribute("aria-controls", msNavbar.id);
+      msToggle.setAttribute("aria-expanded", "false");
+      function setMenuOpen(open) {
+        msNavbar.classList.toggle("open", open);
+        msToggle.setAttribute("aria-expanded", String(open));
+      }
       msToggle.addEventListener("click", function(e) {
         e.preventDefault();
         e.stopPropagation();
-        msNavbar.classList.toggle("open");
+        setMenuOpen(!msNavbar.classList.contains("open"));
       });
       document.addEventListener("click", function(e) {
-        if (!msNavbar.contains(e.target) && !msToggle.contains(e.target)) {
-          msNavbar.classList.remove("open");
+        if (!msNavbar.contains(e.target) && !msToggle.contains(e.target)) setMenuOpen(false);
+      });
+      document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape" && msNavbar.classList.contains("open")) {
+          setMenuOpen(false);
+          msToggle.focus();
         }
       });
       var navLinks = msNavbar.querySelectorAll("a");
       for (var i = 0; i < navLinks.length; i++) {
-        navLinks[i].addEventListener("click", function() {
-          msNavbar.classList.remove("open");
-        });
+        navLinks[i].addEventListener("click", function() { setMenuOpen(false); });
       }
     }
 
-    // 2. Click-to-copy for server IP addresses
     var toastTimeout = null;
     function showToast(msg) {
       var toast = document.querySelector(".fiesta-toast");
       if (!toast) {
         toast = document.createElement("div");
         toast.className = "fiesta-toast";
+        toast.setAttribute("role", "status");
+        toast.setAttribute("aria-live", "polite");
         document.body.appendChild(toast);
       }
-      toast.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:8px;display:inline-block;"><polyline points="20 6 9 17 4 12"></polyline></svg><span>' + msg + '</span>';
+      toast.textContent = msg;
       toast.classList.add("show");
       if (toastTimeout) clearTimeout(toastTimeout);
       toastTimeout = setTimeout(function() {
@@ -43,47 +53,57 @@
       }, 2500);
     }
 
+    function copyAddress(value) {
+      function fallback() {
+        var field = document.createElement("textarea");
+        var previous = document.activeElement;
+        field.value = value;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        var copied = false;
+        try {
+          copied = document.execCommand("copy");
+        } catch (_) {
+          copied = false;
+        } finally {
+          document.body.removeChild(field);
+          if (previous && previous.focus) previous.focus({ preventScroll: true });
+        }
+        if (!copied) throw new Error("Copy unavailable");
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(value).catch(fallback);
+      }
+      return Promise.resolve().then(fallback);
+    }
+
     var copyButtons = document.querySelectorAll(".copyable-ip");
     for (var j = 0; j < copyButtons.length; j++) {
       (function(btn) {
         btn.addEventListener("click", function(e) {
           e.preventDefault();
-          var ip = btn.getAttribute("data-ip") || btn.textContent.trim();
+          var address = btn.getAttribute("data-ip") || btn.textContent.trim();
           var port = btn.getAttribute("data-port");
-          var copyVal = ip;
-          var toastMsg = "Copied " + ip + (port ? " (Port: " + port + ")" : "") + " to clipboard!";
-
           var span = btn.querySelector("span");
-          var origSpanText = span ? span.textContent : null;
-
-          function markCopied() {
-            showToast(toastMsg);
+          var original = span ? span.textContent : null;
+          copyAddress(address).then(function() {
+            showToast("Address copied: " + address + (port ? ". Enter port " + port + " separately." : "."));
             if (span) span.textContent = "Copied!";
             btn.classList.add("copied");
             setTimeout(function() {
-              if (span && origSpanText) span.textContent = origSpanText;
+              if (span && original) span.textContent = original;
               btn.classList.remove("copied");
             }, 2000);
-          }
-
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(copyVal).then(markCopied).catch(markCopied);
-          } else {
-            var ta = document.createElement("textarea");
-            ta.value = copyVal;
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand("copy");
-            document.body.removeChild(ta);
-            markCopied();
-          }
+          }).catch(function() {
+            showToast("Could not copy. Select and copy the address shown on the page.");
+          });
         });
       })(copyButtons[j]);
     }
 
-    // 3. Lightweight Back-to-Top Button (rAF-throttled scroll handler)
     var btt = document.querySelector(".back-to-top");
     if (!btt) {
       btt = document.createElement("button");
@@ -98,6 +118,15 @@
     btt.addEventListener("click", function() {
       window.scrollTo(0, 0);
     });
+
+    var footer = document.querySelector(".ms-footer-bottom");
+    if (footer && !footer.querySelector(".footer-back-to-top")) {
+      var footerTop = document.createElement("a");
+      footerTop.className = "footer-back-to-top";
+      footerTop.href = "#top";
+      footerTop.textContent = "Back to top ↑";
+      footer.appendChild(footerTop);
+    }
 
     var isTicking = false;
     var isVisible = false;
@@ -228,7 +257,7 @@
     // 5. Register the freshness-checking service worker and check for updates.
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function() {
-        navigator.serviceWorker.register("/sw.js?v=20261213-3", { updateViaCache: "none" })
+        navigator.serviceWorker.register("/sw.js?v=20261218-1", { updateViaCache: "none" })
           .then(function(registration) { return registration.update(); })
           .catch(function() {});
       });
