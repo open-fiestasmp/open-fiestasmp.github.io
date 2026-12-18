@@ -29,6 +29,7 @@
     .team-break-banner { margin: 0 0 16px; padding: 11px 13px; border: 1px solid var(--gold-border); border-left: 3px solid var(--gold); background: var(--bg-card); color: var(--text-muted); font-size: .82rem; }
     .team-break-banner strong { color: var(--gold-hover); }
     .todo-board, .community-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 12px; }
+    .community-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .todo-group { min-width: 0; padding: 13px; border: 1px solid var(--border-medium); background: var(--bg-card); }
     .todo-group h2 { margin: 0 0 7px; padding-bottom: 7px; border-bottom: 1px solid var(--border-subtle); font-size: 1rem; line-height: 1.35; }
     .todo-group--verified h2 { color: var(--green); }
@@ -68,14 +69,14 @@
     .history-content h2 { margin: 0 0 5px; font-size: .88rem; }
     .history-content p { margin: 5px 0 0; font-size: .75rem; }
     .footer { margin-top: 20px; padding: 11px 0 15px; border-top: 1px solid var(--border-subtle); color: var(--text-faint); font-size: .68rem; }
-    @media (max-width: 820px) { .todo-board, .community-board { grid-template-columns: repeat(2, minmax(0, 1fr)); } .todo-group--blocked, .todo-group--reported { grid-column: 1 / -1; } }
+    @media (max-width: 820px) { .todo-board, .community-board { grid-template-columns: repeat(2, minmax(0, 1fr)); } .todo-group--blocked { grid-column: 1 / -1; } }
     @media (max-width: 560px) {
       .container { width: calc(100% - 22px); }
       .topbar-inner { align-items: flex-start; padding: 8px 0; }
       .topbar-note { max-width: 48%; }
       .hero { padding: 22px 0 18px; }
       .todo-board, .community-board { grid-template-columns: 1fr; }
-      .todo-group--blocked, .todo-group--reported { grid-column: auto; }
+      .todo-group--blocked { grid-column: auto; }
       .todo-group { padding: 12px; }
     }
   </style>
@@ -98,7 +99,7 @@
 
   <main class="container">
     <aside class="team-break-banner" aria-label="Team update pace notice"><strong>The team is taking a break.</strong> Feature updates will be slower for a while as we focus on keeping FiestaSMP stable. The server is staying open, and we’ll work on critical issues as they come up. <a href="/news/development-pace-team-break/">Read the announcement</a>.</aside>
-    <p class="last-checked"><strong>Project report</strong> <time datetime="2026-12-18T14:29:00+05:30">18 December 2026, 14:29 IST</time>. Public PRs and release listings were rechecked between 14:26 and 14:29 IST. Test and production results below come from the latest project report.</p>
+    <p class="last-checked"><strong>Project report</strong> <time datetime="2026-12-18T14:29:00+05:30">18 December 2026, 14:29 IST</time>. Public PRs and release listings were rechecked between 14:26 and 14:29 IST. Test and production results are dated on the relevant entries.</p>
     <p class="evidence-scope">Server and connection results reflect the times shown. The player reports come from local game and queue logs up to about 00:35 IST on 13 December. Discord and DMs weren’t reviewed. We haven’t set an overall progress estimate or completion date.</p>
     <aside class="production-note"><strong>Production eviction and offload remain disabled.</strong> No live chunks were moved or deleted for offload. The dedicated storage limit is verified. Review, guarded deployment, recovery validation and a monitored pilot are still ahead.</aside>
 
@@ -107,6 +108,11 @@
         <h2 id="verified-title">Completed</h2>
         <span class="todo-group-count">Verified changes and completed checks</span>
         <ul class="todo-list">
+          <li class="todo-item">
+            <div class="todo-title-row"><span class="todo-title">Explosion block protection</span><span class="todo-status todo-status--done">Implemented and verified</span></div>
+            <p class="todo-description">TNT, TNT minecarts and creepers no longer damage blocks. Player damage remains enabled.</p>
+            <span class="todo-time">Confirmed in update · 18 Dec 2026.</span>
+          </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Claim sizes and interactions</span><span class="todo-status todo-status--done">Fixed and verified</span></div>
             <p class="todo-description">Larger farm claims and interactions with chests, buttons and levers are working.</p>
@@ -281,19 +287,6 @@
               <details>
                 <summary><span>Litematica policy</span><span class="todo-status todo-status--progress">Not verified</span><span class="feedback-evidence">Policy discussion in logs through ~00:35 IST · 13 Dec</span></summary>
                 <div class="feedback-body"><p>A chat response said Litematica was allowed. The current rule and settings still need confirmation.</p></div>
-              </details>
-            </li>
-          </ul>
-        </section>
-
-        <section class="todo-group todo-group--proposed" aria-labelledby="proposed-title">
-          <h2 id="proposed-title">Proposed</h2>
-          <span class="todo-group-count">Requests without a confirmed change</span>
-          <ul class="todo-list">
-            <li class="feedback-item">
-              <details>
-                <summary><span>Explosion block protection</span><span class="todo-status todo-status--progress">Proposed</span><span class="feedback-evidence">Request in logs through ~00:35 IST · 13 Dec</span></summary>
-                <div class="feedback-body"><p>The request is to protect blocks from TNT, TNT minecarts and creepers while leaving player damage on. Chat described that behavior, but its scope and implementation still need testing.</p></div>
               </details>
             </li>
           </ul>
