@@ -9,10 +9,37 @@
     <managingEditor>debarkak@fiestasmp (FiestaSMP Newsroom)</managingEditor>
     <webMaster>fiestamg@murena.io (FiestaSMP Webmaster)</webMaster>
     <copyright>&#169; 2019 - 2026 debarkak &#8226; 2026 - 2027 FiestaSMP Team</copyright>
-    <lastBuildDate>Wed, 23 Dec 2026 15:33:20 +0530</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 20:23:56 +0530</lastBuildDate>
 
     <atom:link href="https://fiestamc.neocities.org/news/posts/index.xml" rel="self" type="application/rss+xml" />
 
+
+    <item>
+      <title>A Farewell from gautam65420</title>
+      <link>https://fiestamc.neocities.org/news/farewell-from-gautam65420/</link>
+      <pubDate>Wed, 23 Dec 2026 20:23:56 +0530</pubDate>
+      <dc:creator>gautam65420</dc:creator>
+      <guid isPermaLink="true">https://fiestamc.neocities.org/news/farewell-from-gautam65420/</guid>
+      <description>gautam65420 is resigning from Fiesta Studios. FiestaSMP continues under the remaining team, with two final server updates and no confirmed Fiesta Arcade launch date.</description>
+      <content:encoded><![CDATA[<p>hey everyone,</p>
+<p>After many months of working on Fiesta Studios, I’ve decided to leave the team completely.</p>
+<p>I’m resigning as <strong>CEO, Director and Board Member of Fiesta Studios</strong>. With everything happening in my personal life lately, I feel this is the right decision for me and for Fiesta. I don’t want my personal circumstances to affect the quality of our work or put extra pressure on anyone else.</p>
+<p>FiestaSMP will continue under the remaining team. All remaining core board members of Fiesta Studios are now Co-Owners with equal powers, and I trust them to lead Fiesta together.</p>
+<h2 id="my-final-updates-to-fiestasmp">My final updates to FiestaSMP</h2>
+<p>Before leaving, I’ve completed two final additions to the server.</p>
+<ul>
+<li><strong>In-game AI assistant</strong> — You can use <code>/ai &lt;question&gt;</code> for Minecraft help and Minecraft Wiki lookups. For example, <code>/ai how do I obtain obsidian</code>. Replies are sent privately to you. Each player gets 15 messages every 15 minutes. Use <code>/ailimit</code> to see your remaining messages and reset time.</li>
+<li><strong>Multiple homes</strong> — Save a named home with <code>/sethome &lt;name&gt;</code>, return with <code>/home &lt;name&gt;</code>, and see your saved homes with <code>/homes</code>. Players have three home slots by default.</li>
+</ul>
+<p>The server restarted successfully, and the AI lookup and limit tests passed. Full in-game player interaction checks are still pending.</p>
+<h2 id="fiesta-arcade">Fiesta Arcade</h2>
+<p>I’m also sorry to everyone who was looking forward to Fiesta Arcade. Its launch will be delayed for a long time, and there’s currently no confirmed release date. I know some of you were excited to play it, and I’m genuinely sorry for keeping you waiting. We’ll share more information when there’s something definite to announce.</p>
+<p>With these updates complete, my development work on Fiesta is now paused indefinitely. I’ll still try to support the team from outside whenever I can.</p>
+<p>Thank you to everyone who played on FiestaSMP, supported our projects, shared feedback and helped us grow. These past few months have meant a lot to me, and I’m genuinely proud of what we’ve built together.</p>
+<p>Take care of yourselves and the team, guys. Love u all &lt;3</p>
+<p><strong>— gautam65420</strong></p>
+]]></content:encoded>
+    </item>
 
     <item>
       <title>A Note from the FiestaSMP Team</title>
@@ -20,8 +47,10 @@
       <pubDate>Wed, 23 Dec 2026 15:33:20 +0530</pubDate>
       <dc:creator>FiestaSMP Team</dc:creator>
       <guid isPermaLink="true">https://fiestamc.neocities.org/news/team-public-communications-update/</guid>
-      <description>gautam65420 is stepping back from public-facing roles for now. The team will temporarily handle public communications and community responsibilities.</description>
-      <content:encoded><![CDATA[<p>At his request, <strong>gautam65420</strong> is stepping back from all public-facing and community interaction roles for the time being. Recent personal safety concerns have also affected FiestaSMP.</p>
+      <description>Earlier communications notice. See the later announcement for gautam65420’s resignation from Fiesta Studios.</description>
+      <content:encoded><![CDATA[<p><strong>Update · 23 December 2026</strong></p>
+<p>This earlier notice has been superseded by <a href="/news/farewell-from-gautam65420/">gautam65420’s farewell announcement</a>, which confirms his resignation from Fiesta Studios.</p>
+<p>At his request, <strong>gautam65420</strong> is stepping back from all public-facing and community interaction roles for the time being. Recent personal safety concerns have also affected FiestaSMP.</p>
 <p>During this period, he won’t be participating in public discussions, reviewing community feedback or handling public communications. He’ll continue working behind the scenes.</p>
 <p><strong>cbladeOfficial, debarkak, MisterThreeOne and/or akuthepro2</strong> will temporarily take over these responsibilities on behalf of the FiestaSMP Team.</p>
 <p>Gautam’s long-term involvement and role in team leadership remain undecided. We may share another update regarding his involvement and the team’s leadership when appropriate.</p>
@@ -37,8 +66,11 @@
       <pubDate>Fri, 18 Dec 2026 04:29:00 +0530</pubDate>
       <dc:creator>FiestaSMP Team</dc:creator>
       <guid isPermaLink="true">https://fiestamc.neocities.org/news/fiesta-arcade-christmas-teaser/</guid>
-      <description>Fiesta Arcade is coming on 25 December. We’ll share more closer to the day.</description>
-      <content:encoded><![CDATA[<p>We’ve been working on something new alongside FiestaSMP. <strong>Fiesta Arcade</strong> is coming on <strong>25 December 2026</strong>.</p>
+      <description>The original Christmas launch has been delayed. There’s no confirmed launch date yet.</description>
+      <content:encoded><![CDATA[<p><strong>Update · 23 December 2026</strong></p>
+<p>Fiesta Arcade’s launch has been postponed. The wait will be long, and there’s no confirmed release date. Read the <a href="/news/farewell-from-gautam65420/">latest announcement</a> for more.</p>
+<p><strong>Original teaser · 18 December 2026</strong></p>
+<p>We’ve been working on something new alongside FiestaSMP. <strong>Fiesta Arcade</strong> is coming on <strong>25 December 2026</strong>.</p>
 <p>We’ll share more about it closer to the day.</p>
 ]]></content:encoded>
     </item>
@@ -91,7 +123,7 @@
       <guid isPermaLink="true">https://fiestamc.neocities.org/news/new-spawn-location/</guid>
       <description>FiestaSMP’s Overworld spawn is now at X -59162, Y 64, Z -9627, near a village. Gate signs, pre-placed boats, and southbound sea lanterns guide players to the former spawn.</description>
       <content:encoded><![CDATA[<p>FiestaSMP has moved its Overworld spawn to <strong>X -59162, Y 64, Z -9627</strong>.</p>
-<p>To save the spawn waypoint in your map mod, create a local waypoint named <strong>spawn</strong> in the <strong>Overworld</strong>. Enter <strong>X -59162, Y 64, Z -9627</strong> and leave it enabled. No yaw is needed.</p>
+<p>If you use a map mod, you can save a local waypoint named <strong>spawn</strong> in the <strong>Overworld</strong> at <strong>X -59162, Y 64, Z -9627</strong>. The gate signs and sea lanterns also mark the route in-game.</p>
 <p>The new area gives players a fresh place to arrive, with no player builds and a village nearby for first-time visitors to explore.</p>
 <p>The gate at the new spawn has signs explaining that the former spawn is to the south and pointing players to the pre-placed boats. Sea lanterns mark the southbound way across the water, so players can follow the route after dark too.</p>
 <div class="spawn-photo-grid">

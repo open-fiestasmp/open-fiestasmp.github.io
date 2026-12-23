@@ -4,9 +4,13 @@ date: 2026-12-23T15:33:20+05:30
 draft: false
 slug: "team-public-communications-update"
 author: "FiestaSMP Team"
-summary: "gautam65420 is stepping back from public-facing roles for now. The team will temporarily handle public communications and community responsibilities."
+summary: "Earlier communications notice. See the later announcement for gautam65420’s resignation from Fiesta Studios."
 tags: ["Community", "Server Update"]
 ---
+
+**Update · 23 December 2026**
+
+This earlier notice has been superseded by [gautam65420’s farewell announcement](/news/farewell-from-gautam65420/), which confirms his resignation from Fiesta Studios.
 
 At his request, **gautam65420** is stepping back from all public-facing and community interaction roles for the time being. Recent personal safety concerns have also affected FiestaSMP.
 
