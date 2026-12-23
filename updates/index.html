@@ -99,10 +99,9 @@
 
   <main class="container">
     <aside class="team-break-banner" aria-label="Team update pace notice"><strong>The team is taking a break.</strong> Feature updates will be slower for a while as we focus on keeping FiestaSMP stable. The server is staying open, and we’ll work on critical issues as they come up. <a href="/news/development-pace-team-break/">Read the announcement</a>.</aside>
-    <p class="last-checked"><strong>Project report</strong> <time datetime="2026-12-23T10:02:00+05:30">23 December 2026, 10:02 IST</time>. Public PRs and release listings were rechecked at 13:00 IST. Server results below come from the timed project reports.</p>
-    <p class="evidence-scope">Server and connection results reflect the times shown. The player reports come from local game and queue logs up to about 00:35 IST on 13 December. Discord and DMs weren’t reviewed. We haven’t set an overall progress percentage or completion date.</p>
-    <aside class="production-note"><strong>The server was back online after the backup and cleanup.</strong> Region compaction preserved chunk data, and the border stayed unchanged. Production world eviction and automatic offloading were last reported disabled on 22 December. A full independent world restore remains untested.</aside>
-    <p class="evidence-scope"><strong>Rough ETA</strong> Weeks to a few months, low confidence. Timing depends on storage recovery, review, deployment testing and real-client connectivity checks. No completion date is confirmed.</p>
+    <p class="last-checked"><strong>Project report</strong> <time datetime="2026-12-23T19:27:00+05:30">23 December 2026, 19:27 IST</time>. Service status was checked at 19:19 IST. Public PRs and releases were checked between 19:20 and 19:26 IST.</p>
+    <p class="evidence-scope">Results below reflect the times shown. Community reports came from local game and queue logs through about 00:35 IST on 13 December. Discord and DMs weren’t reviewed.</p>
+    <aside class="production-note"><strong>The server and both queues were running at the latest check.</strong> Production world eviction and automatic offloading were last reported disabled on 22 December. No border reduction or chunk trimming was reported. A full independent world restore remains untested.</aside>
 
     <div class="todo-board" aria-label="Project status">
       <section class="todo-group todo-group--verified" aria-labelledby="verified-title">
@@ -130,9 +129,9 @@
             <span class="todo-time">Confirmed in update · 17 Dec 2026, 20:56 IST.</span>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">Server health and performance</span><span class="todo-status todo-status--done">Service started</span></div>
-            <p class="todo-description">The main service started successfully with zero recorded restarts. The earlier check found the proxy and both queues running. TPS was 20.0 at that check.</p>
-            <span class="todo-time">23 Dec 2026 · service report 10:02 IST; TPS and queues checked 05:33 IST.</span>
+            <div class="todo-title-row"><span class="todo-title">Server health</span><span class="todo-status todo-status--done">Services checked</span></div>
+            <p class="todo-description">The game, proxy and both queues were running at the latest check. The most recent reported TPS sample was 20.0. Performance under player load hasn’t been verified.</p>
+            <span class="todo-time">23 Dec 2026 · services 19:19 IST; TPS sample 05:33 IST.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Player and queue status</span><span class="todo-status todo-status--done">Historical sample</span></div>
@@ -151,8 +150,8 @@
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">World backups</span><span class="todo-status todo-status--done">Release checked</span></div>
-            <p class="todo-description">All four public repositories still list <code>snapshot-2026-12-21-1</code>. The earlier report recorded full CRC and Git blob checks. The latest recovery backup and sync were reported complete.</p>
-            <span class="todo-time">23 Dec 2026 · public releases rechecked 13:00 IST; backup report 10:02 IST.</span>
+            <p class="todo-description">All four public repositories still list <code>snapshot-2026-12-21-1</code>. Earlier reports recorded full CRC and Git blob checks. The latest incremental backup and a sampled restore were reported successful.</p>
+            <span class="todo-time">23 Dec 2026 · releases checked 19:26 IST; incremental backup 13:23 IST.</span>
             <div class="todo-links"><a class="todo-link" href="https://github.com/open-fiestasmp/world/releases/tag/snapshot-2026-12-21-1" target="_blank" rel="noopener noreferrer">World release</a></div>
           </li>
           <li class="todo-item">
@@ -200,35 +199,35 @@
         <ul class="todo-list">
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">WorldTier safety and offload</span><span class="todo-status todo-status--progress">Review pending</span></div>
-            <p class="todo-description">Guarded code passed isolated tests. Review and merge the outstanding changes, then validate a rollout plan and a small monitored pilot. Production world eviction and automatic offloading were last reported disabled.</p>
-            <span class="todo-time">22 Dec 2026 · production status 03:26 IST; PRs rechecked 23 Dec, 13:00 IST.</span>
+            <p class="todo-description">Guarded code passed isolated tests. The daemon, WorldTier and Paper changes remain in draft PRs. Review and merge them, then validate recovery and a small monitored pilot. Production eviction and automatic offloading were last reported disabled.</p>
+            <span class="todo-time">Production status · 22 Dec 2026. Public PRs checked 23 Dec, 19:20–19:26 IST.</span>
             <div class="todo-links"><a class="todo-link" href="https://github.com/open-fiestasmp/FiestaWorldTierPaper/pull/2" target="_blank" rel="noopener noreferrer">Paper PR #2</a></div>
           </li>
           <li class="todo-item">
-            <div class="todo-title-row"><span class="todo-title">CoreProtect archive</span><span class="todo-status todo-status--progress">Checksum pending</span></div>
-            <p class="todo-description">The earlier encrypted transfer had individually checked parts. The latest report does not confirm the complete restored checksum. Keep the original until that check passes.</p>
-            <span class="todo-time">Historical transfer report · 22 Dec 2026, 03:26 IST.</span>
+            <div class="todo-title-row"><span class="todo-title">CoreProtect archive</span><span class="todo-status todo-status--progress">Paused</span></div>
+            <p class="todo-description">The archived history is preserved, and the automated migration was paused. A complete restored checksum is still needed before removing the original.</p>
+            <span class="todo-time">23 Dec 2026 · project checkpoint 14:31 IST.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Storage and recovery space</span><span class="todo-status todo-status--progress">Monitoring</span></div>
-            <p class="todo-description">Cleanup reclaimed space, with other disk activity contributing to the earlier improvement. World data still accounts for most storage use. Keep enough space for recovery.</p>
-            <span class="todo-time">23 Dec 2026 · cleanup reports 05:33 and 10:02 IST.</span>
+            <p class="todo-description">Cleanup and lossless compaction reclaimed space. Other disk activity also contributed. World data still accounts for most storage use, so recovery headroom remains important.</p>
+            <span class="todo-time">23 Dec 2026 · latest storage checkpoint 14:31 IST.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Queue reliability</span><span class="todo-status todo-status--progress">Client checks pending</span></div>
-            <p class="todo-description">The logging fix was verified live in the earlier report. Real-client queue admission, reconnect and latency still need testing.</p>
-            <span class="todo-time">22 Dec 2026 · live report 03:26 IST; PR rechecked 23 Dec, 13:00 IST.</span>
+            <p class="todo-description">The logging fix was verified live in the earlier report. Queue timeouts and database contention appeared earlier today. The services were running at the latest check, and the reviewed logs showed no further lock errors after 17:22. Real-client admission, reconnect and latency still need testing.</p>
+            <span class="todo-time">23 Dec 2026 · logs and services checked 19:19 IST; PR checked 19:20–19:26 IST.</span>
             <div class="todo-links"><a class="todo-link" href="https://github.com/open-fiestasmp/FiestaQueueBridge/pull/2" target="_blank" rel="noopener noreferrer">QueueBridge PR #2</a></div>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Bedrock and public routing</span><span class="todo-status todo-status--progress">Checks pending</span></div>
-            <p class="todo-description">Local probes of the public Bedrock endpoint timed out in the earlier report. External signaling, authenticated gameplay and real-player latency still need verification.</p>
-            <span class="todo-time">Historical probe report · 22 Dec 2026, 03:26 IST.</span>
+            <p class="todo-description">The latest external status check passed for Java and Bedrock RakNet. Bedrock signaling timed out in all three attempts. Authenticated gameplay and real-player latency remain unverified.</p>
+            <span class="todo-time">23 Dec 2026 · external CI rerun 19:22 IST. Status probes only.</span>
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">World border and chunk trimming</span><span class="todo-status todo-status--progress">No reduction</span></div>
             <p class="todo-description">The border stayed unchanged and no chunks were deleted. Unclaimed builds and underground infrastructure cannot yet be reliably identified for safe trimming.</p>
-            <span class="todo-time">23 Dec 2026 · 10:02 IST project report.</span>
+            <span class="todo-time">23 Dec 2026 · 14:31 IST project checkpoint.</span>
             <div class="todo-links"><a class="todo-link" href="/news/world-border-reduction-planning/">Planning notice</a><a class="todo-link" href="/news/world-border-and-chunk-trim/">Storage notice</a></div>
           </li>
           <li class="todo-item">
@@ -248,8 +247,8 @@
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Pull requests</span><span class="todo-status todo-status--progress">Review pending</span></div>
-            <p class="todo-description">Daemon #3, WorldTier #4 and Paper #2 are open drafts with passing checks. QueueBridge #2 is open with passing checks. ServerKit #4 has passing code tests and a failing public-status check.</p>
-            <span class="todo-time">23 Dec 2026 · public PRs rechecked 13:00 IST.</span>
+            <p class="todo-description">Daemon #3, WorldTier #4 and Paper #2 are open drafts with passing checks. QueueBridge #2 is open with passing checks. ServerKit #4 passed code tests, while its public-status check still failed on rerun.</p>
+            <span class="todo-time">23 Dec 2026 · public PRs checked 19:20–19:26 IST; status rerun 19:22 IST.</span>
             <div class="todo-links"><a class="todo-link" href="https://github.com/open-fiestasmp/fiesta-tiered-daemon/pull/3" target="_blank" rel="noopener noreferrer">Daemon PR #3</a><a class="todo-link" href="https://github.com/open-fiestasmp/FiestaWorldTier/pull/4" target="_blank" rel="noopener noreferrer">WorldTier PR #4</a><a class="todo-link" href="https://github.com/open-fiestasmp/FiestaWorldTierPaper/pull/2" target="_blank" rel="noopener noreferrer">Paper PR #2</a><a class="todo-link" href="https://github.com/open-fiestasmp/FiestaQueueBridge/pull/2" target="_blank" rel="noopener noreferrer">QueueBridge PR #2</a><a class="todo-link" href="https://github.com/open-fiestasmp/FiestaServerKit/pull/4" target="_blank" rel="noopener noreferrer">ServerKit PR #4</a></div>
           </li>
         </ul>
@@ -341,12 +340,35 @@
     </section>
 
     <details class="history">
+      <summary>Earlier project checkpoint · 23 December, 14:31 IST</summary>
+      <div class="history-content">
+        <section class="transition">
+          <h2>Backup and cleanup</h2>
+          <p>The game, proxy and queues were running. The incremental world backup finished at 13:23 IST, and a sampled restore passed. Region-header checks found no decoding errors in the files examined.</p>
+          <p>No chunks were trimmed and the border was unchanged. Unclaimed builds and underground infrastructure still need a reliable inventory before any trimming. A full independent world restore remains untested.</p>
+          <p>The automated CoreProtect migration was paused, with its archived history preserved.</p>
+        </section>
+      </div>
+    </details>
+
+    <details class="history">
+      <summary>Earlier cleanup report · 23 December, 10:02 IST</summary>
+      <div class="history-content">
+        <section class="transition">
+          <h2>Lossless cleanup</h2>
+          <p>Changed region files were backed up, compacted and checked afterward. No chunks were deleted. The backup relied partly on pinned public snapshots, and a full independent restore had not been tested.</p>
+        </section>
+      </div>
+    </details>
+
+    <details class="history">
       <summary>Earlier project report · 22 December, 03:26 IST</summary>
       <div class="history-content">
         <section class="transition">
           <h2>Earlier server and recovery checks</h2>
           <p>The main server, proxy and queues were online. The status sample showed 0 players. TPS was 20.0 and average MSPT was 0.4 ms at 03:22 IST. Java status passed 3/3; local probes of the public Bedrock endpoint timed out.</p>
           <p>The report recorded an encrypted CoreProtect transfer in progress, with some parts checked individually. Production world eviction and automatic offloading were disabled. Full restored checksums and real-client checks remained open.</p>
+          <p>The rough estimate at that checkpoint was weeks to a few months, with low confidence. No completion date was confirmed.</p>
         </section>
       </div>
     </details>
