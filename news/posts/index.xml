@@ -9,11 +9,23 @@
     <managingEditor>debarkak@fiestasmp (FiestaSMP Newsroom)</managingEditor>
     <webMaster>fiestamg@murena.io (FiestaSMP Webmaster)</webMaster>
     <copyright>&#169; 2019 - 2026 debarkak &#8226; 2026 - 2027 FiestaSMP Team</copyright>
-    <lastBuildDate>Wed, 23 Dec 2026 20:23:56 +0530</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 11:24:20 +0530</lastBuildDate>
 
     <atom:link href="https://fiestamc.neocities.org/news/posts/index.xml" rel="self" type="application/rss+xml" />
 
 
+    <item>
+      <title>Merry Christmas from the FiestaSMP Team</title>
+      <link>https://fiestamc.neocities.org/news/merry-christmas-2026/</link>
+      <pubDate>Fri, 25 Dec 2026 11:24:20 +0530</pubDate>
+      <dc:creator>FiestaSMP Team</dc:creator>
+      <guid isPermaLink="true">https://fiestamc.neocities.org/news/merry-christmas-2026/</guid>
+      <description>A Christmas greeting from the FiestaSMP Team, with thanks to everyone in the community.</description>
+      <content:encoded><![CDATA[<p>Merry Christmas, everyone!</p>
+<p>Thanks for being part of the FiestaSMP community this year. We hope you have a good day and enjoy the holiday.</p>
+<p>See you in game!</p>
+<p><strong>— FiestaSMP Team</strong></p>]]></content:encoded>
+    </item>
     <item>
       <title>A Farewell from gautam65420</title>
       <link>https://fiestamc.neocities.org/news/farewell-from-gautam65420/</link>
