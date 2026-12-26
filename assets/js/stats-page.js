@@ -21,6 +21,13 @@
     status.classList.toggle("stats-error", Boolean(error));
   }
 
+  function setNotice(title, copy) {
+    var heading = document.getElementById("stats-notice-title");
+    var description = document.getElementById("stats-notice-copy");
+    if (heading) heading.textContent = title;
+    if (description) description.textContent = copy;
+  }
+
   function enableControls(enabled) {
     document.querySelectorAll("#stats-app button, #stats-app input").forEach(function (control) {
       control.disabled = !enabled;
@@ -284,11 +291,16 @@
   function loadSummary() {
     return api("/api/stats/v1/summary", { period: state.period }).then(function (data) {
       renderSummary(data);
-      setStatus("Stats service connected. Values are from the last server check.", false);
+      setNotice("Live count is available", "The API is connected. Unsupported historical stats remain marked unavailable, and the live count excludes the queue waiting room.");
+      setStatus("Stats API connected. The displayed online count is from the live main-server status.", false);
     }).catch(function () {
-      setStatus(state.summaryLoaded
-        ? "Stats service unavailable. Values shown are from the last successful check."
-        : "The stats service could not be reached. No values are being shown.", true);
+      if (state.summaryLoaded) {
+        setNotice("Stats service temporarily unavailable", "Any values shown are from the last successful check; the online count may be stale.");
+        setStatus("Stats service unavailable. Values shown are from the last successful check.", true);
+      } else {
+        setNotice("Stats service unavailable", "The stats API could not be reached. No values are being shown.");
+        setStatus("The stats service could not be reached. No values are being shown.", true);
+      }
     });
   }
 
@@ -297,12 +309,14 @@
   }
 
   if (!apiBase) {
+    setNotice("Stats are not live yet", "The stats API is not connected. No sample or unverified figures are shown.");
     setStatus("The stats API is not live yet. No values or player records are being shown.", false);
     enableControls(false);
     return;
   }
 
   if (!/^https:\/\//i.test(apiBase)) {
+    setNotice("Stats service configuration is unavailable", "No stats are being shown until a valid HTTPS API address is configured.");
     setStatus("The stats API configuration is not valid.", true);
     enableControls(false);
     return;
