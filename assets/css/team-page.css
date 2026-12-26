@@ -37,7 +37,8 @@
   font-size: 0.9rem;
 }
 
-.team-member-former {
+.team-member-former,
+.team-member-on-break {
   filter: grayscale(1);
   opacity: 0.62;
   background: var(--bg-card-alt);
