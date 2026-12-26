@@ -1,0 +1,284 @@
+(function () {
+  "use strict";
+
+  var apiMeta = document.querySelector('meta[name="fiestasmp-stats-api"]');
+  var apiBase = apiMeta ? apiMeta.content.trim().replace(/\/+$/, "") : "";
+  var status = document.getElementById("stats-status");
+  var state = { period: "all", board: "playtime" };
+  var periodWords = { all: "all time", month: "this month", week: "this week", today: "today" };
+  var boardLabels = {
+    playtime: "Playtime",
+    player_kills: "Player kills",
+    mob_kills: "Mob kills",
+    deaths: "Deaths",
+    blocks_mined: "Blocks mined",
+    blocks_placed: "Blocks placed"
+  };
+
+  function setStatus(message, error) {
+    if (!status) return;
+    status.textContent = message;
+    status.classList.toggle("stats-error", Boolean(error));
+  }
+
+  function enableControls(enabled) {
+    document.querySelectorAll("#stats-app button, #stats-app input").forEach(function (control) {
+      control.disabled = !enabled;
+    });
+  }
+
+  function number(value) {
+    return typeof value === "number" && Number.isFinite(value)
+      ? new Intl.NumberFormat().format(value)
+      : "—";
+  }
+
+  function duration(seconds) {
+    if (typeof seconds !== "number" || !Number.isFinite(seconds) || seconds < 0) return "—";
+    var totalHours = Math.floor(seconds / 3600);
+    var days = Math.floor(totalHours / 24);
+    var hours = totalHours % 24;
+    var minutes = Math.floor((seconds % 3600) / 60);
+    if (days) return days + "d " + hours + "h";
+    if (totalHours) return totalHours + "h " + minutes + "m";
+    return minutes + "m";
+  }
+
+  function api(path, params) {
+    var url = new URL(path, apiBase);
+    Object.keys(params || {}).forEach(function (key) {
+      url.searchParams.set(key, params[key]);
+    });
+    var controller = typeof AbortController === "function" ? new AbortController() : null;
+    var timeout = controller ? window.setTimeout(function () { controller.abort(); }, 8000) : null;
+    return fetch(url.toString(), {
+      method: "GET",
+      mode: "cors",
+      credentials: "omit",
+      cache: "no-store",
+      headers: { Accept: "application/json" },
+      signal: controller ? controller.signal : undefined
+    }).then(function (response) {
+      if (!response.ok) throw new Error("Stats request failed");
+      return response.json();
+    }).finally(function () {
+      if (timeout) window.clearTimeout(timeout);
+    });
+  }
+
+  function setText(selector, value) {
+    var element = document.querySelector(selector);
+    if (element) element.textContent = value;
+  }
+
+  function formatDate(value) {
+    if (!value) return "";
+    var date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "";
+    return new Intl.DateTimeFormat("en-IN", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "Asia/Kolkata",
+      timeZoneName: "short"
+    }).format(date);
+  }
+
+  function renderSummary(data) {
+    var players = data.players || {};
+    var peak = data.peakOnline || {};
+    var totals = data.totals || {};
+    var values = {
+      online: number((data.online || {}).count),
+      playersTotal: number(players.total),
+      playersActive: number(players.active),
+      peakOnline: number(peak.count),
+      playtime: duration(totals.playtimeSeconds),
+      playerKills: number(totals.playerKills),
+      mobKills: number(totals.mobKills),
+      deaths: number(totals.deaths),
+      blocksMined: number(totals.blocksMined),
+      blocksPlaced: number(totals.blocksPlaced)
+    };
+    Object.keys(values).forEach(function (key) {
+      setText('[data-metric="' + key + '"]', values[key]);
+    });
+    if (peak.at) {
+      setText('[data-metric-label="peakOnline"]', "Peak online · " + formatDate(peak.at));
+    }
+    setText("#stats-updated", "Last checked: " + (formatDate(data.generatedAt) || "time unavailable"));
+    renderBars("#death-bars", data.deathCauses || [], "No death records for " + periodWords[state.period] + ".");
+    renderBars("#mob-bars", data.topMobs || [], "No mob records for " + periodWords[state.period] + ".");
+    setText("#death-note", data.deathCauses && data.deathCauses.length ? "Most common recorded causes" : "No records for this period.");
+    setText("#mob-note", data.topMobs && data.topMobs.length ? "Most frequently recorded mobs" : "No records for this period.");
+  }
+
+  function renderBars(selector, items, emptyText) {
+    var container = document.querySelector(selector);
+    if (!container) return;
+    container.replaceChildren();
+    if (!Array.isArray(items) || !items.length) {
+      var empty = document.createElement("p");
+      empty.className = "stats-empty";
+      empty.textContent = emptyText;
+      container.appendChild(empty);
+      return;
+    }
+    var max = Math.max.apply(null, items.map(function (item) { return Number(item.count) || 0; })) || 1;
+    items.slice(0, 6).forEach(function (item) {
+      var row = document.createElement("div");
+      row.className = "stats-bar-row";
+      var fill = document.createElement("span");
+      fill.className = "stats-bar-fill";
+      fill.style.width = Math.max(0, Math.min(100, (Number(item.count) / max) * 100)) + "%";
+      fill.setAttribute("aria-hidden", "true");
+      var label = document.createElement("span");
+      label.className = "stats-bar-label";
+      label.textContent = String(item.label || "Unknown");
+      var count = document.createElement("span");
+      count.className = "stats-bar-value";
+      count.textContent = number(item.count);
+      row.append(fill, label, count);
+      container.appendChild(row);
+    });
+  }
+
+  function formatBoardValue(board, value) {
+    return board === "playtime" ? duration(value) : number(value);
+  }
+
+  function lookup(name) {
+    var input = document.getElementById("player-name");
+    var result = document.getElementById("player-result");
+    var cleanName = (name || "").trim();
+    if (!cleanName || cleanName.length > 16) {
+      result.textContent = "Enter a player name up to 16 characters long.";
+      return Promise.resolve();
+    }
+    result.textContent = "Looking up " + cleanName + "…";
+    return api("/api/stats/v1/player", { name: cleanName, period: state.period }).then(function (player) {
+      result.replaceChildren();
+      var title = document.createElement("h3");
+      title.className = "stats-player-card-title";
+      title.textContent = player.name || cleanName;
+      var grid = document.createElement("div");
+      grid.className = "stats-player-grid";
+      var stats = player.stats || {};
+      [
+        ["Playtime", duration(stats.playtimeSeconds)],
+        ["Player kills", number(stats.playerKills)],
+        ["Mob kills", number(stats.mobKills)],
+        ["Deaths", number(stats.deaths)],
+        ["Blocks mined", number(stats.blocksMined)],
+        ["Blocks placed", number(stats.blocksPlaced)]
+      ].forEach(function (pair) {
+        var item = document.createElement("div");
+        item.className = "stats-player-item";
+        var value = document.createElement("strong");
+        value.textContent = pair[1];
+        var label = document.createElement("span");
+        label.textContent = pair[0];
+        item.append(value, label);
+        grid.appendChild(item);
+      });
+      result.append(title, grid);
+      var when = formatDate(player.generatedAt);
+      if (when) result.setAttribute("aria-label", "Stats for " + (player.name || cleanName) + ", checked " + when);
+    }).catch(function () {
+      result.textContent = "Could not load public stats for that name right now.";
+    });
+  }
+
+  function loadBoard() {
+    var list = document.getElementById("leaderboard");
+    setText("#leaderboard-note", "Loading " + boardLabels[state.board].toLowerCase() + "…");
+    return api("/api/stats/v1/leaderboard", { board: state.board, period: state.period, limit: 10 }).then(function (data) {
+      list.replaceChildren();
+      var rows = Array.isArray(data.rows) ? data.rows : [];
+      if (!rows.length) {
+        var empty = document.createElement("li");
+        empty.className = "stats-empty";
+        empty.textContent = "No public leaderboard entries for this period.";
+        list.appendChild(empty);
+      }
+      rows.slice(0, 10).forEach(function (row, index) {
+        var item = document.createElement("li");
+        var rank = document.createElement("span");
+        rank.className = "stats-rank";
+        rank.textContent = "#" + (Number(row.rank) || index + 1);
+        var name = document.createElement("button");
+        name.type = "button";
+        name.className = "stats-player-link";
+        name.textContent = String(row.name || "Player");
+        name.setAttribute("aria-label", "Look up " + name.textContent);
+        name.addEventListener("click", function () { lookup(name.textContent); });
+        var value = document.createElement("span");
+        value.className = "stats-board-value";
+        value.textContent = formatBoardValue(state.board, row.value);
+        item.append(rank, name, value);
+        list.appendChild(item);
+      });
+      setText("#leaderboard-note", data.generatedAt ? "Updated " + formatDate(data.generatedAt) : "Updated from recorded stats");
+    }).catch(function () {
+      list.replaceChildren();
+      var empty = document.createElement("li");
+      empty.className = "stats-empty";
+      empty.textContent = "Could not load this leaderboard right now.";
+      list.appendChild(empty);
+      setText("#leaderboard-note", "Stats service unavailable.");
+    });
+  }
+
+  function loadSummary() {
+    return api("/api/stats/v1/summary", { period: state.period }).then(function (data) {
+      renderSummary(data);
+      setStatus("Stats service connected. Values are from the last server check.", false);
+    }).catch(function () {
+      setStatus("The stats service could not be reached. The page will try again later.", true);
+    });
+  }
+
+  function refresh() {
+    Promise.all([loadSummary(), loadBoard()]);
+  }
+
+  if (!apiBase) {
+    setStatus("The stats API has not been connected yet. No live player or gameplay data is being shown.", false);
+    enableControls(false);
+    return;
+  }
+
+  if (!/^https:\/\//i.test(apiBase)) {
+    setStatus("The stats API configuration is not valid.", true);
+    enableControls(false);
+    return;
+  }
+
+  enableControls(true);
+  document.querySelectorAll("[data-period]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      state.period = button.dataset.period;
+      document.querySelectorAll("[data-period]").forEach(function (other) {
+        other.setAttribute("aria-pressed", String(other === button));
+      });
+      refresh();
+    });
+  });
+  document.querySelectorAll("[data-board]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      state.board = button.dataset.board;
+      document.querySelectorAll("[data-board]").forEach(function (other) {
+        other.setAttribute("aria-pressed", String(other === button));
+      });
+      loadBoard();
+    });
+  });
+  document.getElementById("player-lookup").addEventListener("submit", function (event) {
+    event.preventDefault();
+    lookup(document.getElementById("player-name").value);
+  });
+  refresh();
+  window.setInterval(loadSummary, 60000);
+})();

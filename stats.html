@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="fiestasmp-stats-api" content="">
+  <link rel="icon" href="server-icon.webp" type="image/webp">
+  <title>FiestaSMP Stats &bull; FiestaSMP</title>
+  <meta name="description" content="FiestaSMP community statistics. This page is currently in testing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400;1,700&display=swap">
+  <link rel="preload" href="assets/css/fiesta.min.css?v=20261109" as="style">
+  <link rel="stylesheet" href="assets/css/fiesta.min.css?v=20261109">
+  <link rel="stylesheet" href="/assets/css/fiesta-terminal.css?v=20261218-1">
+  <link rel="stylesheet" href="/assets/css/stats-page.css?v=20261226-test1">
+</head>
+<body>
+
+<div class="ms-page-container">
+  <header class="ms-header-brand">
+    <a href="index.html" class="ms-brand-link">
+      <img src="server-icon.webp" alt="FiestaSMP Logo" class="ms-logo-img" width="38" height="38" decoding="async">
+      <div>
+        <span class="ms-brand-title">Fiesta<em>SMP</em></span>
+        <span class="ms-brand-subtitle">Community Stats</span>
+        <span class="ms-brand-version">FiestaSMP Season 2 - v2.3.57 (23-12-2026)</span>
+      </div>
+    </a>
+    <div class="ms-header-badges">
+      <span class="ms-pill-badge stats-test-badge">Test in Progress</span>
+      <button class="ms-mobile-toggle" aria-label="Toggle Navigation">
+        <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="ms-navbar">
+    <ul class="ms-nav-list">
+      <li class="ms-nav-item"><a href="index.html" class="ms-nav-link">Home</a></li>
+      <li class="ms-nav-item"><a href="terms.html" class="ms-nav-link">Rules &amp; Terms</a></li>
+      <li class="ms-nav-item"><a href="gallery.html" class="ms-nav-link">Gallery</a></li>
+      <li class="ms-nav-item"><a href="https://fiesta.debarkak.xyz/map/" class="ms-nav-link" target="_blank" rel="noopener noreferrer">Live Map</a></li>
+      <li class="ms-nav-item"><a href="news/" class="ms-nav-link">News &amp; Updates</a></li>
+      <li class="ms-nav-item"><a href="/team.html" class="ms-nav-link">Team</a></li>
+      <li class="ms-nav-item"><a href="socials.html" class="ms-nav-link">Socials &amp; Streams</a></li>
+      <li class="ms-nav-item"><a href="contactsupport.html" class="ms-nav-link">Support &amp; Tickets</a></li>
+    </ul>
+  </nav>
+
+  <div class="ms-page-header">
+    <h1>FiestaSMP Stats</h1>
+    <p>A test page for server activity, community stats, and player leaderboards.</p>
+  </div>
+
+  <main class="ms-page-body stats-page" id="stats-app">
+    <section class="stats-notice ms-callout" aria-labelledby="stats-notice-title">
+      <p class="stats-eyebrow">Test in Progress</p>
+      <h2 id="stats-notice-title">Stats are not live yet</h2>
+      <p>This page is kept out of the main site navigation while the stats service is being tested. No sample or unverified numbers are shown.</p>
+      <p id="stats-status" class="stats-status" role="status" aria-live="polite">Waiting for the FiestaSMP stats service.</p>
+    </section>
+
+    <section class="stats-section" aria-labelledby="activity-title">
+      <div class="stats-section-heading">
+        <h2 id="activity-title">Server activity</h2>
+        <p id="stats-updated" class="stats-updated">Last checked: —</p>
+      </div>
+      <div class="stats-controls" id="period-controls" role="group" aria-label="Statistics period">
+        <button type="button" class="stats-control" data-period="all" aria-pressed="true" disabled>All time</button>
+        <button type="button" class="stats-control" data-period="month" aria-pressed="false" disabled>This month</button>
+        <button type="button" class="stats-control" data-period="week" aria-pressed="false" disabled>This week</button>
+        <button type="button" class="stats-control" data-period="today" aria-pressed="false" disabled>Today</button>
+      </div>
+      <div class="stats-metric-grid" id="stats-metrics">
+        <article class="stats-metric"><span class="stats-metric-value" data-metric="online">—</span><span class="stats-metric-label">Online now</span></article>
+        <article class="stats-metric"><span class="stats-metric-value" data-metric="playersTotal">—</span><span class="stats-metric-label">Players recorded</span></article>
+        <article class="stats-metric"><span class="stats-metric-value" data-metric="playersActive">—</span><span class="stats-metric-label">Active this period</span></article>
+        <article class="stats-metric"><span class="stats-metric-value" data-metric="peakOnline">—</span><span class="stats-metric-label" data-metric-label="peakOnline">Peak online</span></article>
+        <article class="stats-metric"><span class="stats-metric-value" data-metric="playtime">—</span><span class="stats-metric-label">Playtime</span></article>
+        <article class="stats-metric"><span class="stats-metric-value" data-metric="playerKills">—</span><span class="stats-metric-label">Player kills</span></article>
+        <article class="stats-metric"><span class="stats-metric-value" data-metric="mobKills">—</span><span class="stats-metric-label">Mob kills</span></article>
+        <article class="stats-metric"><span class="stats-metric-value" data-metric="deaths">—</span><span class="stats-metric-label">Deaths</span></article>
+        <article class="stats-metric"><span class="stats-metric-value" data-metric="blocksMined">—</span><span class="stats-metric-label">Blocks mined</span></article>
+        <article class="stats-metric"><span class="stats-metric-value" data-metric="blocksPlaced">—</span><span class="stats-metric-label">Blocks placed</span></article>
+      </div>
+    </section>
+
+    <section class="stats-breakdown-grid" aria-label="Community activity breakdowns">
+      <article class="stats-panel">
+        <h2>How players die</h2>
+        <p class="stats-panel-note" id="death-note">Waiting for verified stats.</p>
+        <div class="stats-bars" id="death-bars"><p class="stats-empty">No stats loaded.</p></div>
+      </article>
+      <article class="stats-panel">
+        <h2>Most hunted mobs</h2>
+        <p class="stats-panel-note" id="mob-note">Waiting for verified stats.</p>
+        <div class="stats-bars" id="mob-bars"><p class="stats-empty">No stats loaded.</p></div>
+      </article>
+    </section>
+
+    <section class="stats-section" aria-labelledby="leaderboard-title">
+      <div class="stats-section-heading">
+        <h2 id="leaderboard-title">Leaderboards</h2>
+        <p id="leaderboard-note" class="stats-updated">Waiting for verified stats.</p>
+      </div>
+      <div class="stats-controls stats-board-controls" id="board-controls" role="group" aria-label="Leaderboard type">
+        <button type="button" class="stats-control" data-board="playtime" aria-pressed="true" disabled>Playtime</button>
+        <button type="button" class="stats-control" data-board="player_kills" aria-pressed="false" disabled>Player kills</button>
+        <button type="button" class="stats-control" data-board="mob_kills" aria-pressed="false" disabled>Mob kills</button>
+        <button type="button" class="stats-control" data-board="deaths" aria-pressed="false" disabled>Deaths</button>
+        <button type="button" class="stats-control" data-board="blocks_mined" aria-pressed="false" disabled>Blocks mined</button>
+        <button type="button" class="stats-control" data-board="blocks_placed" aria-pressed="false" disabled>Blocks placed</button>
+      </div>
+      <ol class="stats-leaderboard" id="leaderboard" aria-live="polite">
+        <li class="stats-empty">Leaderboards are not connected yet.</li>
+      </ol>
+    </section>
+
+    <section class="stats-section" aria-labelledby="player-lookup-title">
+      <h2 id="player-lookup-title">Player lookup</h2>
+      <form class="stats-lookup" id="player-lookup">
+        <label class="stats-visually-hidden" for="player-name">Player name</label>
+        <input id="player-name" name="player" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Enter a player name" disabled>
+        <button class="ms-btn-aero-primary" type="submit" disabled>Look up</button>
+      </form>
+      <div class="stats-player-result" id="player-result" role="status">Player lookup is not connected yet.</div>
+    </section>
+  </main>
+
+  <footer class="ms-footer">
+    <div class="ms-footer-bottom">
+      <div class="ms-footer-brand">
+        <svg viewBox="0 0 24 24" class="ms-footer-icon" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2h1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+        <span>FiestaSMP &bull; Player-Run Minecraft Survival</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="assets/js/mobile-nav.min.js?v=20261218-1" defer></script>
+<script src="/assets/js/stats-page.js?v=20261226-test1" defer></script>
+</body>
+</html>
