@@ -37,6 +37,40 @@
   font-size: 0.9rem;
 }
 
+.team-member-former {
+  filter: grayscale(1);
+  opacity: 0.62;
+  background: var(--bg-card-alt);
+  border-color: var(--border-medium);
+}
+
+.team-member-former h3,
+.team-member-former p {
+  color: var(--text-faint);
+}
+
+.team-member-status {
+  display: inline-block;
+  margin-top: 9px;
+  padding: 3px 8px;
+  border: 1px solid var(--border-medium);
+  border-radius: 3px;
+  background: var(--bg-inset);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.team-member-status-break {
+  border-color: var(--gold-border);
+  background: var(--gold-tint);
+  color: var(--gold-hover);
+}
+
+.team-member-status-former {
+  color: var(--text-faint);
+}
+
 .team-player-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
