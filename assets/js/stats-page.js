@@ -105,14 +105,14 @@
     Object.keys(values).forEach(function (key) {
       setText('[data-metric="' + key + '"]', values[key]);
     });
-    if (peak.at) {
-      setText('[data-metric-label="peakOnline"]', "Peak online · " + formatDate(peak.at));
-    }
+    setText('[data-metric-label="peakOnline"]', peak.at ? "Peak online · " + formatDate(peak.at) : "Peak online");
     setText("#stats-updated", "Last checked: " + (formatDate(data.generatedAt) || "time unavailable"));
-    renderBars("#death-bars", data.deathCauses || [], "No death records for " + periodWords[state.period] + ".");
-    renderBars("#mob-bars", data.topMobs || [], "No mob records for " + periodWords[state.period] + ".");
-    setText("#death-note", data.deathCauses && data.deathCauses.length ? "Most common recorded causes" : "No records for this period.");
-    setText("#mob-note", data.topMobs && data.topMobs.length ? "Most frequently recorded mobs" : "No records for this period.");
+    var deathCausesAvailable = Array.isArray(data.deathCauses);
+    var mobStatsAvailable = Array.isArray(data.topMobs);
+    renderBars("#death-bars", data.deathCauses, deathCausesAvailable ? "No death records for " + periodWords[state.period] + "." : "Death breakdown is not available.");
+    renderBars("#mob-bars", data.topMobs, mobStatsAvailable ? "No mob records for " + periodWords[state.period] + "." : "Mob breakdown is not available.");
+    setText("#death-note", deathCausesAvailable ? (data.deathCauses.length ? "Most common recorded causes" : "No records for this period.") : "No verified breakdown available.");
+    setText("#mob-note", mobStatsAvailable ? (data.topMobs.length ? "Most frequently recorded mobs" : "No records for this period.") : "No verified breakdown available.");
   }
 
   function renderBars(selector, items, emptyText) {
