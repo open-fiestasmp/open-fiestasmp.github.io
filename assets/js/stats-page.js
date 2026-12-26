@@ -4,7 +4,7 @@
   var apiMeta = document.querySelector('meta[name="fiestasmp-stats-api"]');
   var apiBase = apiMeta ? apiMeta.content.trim().replace(/\/+$/, "") : "";
   var status = document.getElementById("stats-status");
-  var state = { period: "all", board: "playtime" };
+  var state = { period: "all", board: "playtime", summaryLoaded: false };
   var periodWords = { all: "all time", month: "this month", week: "this week", today: "today" };
   var boardLabels = {
     playtime: "Playtime",
@@ -28,12 +28,14 @@
   }
 
   function number(value) {
+    if (value === null || typeof value === "undefined") return "Unavailable";
     return typeof value === "number" && Number.isFinite(value)
       ? new Intl.NumberFormat().format(value)
       : "—";
   }
 
   function duration(seconds) {
+    if (seconds === null || typeof seconds === "undefined") return "Unavailable";
     if (typeof seconds !== "number" || !Number.isFinite(seconds) || seconds < 0) return "—";
     var totalHours = Math.floor(seconds / 3600);
     var days = Math.floor(totalHours / 24);
@@ -59,7 +61,14 @@
       headers: { Accept: "application/json" },
       signal: controller ? controller.signal : undefined
     }).then(function (response) {
-      if (!response.ok) throw new Error("Stats request failed");
+      if (!response.ok) {
+        return response.json().catch(function () { return {}; }).then(function (body) {
+          var error = new Error(body && body.message ? String(body.message) : "Stats request failed");
+          error.status = response.status;
+          error.body = body;
+          throw error;
+        });
+      }
       return response.json();
     }).finally(function () {
       if (timeout) window.clearTimeout(timeout);
@@ -113,6 +122,37 @@
     renderBars("#mob-bars", data.topMobs, mobStatsAvailable ? "No mob records for " + periodWords[state.period] + "." : "Mob breakdown is not available.");
     setText("#death-note", deathCausesAvailable ? (data.deathCauses.length ? "Most common recorded causes" : "No records for this period.") : "No verified breakdown available.");
     setText("#mob-note", mobStatsAvailable ? (data.topMobs.length ? "Most frequently recorded mobs" : "No records for this period.") : "No verified breakdown available.");
+    renderCoverage(data.coverage);
+    state.summaryLoaded = true;
+  }
+
+  function renderCoverage(coverage) {
+    var summary = document.getElementById("stats-coverage-summary");
+    var notes = document.getElementById("stats-coverage-notes");
+    if (!summary || !notes) return;
+    notes.replaceChildren();
+    if (!coverage || typeof coverage !== "object") {
+      summary.textContent = "Coverage details are unavailable.";
+      return;
+    }
+    var message = coverage.complete === true ? "The source reports complete coverage" : "The source reports incomplete coverage";
+    var from = formatDate(coverage.from);
+    var through = formatDate(coverage.through);
+    if (from && through) message += " from " + from + " through " + through;
+    else if (from) message += " from " + from;
+    else if (through) message += " through " + through;
+    summary.textContent = message + ".";
+    if (Array.isArray(coverage.notes) && coverage.notes.length) {
+      coverage.notes.forEach(function (note) {
+        var item = document.createElement("li");
+        item.textContent = String(note);
+        notes.appendChild(item);
+      });
+    } else {
+      var item = document.createElement("li");
+      item.textContent = "No additional coverage notes were provided.";
+      notes.appendChild(item);
+    }
   }
 
   function renderBars(selector, items, emptyText) {
@@ -186,8 +226,10 @@
       result.append(title, grid);
       var when = formatDate(player.generatedAt);
       if (when) result.setAttribute("aria-label", "Stats for " + (player.name || cleanName) + ", checked " + when);
-    }).catch(function () {
-      result.textContent = "Could not load public stats for that name right now.";
+    }).catch(function (error) {
+      result.textContent = error && error.body && error.body.message
+        ? String(error.body.message)
+        : "Could not load public stats for that name right now.";
     });
   }
 
@@ -197,10 +239,18 @@
     return api("/api/stats/v1/leaderboard", { board: state.board, period: state.period, limit: 10 }).then(function (data) {
       list.replaceChildren();
       var rows = Array.isArray(data.rows) ? data.rows : [];
+      if (data.available === false) {
+        var unavailable = document.createElement("li");
+        unavailable.className = "stats-empty";
+        unavailable.textContent = "No retained game-wide leaderboard data is available.";
+        list.appendChild(unavailable);
+        setText("#leaderboard-note", "Leaderboard data unavailable.");
+        return;
+      }
       if (!rows.length) {
         var empty = document.createElement("li");
         empty.className = "stats-empty";
-        empty.textContent = "No public leaderboard entries for this period.";
+        empty.textContent = "No leaderboard entries were returned for this period.";
         list.appendChild(empty);
       }
       rows.slice(0, 10).forEach(function (row, index) {
@@ -236,7 +286,9 @@
       renderSummary(data);
       setStatus("Stats service connected. Values are from the last server check.", false);
     }).catch(function () {
-      setStatus("The stats service could not be reached. The page will try again later.", true);
+      setStatus(state.summaryLoaded
+        ? "Stats service unavailable. Values shown are from the last successful check."
+        : "The stats service could not be reached. No values are being shown.", true);
     });
   }
 
@@ -245,7 +297,7 @@
   }
 
   if (!apiBase) {
-    setStatus("The stats API has not been connected yet. No live player or gameplay data is being shown.", false);
+    setStatus("The stats API is not live yet. No values or player records are being shown.", false);
     enableControls(false);
     return;
   }

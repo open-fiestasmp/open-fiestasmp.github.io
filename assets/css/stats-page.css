@@ -43,6 +43,42 @@
   font-size: .82rem;
 }
 
+.stats-status.stats-error {
+  color: var(--gold-hover) !important;
+}
+
+.stats-coverage-panel {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--stats-panel);
+}
+
+.stats-coverage-panel h3 {
+  margin: 0 0 6px;
+  color: var(--text-main);
+  font-size: .9rem;
+}
+
+.stats-coverage-panel p,
+.stats-coverage-panel li {
+  color: var(--text-muted);
+  font-size: .82rem;
+}
+
+.stats-coverage-panel p {
+  margin: 0;
+}
+
+.stats-coverage-panel ul {
+  margin: 7px 0 0;
+  padding-left: 18px;
+}
+
+.stats-coverage-panel li + li {
+  margin-top: 3px;
+}
+
 .stats-section {
   margin: 24px 0;
 }
@@ -90,6 +126,12 @@
 .stats-lookup button:disabled {
   cursor: not-allowed;
   opacity: .65;
+}
+
+.stats-control:focus-visible,
+.stats-player-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
 }
 
 .stats-metric-grid {

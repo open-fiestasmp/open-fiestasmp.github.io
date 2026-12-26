@@ -17,7 +17,7 @@
   <link rel="preload" href="assets/css/fiesta.min.css?v=20261109" as="style">
   <link rel="stylesheet" href="assets/css/fiesta.min.css?v=20261109">
   <link rel="stylesheet" href="/assets/css/fiesta-terminal.css?v=20261218-1">
-  <link rel="stylesheet" href="/assets/css/stats-page.css?v=20261226-test1">
+  <link rel="stylesheet" href="/assets/css/stats-page.css?v=20261226-test2">
 </head>
 <body>
 
@@ -61,8 +61,17 @@
     <section class="stats-notice ms-callout" aria-labelledby="stats-notice-title">
       <p class="stats-eyebrow">Test in Progress</p>
       <h2 id="stats-notice-title">Stats are not live yet</h2>
-      <p>This page is kept out of the main site navigation while the stats service is being tested. No sample or unverified numbers are shown.</p>
-      <p id="stats-status" class="stats-status" role="status" aria-live="polite">Waiting for the FiestaSMP stats service.</p>
+      <p>The read-only stats API is still being staged, so this page is not showing numbers. It is kept out of the main site navigation, and no sample or unverified figures are shown.</p>
+      <p id="stats-status" class="stats-status" role="status" aria-live="polite">The stats API is not connected yet.</p>
+      <div class="stats-coverage-panel" id="stats-coverage" aria-live="polite">
+        <h3>Current data coverage</h3>
+        <p id="stats-coverage-summary">Once deployed, the API may report a live main-server count. Retained data does not support verified game-wide history, leaderboards, or player lookup.</p>
+        <ul id="stats-coverage-notes">
+          <li>The live count excludes the queue waiting room.</li>
+          <li>Queue-only PvP records are not being counted as SMP stats.</li>
+          <li>World files were not scanned for this check.</li>
+        </ul>
+      </div>
     </section>
 
     <section class="stats-section" aria-labelledby="activity-title">
@@ -143,6 +152,6 @@
 </div>
 
 <script src="assets/js/mobile-nav.min.js?v=20261218-1" defer></script>
-<script src="/assets/js/stats-page.js?v=20261226-test2" defer></script>
+<script src="/assets/js/stats-page.js?v=20261226-test3" defer></script>
 </body>
 </html>
