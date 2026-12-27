@@ -67,9 +67,15 @@
 
 .download-card-heading {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
+}
+
+.download-card-heading h3 {
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 .download-card h3,

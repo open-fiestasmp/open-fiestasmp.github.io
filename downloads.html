@@ -16,7 +16,7 @@
   <link rel="preload" href="assets/css/fiesta.min.css?v=20261109" as="style">
   <link rel="stylesheet" href="assets/css/fiesta.min.css?v=20261109">
   <link rel="stylesheet" href="/assets/css/fiesta-terminal.css?v=20261218-1">
-  <link rel="stylesheet" href="/assets/css/downloads-page.css?v=20261227-1">
+  <link rel="stylesheet" href="/assets/css/downloads-page.css?v=20261227-2">
 </head>
 <body>
 <div class="ms-page-container">
@@ -53,15 +53,15 @@
 
   <div class="ms-page-header">
     <h1>Downloads</h1>
-    <p>Download FiestaSMP world snapshots and browse server plugins, mods, and tools.</p>
+    <p>Download FiestaSMP worlds, then browse public plugins, mods, and server tools.</p>
   </div>
 
   <main class="ms-page-body downloads-page">
     <section class="downloads-section" aria-labelledby="world-downloads-heading">
       <div class="downloads-heading-row">
         <div>
-          <h2 id="world-downloads-heading">FiestaSMP world maps</h2>
-          <p class="downloads-section-intro">The latest matching release checked on 27 December 2026 is <code>snapshot-2026-12-21-1</code>, captured on 21 December at 14:44 IST.</p>
+          <h2 id="world-downloads-heading">World downloads</h2>
+          <p class="downloads-section-intro">Latest release: <code>snapshot-2026-12-21-1</code>. Captured 21 Dec 2026 at 14:44 IST; checked 27 Dec 2026.</p>
         </div>
         <a class="downloads-text-link" href="https://github.com/open-fiestasmp/world/releases" target="_blank" rel="noopener noreferrer">Browse older snapshots</a>
       </div>
@@ -69,7 +69,7 @@
       <div class="downloads-grid downloads-grid-worlds">
         <article class="download-card download-card-world">
           <div class="download-card-heading"><h3>Overworld</h3><span class="download-kind">Survival world</span></div>
-          <p>The main survival world, including terrain, structures, and datapacks.</p>
+          <p>Main survival world, with terrain, structures, and datapacks.</p>
           <p class="download-release">Release: <code>snapshot-2026-12-21-1</code></p>
           <div class="download-actions">
             <a class="download-button" href="https://github.com/open-fiestasmp/world/archive/refs/tags/snapshot-2026-12-21-1.zip" target="_blank" rel="noopener noreferrer">Download ZIP</a>
@@ -79,7 +79,7 @@
         </article>
         <article class="download-card download-card-world">
           <div class="download-card-heading"><h3>Nether</h3><span class="download-kind">Survival dimension</span></div>
-          <p>Restore this dimension alongside the Overworld with the same snapshot tag.</p>
+          <p>Nether save from the same snapshot as the Overworld.</p>
           <p class="download-release">Release: <code>snapshot-2026-12-21-1</code></p>
           <div class="download-actions">
             <a class="download-button" href="https://github.com/open-fiestasmp/world-nether/archive/refs/tags/snapshot-2026-12-21-1.zip" target="_blank" rel="noopener noreferrer">Download ZIP</a>
@@ -89,7 +89,7 @@
         </article>
         <article class="download-card download-card-world">
           <div class="download-card-heading"><h3>The End</h3><span class="download-kind">Survival dimension</span></div>
-          <p>Restore this dimension alongside the Overworld with the same snapshot tag.</p>
+          <p>End save from the same snapshot as the Overworld.</p>
           <p class="download-release">Release: <code>snapshot-2026-12-21-1</code></p>
           <div class="download-actions">
             <a class="download-button" href="https://github.com/open-fiestasmp/world-the-end/archive/refs/tags/snapshot-2026-12-21-1.zip" target="_blank" rel="noopener noreferrer">Download ZIP</a>
@@ -99,7 +99,7 @@
         </article>
         <article class="download-card download-card-maintenance">
           <div class="download-card-heading"><h3>Maintenance world</h3><span class="download-kind">Separate save</span></div>
-          <p>A separate world from the main survival save. Keep it in its own world folder.</p>
+          <p>Keep this separate save in its own world folder.</p>
           <p class="download-release">Release: <code>snapshot-2026-12-21-1</code></p>
           <div class="download-actions">
             <a class="download-button" href="https://github.com/open-fiestasmp/world-maintaince/archive/refs/tags/snapshot-2026-12-21-1.zip" target="_blank" rel="noopener noreferrer">Download ZIP</a>
@@ -110,7 +110,7 @@
       </div>
 
       <aside class="downloads-note">
-        <strong>Restoring a survival save?</strong> Use the same release tag for the Overworld, Nether, and End. Each ZIP is GitHub’s generated archive for that tag. Stop the destination server and back up its worlds before replacing files. A published ZIP does not prove a full restore has been tested; follow the repository README.
+        <strong>Restoring a save?</strong> Use one snapshot tag for the Overworld, Nether, and End. GitHub creates the ZIPs for that tag. Stop the destination server and back up its worlds before replacing them. A published ZIP doesn’t confirm a full restore test; check the README first.
       </aside>
     </section>
 
@@ -118,7 +118,7 @@
       <div class="downloads-heading-row">
         <div>
           <h2 id="plugin-downloads-heading">Server-side plugins &amp; mods</h2>
-          <p class="downloads-section-intro">FiestaPlantTop is the only project with a plugin JAR in its public releases. The other links go to source code and build notes.</p>
+          <p class="downloads-section-intro">FiestaPlantTop is the only project with a downloadable plugin JAR. The other links lead to source or build notes.</p>
         </div>
       </div>
 
@@ -147,22 +147,22 @@
 
     <section class="downloads-section" aria-labelledby="server-tools-heading">
       <h2 id="server-tools-heading">Server tools &amp; infrastructure</h2>
-      <p class="downloads-section-intro">These repositories contain source code, operator tools, or documentation. None is a drop-in client mod.</p>
+      <p class="downloads-section-intro">These are source repositories, server operator tools, or documentation. They aren’t client mods.</p>
       <div class="downloads-project-list">
         <article class="download-project"><h3>FiestaCloudKit</h3><p>Example cloud-hosting notes and systemd starter files for Minecraft servers and proxies.</p><a href="https://github.com/open-fiestasmp/FiestaCloudKit" target="_blank" rel="noopener noreferrer">Docs &amp; README</a></article>
         <article class="download-project"><h3>FiestaDataBridge</h3><p>Database link checks and verified backup utilities for supported MariaDB-backed plugins.</p><a href="https://github.com/open-fiestasmp/FiestaDataBridge" target="_blank" rel="noopener noreferrer">Source &amp; README</a></article>
-        <article class="download-project"><h3>FiestaPanel</h3><p>Cross-platform Minecraft server management panel. Its v2.2.0 release has no attached package file.</p><a href="https://github.com/open-fiestasmp/FiestaPanel" target="_blank" rel="noopener noreferrer">Project &amp; README</a></article>
+        <article class="download-project"><h3>FiestaPanel</h3><p>Cross-platform Minecraft server panel. Version 2.2.0 has no attached package file.</p><a href="https://github.com/open-fiestasmp/FiestaPanel" target="_blank" rel="noopener noreferrer">Project &amp; README</a></article>
         <article class="download-project"><h3>FiestaQueueBridge</h3><p>Velocity/AJQueue adapter with a shared queue coordinator.</p><a href="https://github.com/open-fiestasmp/FiestaQueueBridge" target="_blank" rel="noopener noreferrer">Source &amp; README</a></article>
         <article class="download-project"><h3>FiestaServerKit</h3><p>Example server settings, plugin inventory, and restore notes. No third-party plugin JARs are included.</p><a href="https://github.com/open-fiestasmp/FiestaServerKit" target="_blank" rel="noopener noreferrer">Docs &amp; README</a></article>
         <article class="download-project"><h3>FiestaStorageHelper</h3><p>Experimental Paper helper for the region-storage daemon. The README describes a prototype, not a production install.</p><a href="https://github.com/open-fiestasmp/FiestaStorageHelper" target="_blank" rel="noopener noreferrer">Source &amp; README</a></article>
-        <article class="download-project"><h3>Fiesta Tiered Daemon</h3><p>Isolated Go prototype for region-storage tiers. The repository says it is not production ready.</p><a href="https://github.com/open-fiestasmp/fiesta-tiered-daemon" target="_blank" rel="noopener noreferrer">Source &amp; README</a></article>
-        <article class="download-project"><h3>FiestaWorldTier</h3><p>Experimental region-storage CLI and transfer code. The README says it is not ready for a live world.</p><a href="https://github.com/open-fiestasmp/FiestaWorldTier" target="_blank" rel="noopener noreferrer">Source &amp; README</a></article>
-        <article class="download-project"><h3>FiestaWorldTierPaper</h3><p>Version-specific Paper storage integration patches, not a standalone plugin JAR.</p><a href="https://github.com/open-fiestasmp/FiestaWorldTierPaper" target="_blank" rel="noopener noreferrer">Source &amp; README</a></article>
+        <article class="download-project"><h3>Fiesta Tiered Daemon</h3><p>Go prototype for region-storage tiers. The repository says it isn’t production ready.</p><a href="https://github.com/open-fiestasmp/fiesta-tiered-daemon" target="_blank" rel="noopener noreferrer">Source &amp; README</a></article>
+        <article class="download-project"><h3>FiestaWorldTier</h3><p>Experimental CLI and transfer code for region storage. The README says it isn’t ready for a live world.</p><a href="https://github.com/open-fiestasmp/FiestaWorldTier" target="_blank" rel="noopener noreferrer">Source &amp; README</a></article>
+        <article class="download-project"><h3>FiestaWorldTierPaper</h3><p>Paper storage integration patches for specific versions. Not a standalone JAR.</p><a href="https://github.com/open-fiestasmp/FiestaWorldTierPaper" target="_blank" rel="noopener noreferrer">Source &amp; README</a></article>
       </div>
     </section>
 
     <aside class="downloads-note downloads-note-neutral">
-      <strong>About older repositories:</strong> the GitHub organization also contains website source, historical backups, and archived GothamSMP/NeoForge projects. They aren’t current FiestaSMP player downloads. Use the matching snapshot tags above for the current maps.
+      <strong>About older repositories:</strong> the organization also has website source, historical backups, and archived GothamSMP/NeoForge projects. They aren’t current FiestaSMP downloads. Use the snapshot tags above for the current maps.
     </aside>
     <p class="downloads-org-link">Browse the <a href="https://github.com/open-fiestasmp" target="_blank" rel="noopener noreferrer">public FiestaSMP GitHub organization</a> for source, release history, and project licenses.</p>
   </main>
