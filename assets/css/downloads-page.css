@@ -1,0 +1,194 @@
+.downloads-page {
+  font-size: 1.0667rem;
+}
+
+.downloads-section {
+  margin: 1.9rem 0 2.2rem;
+}
+
+.downloads-section h2 {
+  margin: 0 0 .55rem;
+  padding-bottom: .5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 1.28rem;
+}
+
+.downloads-heading-row {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.downloads-heading-row > div { min-width: 0; }
+
+.downloads-section-intro {
+  max-width: 78ch;
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.downloads-text-link,
+.downloads-org-link a {
+  color: var(--gold-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.downloads-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.downloads-grid-worlds {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.download-card,
+.download-project {
+  min-width: 0;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+}
+
+.download-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 14px;
+}
+
+.download-card-world { border-top: 2px solid var(--gold); }
+.download-card-maintenance { border-top: 2px solid var(--bedrock-blue); }
+.download-card-published { border-top: 2px solid var(--green); }
+
+.download-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.download-card h3,
+.download-project h3 {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 1.05rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.download-kind {
+  flex: 0 0 auto;
+  padding: 2px 5px;
+  border: 1px solid var(--border-medium);
+  color: var(--text-faint);
+  font-size: .94rem;
+  line-height: 1.35;
+}
+
+.download-kind-ready {
+  border-color: var(--green-border);
+  color: var(--green);
+}
+
+.download-card p,
+.download-project p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 1em;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.download-card .download-release {
+  color: var(--text-faint);
+  font-size: .94rem;
+}
+
+.download-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 3px;
+}
+
+.download-button,
+.download-source-link,
+.download-project a {
+  display: inline-block;
+  padding: 5px 8px;
+  border: 1px solid var(--gold);
+  color: var(--gold-hover);
+  font-size: .94rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.download-button:hover,
+.download-source-link:hover,
+.download-project a:hover {
+  border-color: var(--magenta);
+  color: var(--bg-page);
+  background: var(--magenta);
+}
+
+.download-source-link { border-color: var(--border-medium); color: var(--text-muted); }
+
+.downloads-note {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--gold-border);
+  border-left: 3px solid var(--gold);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.downloads-note strong { color: var(--gold-hover); }
+.downloads-note-neutral { border-color: var(--border-medium); border-left-color: var(--bedrock-blue); }
+.downloads-note-neutral strong { color: var(--bedrock-hover); }
+
+.downloads-project-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.download-project {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 12px;
+}
+
+.download-project h3 { font-size: 1rem; }
+.download-project p { font-size: 1em; }
+.download-project a { margin-top: auto; }
+
+.downloads-org-link {
+  margin: 18px 0 0;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+@media (max-width: 980px) {
+  .downloads-grid-worlds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .downloads-project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .downloads-heading-row { display: block; }
+  .downloads-text-link { display: inline-block; margin-top: 4px; }
+  .downloads-grid,
+  .downloads-grid-worlds,
+  .downloads-project-list { grid-template-columns: 1fr; }
+  .download-card-heading { align-items: flex-start; }
+}
