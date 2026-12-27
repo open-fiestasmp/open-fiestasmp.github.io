@@ -9,7 +9,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <link rel="icon" href="/server-icon.webp" type="image/webp">
   <title>{{ block "title" . }}{{ .Title }} &bull; FiestaSMP News{{ end }}</title>
-  <meta name="description" content="{{ with .Params.summary }}{{ . }}{{ else }}Official news, update logs, and announcements for FiestaSMP.{{ end }}">
+  <meta name="description" content="{{ with .Params.summary }}{{ . }}{{ else }}FiestaSMP announcements, changelogs, and server updates.{{ end }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400;1,700&display=swap">
@@ -59,7 +59,7 @@
   <!-- Page Title Banner -->
   <div class="ms-page-header">
     <h1>{{ block "heading" . }}News &amp; Updates{{ end }}</h1>
-    <p>{{ block "subheading" . }}Official server announcements, changelogs, and patch notes for FiestaSMP.{{ end }}</p>
+    <p>{{ block "subheading" . }}Read FiestaSMP announcements, changelogs, and patch notes.{{ end }}</p>
   </div>
 
   <!-- Page Body -->

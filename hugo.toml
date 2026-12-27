@@ -8,5 +8,5 @@ disableKinds = ["taxonomy", "term"]
   posts = '/:slug/'
 
 [params]
-  description = "Official news, update logs, and announcements for FiestaSMP."
+  description = "FiestaSMP announcements, changelogs, and server updates."
   author = "debarkak"

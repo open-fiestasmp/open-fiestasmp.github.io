@@ -93,20 +93,20 @@
   <section class="hero" aria-labelledby="page-title">
     <div class="container">
       <h1 id="page-title">FiestaSMP To-do List</h1>
-      <p>What we’ve checked, what’s still in the works, and what players have reported. We’ll check reports before treating them as confirmed issues.</p>
+      <p>This page lists checked work and open tasks. Player reports stay unconfirmed until we verify them.</p>
     </div>
   </section>
 
   <main class="container">
-    <aside class="team-break-banner" aria-label="Team update pace notice"><strong>The team is taking a break.</strong> Feature updates will be slower for a while as we focus on keeping FiestaSMP stable. The server is staying open, and we’ll work on critical issues as they come up. <a href="/news/development-pace-team-break/">Read the announcement</a>.</aside>
+    <aside class="team-break-banner" aria-label="Team update pace notice"><strong>The team is taking a break.</strong> Feature updates will be less frequent while we focus on keeping FiestaSMP stable. The server stays open, and we’ll respond to critical issues. <a href="/news/development-pace-team-break/">Read the announcement</a>.</aside>
     <p class="last-checked"><strong>Project report</strong> <time datetime="2026-12-23T19:27:00+05:30">23 December 2026, 19:27 IST</time>. Service status was checked at 19:19 IST. Public PRs and releases were checked between 19:20 and 19:26 IST.</p>
-    <p class="evidence-scope">Results below reflect the times shown. Community reports came from local game and queue logs through about 00:35 IST on 13 December. Discord and DMs weren’t reviewed.</p>
+    <p class="evidence-scope">Each item shows its check time. Community reports came from local game and queue logs through about 00:35 IST on 13 December. Discord and DMs weren’t reviewed.</p>
     <aside class="production-note"><strong>The server and both queues were running at the latest check.</strong> Production world eviction and automatic offloading were last reported disabled on 22 December. No border reduction or chunk trimming was reported. A full independent world restore remains untested.</aside>
 
     <div class="todo-board" aria-label="Project status">
       <section class="todo-group todo-group--verified" aria-labelledby="verified-title">
         <h2 id="verified-title">Completed</h2>
-        <span class="todo-group-count">Verified changes and completed checks</span>
+        <span class="todo-group-count">Changes and checks confirmed</span>
         <ul class="todo-list">
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Explosion block protection</span><span class="todo-status todo-status--done">Implemented and verified</span></div>
@@ -135,7 +135,7 @@
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">Player and queue status</span><span class="todo-status todo-status--done">Historical sample</span></div>
-            <p class="todo-description">The last reported player sample showed 0 players. No newer player count was included in the cleanup report.</p>
+            <p class="todo-description">The last player sample showed 0. The cleanup report didn’t include a newer count.</p>
             <span class="todo-time">Historical · 22 Dec 2026, 03:26 IST.</span>
           </li>
           <li class="todo-item">
@@ -150,7 +150,7 @@
           </li>
           <li class="todo-item">
             <div class="todo-title-row"><span class="todo-title">World backups</span><span class="todo-status todo-status--done">Release checked</span></div>
-            <p class="todo-description">All four public repositories still list <code>snapshot-2026-12-21-1</code>. Earlier reports recorded full CRC and Git blob checks. The latest incremental backup and a sampled restore were reported successful.</p>
+            <p class="todo-description">At the 19:26 check, all four public repositories listed <code>snapshot-2026-12-21-1</code>. Earlier reports recorded full CRC and Git blob checks. The latest report says the incremental backup and a sampled restore succeeded.</p>
             <span class="todo-time">23 Dec 2026 · releases checked 19:26 IST; incremental backup 13:23 IST.</span>
             <div class="todo-links"><a class="todo-link" href="https://github.com/open-fiestasmp/world/releases/tag/snapshot-2026-12-21-1" target="_blank" rel="noopener noreferrer">World release</a></div>
           </li>
