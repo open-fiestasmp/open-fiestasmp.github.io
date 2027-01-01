@@ -9,10 +9,28 @@
     <managingEditor>debarkak@fiestasmp (FiestaSMP Newsroom)</managingEditor>
     <webMaster>fiestamg@murena.io (FiestaSMP Webmaster)</webMaster>
     <copyright>&#169; 2019 - 2026 debarkak &#8226; 2026 - 2027 FiestaSMP Team</copyright>
-    <lastBuildDate>Sat, 26 Dec 2026 19:53:00 +0530</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 11:27:01 +0530</lastBuildDate>
 
     <atom:link href="https://fiestamc.neocities.org/news/index.xml" rel="self" type="application/rss+xml" />
 
+
+    <item>
+      <title>Happy New Year from the FiestaSMP Team</title>
+      <link>https://fiestamc.neocities.org/news/happy-new-year-2027/</link>
+      <pubDate>Fri, 01 Jan 2027 11:27:01 +0530</pubDate>
+      <dc:creator>FiestaSMP Team</dc:creator>
+      <guid isPermaLink="true">https://fiestamc.neocities.org/news/happy-new-year-2027/</guid>
+      <description>A New Year message from the FiestaSMP Team, with a look at streams, updates, Fiesta Arcade and planned server improvements.</description>
+      <content:encoded><![CDATA[<p>Happy New Year, everyone! We hope the year ahead brings you good things, time with the people you care about, and plenty of fun.</p>
+<p>Thank you for playing on FiestaSMP, bringing friends along, and helping the community grow. Every build, conversation, and new player adds something to the server, and we’re glad you’re here.</p>
+<p>We’re hoping to bring back FiestaSMP Live sessions as soon as we can. The schedule may be irregular for a while, and we’ll share details when we have them. We’ll also keep working on quality-of-life updates to make playing on FiestaSMP better.</p>
+<p>We’re planning a server hardware upgrade to improve stability and performance, with a current target of Q3 or Q4 2027. That timing may change; we’ll share more when the plan is closer and the details are confirmed.</p>
+<p>We’re also planning to begin operations for <strong>Fiesta Arcade</strong>, our own Minecraft minigames server, before Q3 2027. We’ll share more about it as we get closer to opening.</p>
+<p>We’re sorry that Bedrock players are currently unable to connect. We’re working on a fix as quickly as we can, and we’ll share an update once we’ve confirmed more.</p>
+<p>Thanks again for spending time with us and helping FiestaSMP grow. We hope to see you around in the new year. Happy New Year from all of us at FiestaSMP!</p>
+<p><strong>— FiestaSMP Team</strong></p>
+]]></content:encoded>
+    </item>
 
     <item>
       <title>FiestaSMP Live and Community Update</title>
